@@ -445,6 +445,82 @@ section[id],main[id]{scroll-margin-top:96px}
 @media(max-width:700px){.compare-insights-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.compare-tray{align-items:flex-start;flex-direction:column}.compare-tray-actions{width:100%}.compare-tray-actions button{flex:1}.compare-dialog-inner{padding:13px}}
 
+
+/* FRONTERA finishing pass — preserve the established identity and layout */
+:root{
+  --surface:#fffdf8;
+  --shadow-soft:0 10px 28px rgba(24,37,29,.065);
+  --shadow-hover:0 16px 34px rgba(24,37,29,.12);
+}
+html{scroll-padding-top:110px}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%}
+header{box-shadow:0 6px 22px rgba(24,37,29,.055)}
+header nav a{position:relative;padding:10px 0;transition:color .18s ease}
+header nav a:after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;background:var(--rust);transition:right .18s ease}
+header nav a:hover:after,header nav a:focus-visible:after{right:0}
+.hero .btn{box-shadow:0 7px 18px rgba(0,0,0,.14)}
+.quick-start-card,.adventure-choice,.standard-card,.faq-item{box-shadow:0 4px 15px rgba(24,37,29,.035)}
+.quick-start-card:hover,.adventure-choice:hover{box-shadow:var(--shadow-hover)}
+.category-grid .cat{isolation:isolate}
+.cat:before{filter:saturate(.9)}
+.cat-content{max-width:100%}
+.band-copy p,.intro p,.food-copy p{max-width:60ch}
+.section-head{padding-bottom:2px}
+.product-finder,.catalog{scroll-margin-top:110px}
+.product-card,.card,.note{border-radius:3px;overflow:hidden;box-shadow:var(--shadow-soft)}
+.product-card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c9bda9}
+.product-card img{display:block;background:#f3efe6}
+.product-card-body{gap:2px}
+.product-card h3{min-height:2.2em}
+.product-price{color:var(--forest)}
+.product-buy{border-radius:2px;min-height:44px;display:flex;align-items:center;justify-content:center}
+.product-card-actions button,.product-compare-toggle{min-height:42px}
+.product-compare-toggle{justify-content:center}
+.filters .filter,.discovery-shortcuts button,.finder-clear{min-height:40px}
+.search{border-radius:3px;overflow:hidden}
+.finder-bar input,.finder-bar select,.finder-tools select{min-height:46px;border-radius:3px}
+.compare-tray{border-radius:3px}
+.compare-dialog,.product-dialog{border-radius:4px;overflow:hidden}
+.faq-item{transition:border-color .18s ease,box-shadow .18s ease}
+.faq-item[open]{border-color:#c7b99f;box-shadow:var(--shadow-soft)}
+.partner{position:relative;overflow:hidden}
+.partner .btn{min-height:46px}
+footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){
+  header nav{gap:16px}
+  .product-card h3{min-height:0}
+}
+@media(max-width:560px){
+  html{scroll-padding-top:135px}
+  .wrap{padding-left:17px;padding-right:17px}
+  .quick-start-card{gap:6px}
+  .adventure-choice{border-radius:4px}
+  .product-card h3{font-size:18px;line-height:1.15}
+  .product-card p{font-size:10px;line-height:1.65}
+  .product-buy{font-size:8px;letter-spacing:.1em;padding:11px 8px}
+  .product-compare-toggle{font-size:8px;letter-spacing:.08em;padding:8px 5px}
+  .product-card-body{padding:11px}
+  .product-card img{height:145px}
+  .section-head p{max-width:46ch}
+  .partner-inner{gap:18px}
+  .foot-inner{gap:20px}
+}
+@media(max-width:380px){
+  .product-grid{grid-template-columns:1fr}
+  .product-card img{height:190px}
+  .product-card-body{padding:15px}
+  .product-card h3{font-size:21px}
+  .product-card p{font-size:12px;min-height:0}
+  .product-buy{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  header nav a:after{transition:none}
+  .product-card,.faq-item{transition:none}
+  .product-card:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
