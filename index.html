@@ -9,6 +9,36 @@
   gtag('js', new Date());
   gtag('config', 'G-GJB7EGPEMG');
 </script>
+<script>
+  // Track FRONTERA product referrals separately from ordinary outbound clicks.
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest('a.product-buy');
+    if (!link || !link.href || link.getAttribute('aria-disabled') === 'true') return;
+    let destination;
+    try { destination = new URL(link.href); } catch { return; }
+    if (destination.protocol !== 'https:') return;
+    const card = link.closest('.product-card');
+    const dialog = link.closest('.product-dialog-copy');
+    const productName = card?.querySelector('h3')?.textContent?.trim()
+      || dialog?.querySelector('#product-dialog-title')?.textContent?.trim()
+      || 'Product';
+    const merchantName = card?.querySelector('.product-brand')?.textContent?.trim()
+      || dialog?.querySelector('small')?.textContent?.split(' · ')[0]?.trim()
+      || destination.hostname;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'affiliate_click', {
+        link_url: destination.href,
+        link_domain: destination.hostname,
+        product_name: productName,
+        merchant_name: merchantName,
+        link_text: link.textContent.trim(),
+        transport_type: 'beacon'
+      });
+    }
+  }, true);
+</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
