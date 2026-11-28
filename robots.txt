@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://freemoneyapex-frontera1.github.io/Frontera-/sitemap.xml
