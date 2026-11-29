@@ -696,14 +696,10 @@ async function loadFronteraCatalog(){
  const base=Array.isArray(baseData)?baseData:(Array.isArray(baseData.products)?baseData.products:[]);
  let extras=[];
  try{
- const feedResponse=await fetch('./data/topoak-products.b64',{cache:'no-store'});
- if(!feedResponse.ok)throw new Error('TopOak feed archive unavailable ('+feedResponse.status+')');
- const encoded=(await feedResponse.text()).trim();
- const binary=atob(encoded),bytes=new Uint8Array(binary.length);
- for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
- if(!('DecompressionStream' in window))throw new Error('This browser cannot expand the partner feed archive');
- const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
- const rows=await new Response(stream).json();
+ const feedResponse=await fetch('./data/topoak-products.json',{cache:'no-store'});
+ if(!feedResponse.ok)throw new Error('TopOak product feed unavailable ('+feedResponse.status+')');
+ const rows=await feedResponse.json();
+ if(!Array.isArray(rows))throw new Error('TopOak product feed has an invalid format');
  const classifyTopOak=(row)=>{
   const name=String(row[0]||'').toLowerCase();
   if(/rooftop tent|\btent\b|awning|annex|shower room|tent room|overlanding bundle/.test(name))return 'shelter';
