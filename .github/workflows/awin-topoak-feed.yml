@@ -94,9 +94,10 @@ jobs:
           if len(products) < 20:
               raise SystemExit(f"Only {len(products)} valid in-stock products found; refusing to replace the current catalog.")
 
-          payload = json.dumps(products, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-          encoded = base64.b64encode(gzip.compress(payload, mtime=0)).decode("ascii")
-          Path("data/topoak-products.b64").write_text(encoded + "\n", encoding="utf-8")
+          Path("data/topoak-products.json").write_text(
+              json.dumps(products, ensure_ascii=False, separators=(",", ":")) + "\n",
+              encoding="utf-8"
+          )
           print(f"Prepared {len(products)} in-stock TopOak products from {len(lines)} feed records.")
           PY
 
@@ -104,7 +105,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/topoak-products.b64
+          git add data/topoak-products.json\n          git rm -f data/topoak-products.b64 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Refresh TopOak affiliate product catalog"
             git push
