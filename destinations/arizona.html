@@ -9,12 +9,40 @@
 <style>
 :root{--ink:#18251d;--forest:#243c2d;--moss:#657a4d;--rust:#b85e3c;--sand:#eee8da;--cream:#faf7ef;--gold:#d5ad69;--muted:#77796d;--line:#ded8ca}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.7 'DM Sans',sans-serif}a{color:inherit}header{background:var(--cream);border-bottom:1px solid var(--line);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}.brand{font:700 29px Oswald;letter-spacing:.05em;text-decoration:none}.brand span{color:var(--rust)}.back{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);text-decoration:none}.hero{color:white;background:linear-gradient(90deg,rgba(17,30,21,.88),rgba(17,30,21,.35)),url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2000&q=85') center 55%/cover;padding:90px 22px 100px}.inner{max-width:1120px;margin:auto}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}h1{font:700 clamp(54px,8vw,92px)/.98 Oswald;text-transform:uppercase;margin:14px 0;max-width:800px}h2{font:600 clamp(30px,4vw,43px)/1.1 Oswald;text-transform:uppercase;margin:0 0 10px}.hero p{font-size:16px;color:#eee9df;max-width:660px}.hero-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.button{display:inline-block;padding:12px 17px;background:var(--rust);color:#fff;text-decoration:none;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.button.secondary{background:transparent;border:1px solid #ffffff88}.main{max-width:1120px;margin:auto;padding:48px 22px 75px}.intro{max-width:820px;font-size:17px;color:#566052}.notice{background:#eee8da;border-left:4px solid var(--rust);padding:18px 20px;margin:25px 0 38px;font-size:12px;color:#5c6258}.section-title{display:flex;justify-content:space-between;gap:25px;align-items:end;margin:48px 0 20px}.section-title p{max-width:420px;font-size:12px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);box-shadow:0 8px 24px rgba(24,37,29,.035);display:flex;flex-direction:column}.photo{height:190px;background:var(--photo) center/cover}.body{padding:20px;display:flex;flex-direction:column;flex:1}.tag{font-size:9px;color:var(--rust);font-weight:800;letter-spacing:.16em;text-transform:uppercase}.body h3{font:600 25px/1.08 Oswald;text-transform:uppercase;margin:7px 0}.body p{font-size:12px;color:#6b7066;line-height:1.8;margin:4px 0 14px}.body ul{padding-left:18px;margin:0 0 15px;color:#6b7066;font-size:11px}.body li{margin:4px 0}.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.links a{font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--rust);border-bottom:1px solid var(--rust);padding-bottom:3px}.environment{background:#eee8da;padding:30px;margin:52px 0}.envgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.env{background:#faf7ef;padding:15px}.env b{font:600 18px Oswald;text-transform:uppercase;display:block}.env span{font-size:10px;color:#73766d}.next{background:var(--forest);color:white;padding:30px;margin-top:45px}.next h2{color:#f0c984}.next p{color:#e0e5dc;font-size:13px;max-width:760px}.next a{color:#f0c984;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-size:10px}footer a{color:#e3bd7c}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.envgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){header{padding:13px 17px}.brand{font-size:25px}.back{font-size:8px}.hero{padding:68px 20px 76px}.main{padding:34px 17px 55px}.grid{grid-template-columns:1fr}.photo{height:205px}.section-title{display:block}.section-title p{margin-top:8px}.envgrid{grid-template-columns:1fr 1fr}}
+
+/* FRONTERA shared site-wide navigation */
+.site-header{position:sticky;top:0;z-index:100;background:var(--cream,#faf7ef);border-bottom:1px solid var(--line,#ded8ca);padding:13px max(calc((100% - 1160px)/2),22px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.site-header .brand{font:700 28px/1 Oswald,sans-serif;letter-spacing:.05em;color:var(--ink,#18251d);text-decoration:none}
+.site-header .brand span{color:var(--rust,#b85e3c)}
+.site-header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:9px 15px}
+.site-header nav a{font:800 9px/1.4 'DM Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--ink,#18251d);white-space:nowrap}
+.site-header nav a:hover,.site-header nav a:focus-visible{color:var(--rust,#b85e3c)}
+.menu-toggle{display:none;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line,#ded8ca);background:var(--cream,#faf7ef);color:var(--ink,#18251d);padding:10px 13px;font:800 10px/1 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.menu-toggle:focus-visible,.site-header a:focus-visible,.skip-link:focus-visible{outline:3px solid var(--gold,#d5ad69);outline-offset:4px}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:var(--ink,#18251d);color:white;padding:12px 16px;font-weight:800;border-radius:2px}
+.skip-link:focus{top:12px}
+:target{scroll-margin-top:110px}
+@media(max-width:980px){
+ .site-header{position:sticky;padding:12px 18px}
+ .menu-toggle{display:inline-flex;margin-left:auto;min-height:42px}
+ .site-header nav{display:none;order:5;width:100%;margin:0;padding:12px 0 5px;border-top:1px solid var(--line,#ded8ca);flex-direction:column;align-items:stretch;gap:0}
+ .site-header nav.is-open{display:flex}
+ .site-header nav a{display:flex;align-items:center;min-height:45px;padding:10px 12px;border-bottom:1px solid rgba(24,37,29,.08);font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.site-header nav a{transition:none!important}}
+
 </style>
 </head>
 <body>
-<header><a class="brand" href="../index.html">FRONTERA<span>.</span></a><a class="back" href="../index.html">← Back to FRONTERA</a></header>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+<a class="brand" href="../index.html" aria-label="FRONTERA home">FRONTERA<span>.</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">Explore menu</span></button>
+<nav id="site-navigation" aria-label="Main navigation">
+<a href="../index.html">Home</a><a href="../explore/">Explore USA</a><a href="../index.html#product-finder">Gear finder</a><a href="../experiences/">Experiences</a><a href="../index.html#welcome-outdoors">Community</a><a href="../index.html#field-notes">Field Notes</a><a href="../index.html#expedition">Plan an adventure</a><a href="../categories/fishing-marine.html">Fishing &amp; Marine</a><a href="../services/trail-rescue.html">Trail Rescue</a>
+</nav></header>
 <section class="hero"><div class="inner"><div class="eyebrow">Destinations / Regional collection 01</div><h1>Arizona.<br>Every kind of wild.</h1><p>From Sonoran Desert cactus forests to high-country pines, red-rock canyons and wide-open water, Arizona holds more than one kind of adventure. Start with the landscape. Then build the trip.</p><div class="hero-links"><a class="button" href="#destinations">Explore destinations ↓</a><a class="button secondary" href="https://www.nps.gov/locations/arizona/visit.htm" target="_blank" rel="noopener">Official Arizona park directory ↗</a></div></div></section>
-<main class="main">
+<main id="main-content" class="main">
 <p class="intro">FRONTERA Destinations is being built to connect places with the experiences around them: trails, camping, fishing, boating, off-road routes, lodging, rentals, local guides and the gear that makes each trip possible. This first collection focuses on Arizona as a launch region.</p>
 <div class="notice"><strong>Before you go:</strong> Access, fees, permits, road conditions, weather, fire restrictions and closures can change. Use the official land manager's current alerts and trip-planning pages linked below. Some places cross tribal, federal, state or private land boundaries; respect the rules and communities responsible for each area.</div>
 <div class="section-title" id="destinations"><div><div class="eyebrow">Start exploring</div><h2>Six Arizona frontiers</h2></div><p>These are starting points for discovery—not a live availability or reservation listing. Always confirm access and services with the managing agency.</p></div>
@@ -31,4 +59,11 @@
 <section class="next"><div class="eyebrow">The FRONTERA destination network</div><h2>From place to full experience.</h2><p>Next, this directory will grow beyond the destination itself. We are building toward verified lodging options, campgrounds, RV stays, off-road and watercraft rentals, guided excursions, local outfitters, fishing access, and useful gear comparisons—all connected to the places people want to explore.</p><p>Those services will be added as real partners and reliable information become available. We won't invent availability, prices, permits or business relationships.</p><a href="../index.html#partners">Work with FRONTERA ↗</a></section>
 </main>
 <footer>© 2026 FRONTERA · <a href="../index.html">Return to the outdoor destination</a> · Always verify current access and conditions with the official land manager.</footer>
+<script>
+(function(){const header=document.querySelector('.site-header');if(!header)return;const toggle=header.querySelector('.menu-toggle');const nav=header.querySelector('#site-navigation');if(!toggle||!nav)return;
+ function closeMenu(){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open');toggle.querySelector('.menu-icon').textContent='☰';toggle.querySelector('.menu-label').textContent='Explore menu';}
+ toggle.addEventListener('click',function(){const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);toggle.querySelector('.menu-icon').textContent=open?'×':'☰';toggle.querySelector('.menu-label').textContent=open?'Close menu':'Explore menu';});
+ nav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus();}});window.addEventListener('resize',function(){if(window.innerWidth>980)closeMenu();});
+})();
+</script>
 </body></html>
