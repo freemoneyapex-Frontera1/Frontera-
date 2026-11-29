@@ -30,12 +30,39 @@
 .region h3{font-size:27px}
 .principle{border-left:0;border-top:3px solid var(--gold);box-shadow:0 5px 18px rgba(30,40,30,.045)}
 @media(max-width:760px){.national-welcome{min-height:330px;padding:55px 20px}.region:before{height:130px}}
+
+/* Unified FRONTERA navigation and responsive accessibility */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:var(--ink,#18251d);color:#fff;padding:12px 16px;font-weight:800;border-radius:2px}
+.skip-link:focus{top:12px}
+.site-header{position:relative;z-index:100}
+.menu-toggle{display:none;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line,#ded8ca);background:var(--cream,#faf7ef);color:var(--ink,#18251d);padding:10px 13px;font:800 10px/1 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.menu-toggle:focus-visible{outline:3px solid var(--gold,#d5ad69);outline-offset:3px}
+.site-header nav a[aria-current="page"]{color:var(--rust,#b85e3c);text-decoration:underline;text-underline-offset:5px}
+@media(min-width:981px){
+ .site-header nav{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px 16px}
+ .site-header nav a{white-space:nowrap}
+}
+@media(max-width:980px){
+ .site-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+ .site-header .menu-toggle{display:inline-flex;margin-left:auto}
+ .site-header nav{display:none;order:5;width:100%;margin:0;padding:12px 0 6px;border-top:1px solid var(--line,#ded8ca);flex-direction:column;align-items:stretch;gap:0}
+ .site-header nav.is-open{display:flex}
+ .site-header nav a{display:flex;align-items:center;min-height:44px;padding:10px 12px;border-bottom:1px solid rgba(24,37,29,.08);font-size:11px}
+ .site-header .nav-cta{display:none}
+}
+@media(max-width:560px){
+ .site-header nav a{font-size:12px;min-height:46px}
+ .menu-toggle{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){.site-header nav a{transition:none!important}}
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="top">One destination · Every environment · Every adventure</div>
-<header><a class="logo" href="../index.html">FRONTERA<span>.</span></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="#regions">Explore by region</a><a href="#platform">Our network</a><a href="../destinations/arizona.html">Arizona collection</a><a href="../categories/fishing-marine.html">Fishing & marine</a><a href="../services/trail-rescue.html">Trail Rescue</a><a href="../experiences/">Experiences</a></nav></header>
-<main>
+<header class="site-header"><a class="logo" href="../index.html" aria-label="FRONTERA home">FRONTERA<span>.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">Explore menu</span></button><nav id="site-navigation" aria-label="Main navigation"><a href="../index.html">Home</a><a href="#regions" aria-current="page">Explore USA</a><a href="../index.html#product-finder">Gear finder</a><a href="../experiences/">Experiences</a><a href="../index.html#welcome-outdoors">Community</a><a href="../index.html#field-notes">Field Notes</a><a href="../index.html#expedition">Plan an adventure</a><a href="../categories/fishing-marine.html">Fishing & Marine</a><a href="../services/trail-rescue.html">Trail Rescue</a></nav></header>
+<main id="main-content">
 <section class="hero"><div class="hero-inner"><div class="eyebrow">The national outdoor network</div><h1>FIND YOUR NEXT <em>FRONTIER.</em></h1><p>From the Pacific coast to the Appalachian Mountains, from desert trails to northern lakes, FRONTERA is being built to connect people with outdoor gear, places, local businesses and experiences across the United States.</p><a class="btn" href="#regions">Explore the United States ↗</a></div></section>
 <section class="national-welcome"><div class="national-welcome-inner"><div class="eyebrow">From one horizon to the next</div><h2>America is full of places<br>that make you feel alive.</h2><p>Find the landscapes, communities, and outdoor experiences that make every state worth exploring.</p><a href="#regions" class="btn">Choose your region ↓</a></div></section>
 <section class="section"><div class="wrap"><div class="intro"><div class="eyebrow">Our footprint</div><h2>50 states. Countless ways outside.</h2><p>FRONTERA is a nationwide platform. We organize discovery by region and state so visitors can find relevant destinations and businesses wherever they live or plan to travel. Our first detailed regional collection is Arizona; the national framework is designed to grow state by state.</p></div><div class="regions" id="regions">
@@ -48,4 +75,26 @@
 </div></div></section>
 <section class="section alt" id="platform"><div class="wrap"><div class="intro"><div class="eyebrow">One connected platform</div><h2>More than a gear catalog.</h2><p>Our national network brings four kinds of discovery together. We will expand inventory as real merchants, destinations and experience providers are verified.</p></div><div class="principles"><article class="principle"><b>Marketplace</b><p>Compare outdoor gear, equipment, vehicle accessories, apparel, cooking supplies and products from participating merchants.</p></article><article class="principle"><b>Places & stays</b><p>Discover destinations, campgrounds, RV parks, cabins, hotels and lodging resources with clear links to providers.</p></article><article class="principle"><b>Experiences</b><p>Find rentals, outfitters, guides, fishing charters, tours, excursions and outdoor activities.</p></article><article class="principle"><b>Field Notes</b><p>Learn about environments, wildlife, regional conditions, outdoor skills and trip preparation.</p></article><article class="principle"><b>Local businesses</b><p>Connect with relevant independent businesses across the country—not only national chains.</p></article><article class="principle"><b>Built on trust</b><p>Listings will distinguish verified details, partner relationships, affiliate links and third-party availability.</p></article></div><div class="note"><div class="eyebrow">Explore a national collection</div><h2>Fishing & marine, coast to coast.</h2><p>Discover the fishing, boating and paddle-sports categories FRONTERA is building—from freshwater and saltwater gear to kayaks, marine electronics, water safety and trip-planning resources. <a href="../categories/fishing-marine.html" style="color:#f0c984;font-weight:800">Explore the fishing & marine collection ↗</a></p></div><div class="note"><div class="eyebrow">Our promise</div><h2>Local roots. National reach.</h2><p>Arizona is where our first destination collection begins. California, Florida, Colorado, Maine and every other state belong in the long-term picture. A business is not a confirmed FRONTERA partner simply because it is listed as a prospect; partnership and availability labels will be accurate and transparent.</p></div></div></section>
 </main><footer class="foot">FRONTERA · EVERYTHING OUTDOORS. ONE DESTINATION. · Nationwide discovery, built region by region.</footer>
+
+<script>
+(function(){
+ const header=document.querySelector('.site-header');
+ if(!header)return;
+ const toggle=header.querySelector('.menu-toggle');
+ const nav=header.querySelector('#site-navigation');
+ if(!toggle||!nav)return;
+ function closeMenu(){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open');toggle.querySelector('.menu-icon').textContent='☰';toggle.querySelector('.menu-label').textContent='Explore menu';}
+ toggle.addEventListener('click',function(){
+  const open=toggle.getAttribute('aria-expanded')!=='true';
+  toggle.setAttribute('aria-expanded',String(open));
+  nav.classList.toggle('is-open',open);
+  toggle.querySelector('.menu-icon').textContent=open?'×':'☰';
+  toggle.querySelector('.menu-label').textContent=open?'Close menu':'Explore menu';
+ });
+ nav.addEventListener('click',function(event){if(event.target.closest('a'))closeMenu();});
+ document.addEventListener('keydown',function(event){if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus();}});
+ window.addEventListener('resize',function(){if(window.innerWidth>980)closeMenu();});
+})();
+</script>
+
 </body></html>
