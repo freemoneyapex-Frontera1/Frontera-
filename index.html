@@ -694,6 +694,8 @@ async function loadFronteraCatalog(){
  if(!baseResponse.ok)throw new Error('Main catalog unavailable');
  const baseData=await baseResponse.json();
  const base=Array.isArray(baseData)?baseData:(Array.isArray(baseData.products)?baseData.products:[]);
+ let extras=[];
+ try{
  const feedResponse=await fetch('./data/topoak-products.b64',{cache:'no-store'});
  if(!feedResponse.ok)throw new Error('TopOak feed archive unavailable ('+feedResponse.status+')');
  const encoded=(await feedResponse.text()).trim();
@@ -720,7 +722,7 @@ async function loadFronteraCatalog(){
   if(category==='shelter'&&/tent/.test(name))return 'rooftop tents';
   return undefined;
  };
- const extras=rows.map(row=>{
+ extras=rows.map(row=>{
   const category=classifyTopOak(row);
   return {
   name:row[0],category,subcategory:topOakSubcategory(row,category),url:row[2],price:row[3],image:row[4],
@@ -730,6 +732,10 @@ async function loadFronteraCatalog(){
   tags:['overlanding gear','camping gear'],
   activities:['Camping','Overlanding']
  };});
+
+ }catch(feedError){
+  console.warn('FRONTERA optional TopOak feed unavailable; using the main catalog:',feedError);
+ }
  // Load additional approved merchant feeds independently. A failed partner feed
  // is skipped without affecting TopOak or any other merchant.
  const manifestResponse=await fetch('./data/partner-feeds/manifest.json',{cache:'no-store'});
