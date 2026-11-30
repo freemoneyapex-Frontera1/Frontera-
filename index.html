@@ -1009,7 +1009,7 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
  const attribution=document.getElementById('forecast-attribution'),results=document.getElementById('expedition-results');
  const forecastPanel=form.parentElement.querySelector('.forecast-panel');
  const detailsPanel=results.querySelector('.expedition-details');
- if(forecastPanel&&detailsPanel)detailsPanel.insertBefore(forecastPanel,detailsPanel.firstChild);
+ if(forecastPanel&&detailsPanel){const summary=detailsPanel.querySelector('summary');if(summary)summary.after(forecastPanel);}
  const adventureChoices=[...document.querySelectorAll('.adventure-choice')];
  adventureChoices.forEach(choice=>choice.addEventListener('click',()=>{
   const terrain=document.getElementById('exp-terrain');
