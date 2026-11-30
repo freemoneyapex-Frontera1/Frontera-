@@ -16,6 +16,7 @@ const routes=[
 {title:'Gear finder',desc:'Search outdoor products and compare available listings.',url:'/#product-finder',keys:'gear product products equipment tent tents sleeping bag backpack boots apparel clothing power battery solar water filter light lantern knife camping'}
 ];
 routes.push(
+{title:'Arkansas zipline adventures',desc:'Discover guided canopy tours in the Ozarks, near the Buffalo River and in Hot Springs.',url:'/destinations/arkansas.html#zipline-adventures',keys:'arkansas zipline ziplining zip lines canopy aerial adventureworks ozark mountain ziplines buffalo outdoor center ponca eureka springs hot springs'},
 {title:'Arizona state parks & camping',desc:'Find Arizona parks, campgrounds, cabins and reservation resources.',url:'/destinations/arizona.html#arizona-parks',keys:'arizona state parks campground campgrounds camping cabins reserve campsite park hiking swimming'},
 {title:'Arizona fishing & lake map',desc:'Explore fishing waters, community lakes, stocking information and fishing rules.',url:'/destinations/arizona.html#arizona-fishing',keys:'arizona fishing fish lake lakes community fishing trout bass catfish stocking fish boat map angler'},
 {title:'Arizona wildlife & birdwatching',desc:'Discover wildlife areas, birding destinations and responsible wildlife-viewing resources.',url:'/destinations/arizona.html#arizona-wildlife',keys:'arizona wildlife birds birding birdwatching cranes waterfowl wildlife area nature viewing'},
@@ -24,7 +25,7 @@ routes.push(
 {title:'Arizona boating & water adventures',desc:'Find Arizona boating, paddling, rafting, lake and water-safety resources.',url:'/destinations/arizona.html#arizona-water',keys:'arizona boating boat kayak canoe paddle paddleboard rafting river lake water jet ski watersports'}
 );
 const synonyms={
-bird:'birds birdwatching birding binoculars wildlife',birds:'bird birdwatching birding binoculars wildlife',birdwatching:'birds bird birding wildlife',
+ziplining:'zipline zip lines canopy aerial tours',zipline:'ziplining zip lines canopy aerial tours',bird:'birds birdwatching birding binoculars wildlife',birds:'bird birdwatching birding binoculars wildlife',birdwatching:'birds bird birding wildlife',
 fishing:'fish angler anglers tackle rod reel charter',fish:'fishing anglers tackle',
 food:'cooking cook recipes spices camp kitchen meals',cook:'cooking food kitchen grill stove',
 camping:'camp tent shelter sleep sleeping bag campsite',tent:'tents shelter camping',
@@ -101,8 +102,8 @@ function render(value){
   results.innerHTML+='<div class="fr-search-label">Gear & products</div>'+matchedProducts.map(x=>{const p=x.p;const price=Number(p.price);return '<a class="fr-search-result fr-search-product" href="'+esc(p.url||routeHref('/#product-finder'))+'" target="_blank" rel="noopener noreferrer">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+'<div><strong>'+esc(p.name||'Outdoor product')+'</strong><span>'+esc(p.brand||'FRONTERA listing')+' · '+esc(p.availability||'Check retailer for availability')+'</span></div><div class="fr-search-price">'+(Number.isFinite(price)&&price>0?'$'+price.toLocaleString('en-US',{maximumFractionDigits:2}):'View item')+'</div></a>'}).join('');
  }
  if(!matchedRoutes.length&&!matchedProducts.length){results.innerHTML='<div class="fr-search-result"><strong>Let’s keep exploring.</strong><span>No exact match yet. Try a broader term, or browse destinations and experiences.</span></div><a class="fr-search-result" href="'+esc(routeHref('/explore/'))+'"><strong>Browse Explore USA</strong><span>Start with places and regions.</span></a><a class="fr-search-result" href="'+esc(routeHref('/experiences/'))+'"><strong>Browse outdoor experiences</strong><span>Find guides, rentals and adventures.</span></a>'}
- const activityWords=['fishing','fish','hiking','camping','camp','kayak','paddling','rafting','hunting','atv','utv','offroad','birdwatching','climbing','boating'];
- const locationWords=['arizona','phoenix','tucson','sedona','flagstaff','utah','moab','zion','california','colorado','florida','texas','alaska','maine','montana'];
+ const activityWords=['fishing','fish','hiking','camping','camp','kayak','paddling','rafting','hunting','atv','utv','offroad','birdwatching','climbing','boating','zipline','ziplining'];
+ const locationWords=['arizona','phoenix','tucson','sedona','flagstaff','utah','moab','zion','california','colorado','florida','texas','alaska','maine','montana','arkansas'];
  const hasActivity=terms.some(t=>activityWords.includes(t));
  const hasPlace=terms.some(t=>locationWords.includes(t));
  const hasTripContext=terms.some(t=>['weekend','family','kids','trip','stay','lodging','hotel','cabin','rental','guide','charter'].includes(t));
