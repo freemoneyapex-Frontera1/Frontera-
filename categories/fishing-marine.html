@@ -2,36 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18251d">
-<title>Fishing & Marine | FRONTERA — Everything Outdoors</title>
-<meta name="description" content="Explore fishing, boating and paddle-sports gear, water destinations, trip planning and marine experiences across the United States with FRONTERA.">
+<title>Fishing, Boating & Open Water | FRONTERA</title>
+<meta name="description" content="Explore fishing kayaks, boats, jet skis, marine gear, fishing charters, boat rentals and open-water adventures with FRONTERA.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#18251d;--forest:#243c2d;--moss:#657a4d;--rust:#b85e3c;--sand:#eee8da;--cream:#faf7ef;--gold:#d5ad69;--muted:#77796d;--line:#ded8ca}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.7 'DM Sans',sans-serif}a{color:inherit}header{background:var(--cream);border-bottom:1px solid var(--line);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}.brand{font:700 29px Oswald;letter-spacing:.05em;text-decoration:none}.brand span{color:var(--rust)}.back{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);text-decoration:none}.hero{color:white;background:linear-gradient(90deg,rgba(17,30,21,.9),rgba(17,30,21,.42)),url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=85') center 52%/cover;padding:90px 22px 100px}.inner{max-width:1120px;margin:auto}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}h1{font:700 clamp(54px,8vw,92px)/.98 Oswald;text-transform:uppercase;margin:14px 0;max-width:850px}h2{font:600 clamp(30px,4vw,43px)/1.1 Oswald;text-transform:uppercase;margin:0 0 10px}.hero p{font-size:16px;color:#eee9df;max-width:690px}.hero-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.button{display:inline-block;padding:12px 17px;background:var(--rust);color:#fff;text-decoration:none;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.button.secondary{background:transparent;border:1px solid #ffffff88}.main{max-width:1120px;margin:auto;padding:48px 22px 75px}.intro{max-width:850px;font-size:16px;color:#566052}.notice{background:var(--sand);border-left:4px solid var(--rust);padding:18px 20px;margin:25px 0 38px;font-size:12px;color:#5c6258}.section-title{display:flex;justify-content:space-between;gap:25px;align-items:end;margin:48px 0 20px}.section-title p{max-width:440px;font-size:12px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:#fff;border:1px solid var(--line);padding:22px;border-top:4px solid var(--rust)}.card .num{font:600 13px Oswald;color:var(--rust);letter-spacing:.15em}.card h3{font:600 24px/1.08 Oswald;text-transform:uppercase;margin:8px 0}.card p{font-size:12px;color:#6b7066;line-height:1.8;margin:0}.card ul{padding-left:18px;margin:12px 0 0;color:#6b7066;font-size:11px}.card li{margin:5px 0}.region-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.region{background:#eee8da;padding:19px}.region b{font:600 20px Oswald;text-transform:uppercase;display:block}.region span{font-size:11px;color:#687064}.resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.resource{background:#fff;border:1px solid var(--line);padding:18px}.resource b{font:600 19px Oswald;text-transform:uppercase;display:block}.resource p{font-size:11px;color:#6b7066;margin:5px 0 10px}.resource a{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rust)}.callout{background:var(--forest);color:#fff;padding:30px;margin-top:45px}.callout h2{color:#f0c984}.callout p{color:#e0e5dc;font-size:13px;max-width:850px}.callout a{color:#f0c984;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-size:10px}footer a{color:#e3bd7c}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.region-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){header{padding:13px 17px}.brand{font-size:25px}.back{font-size:8px}.hero{padding:68px 20px 76px}.main{padding:34px 17px 55px}.grid,.region-grid,.resource-grid{grid-template-columns:1fr}.section-title{display:block}.section-title p{margin-top:8px}}
-
-/* FRONTERA shared site-wide navigation */
-.site-header{position:sticky;top:0;z-index:100;background:var(--cream,#faf7ef);border-bottom:1px solid var(--line,#ded8ca);padding:13px max(calc((100% - 1160px)/2),22px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.site-header .brand{font:700 28px/1 Oswald,sans-serif;letter-spacing:.05em;color:var(--ink,#18251d);text-decoration:none}
-.site-header .brand span{color:var(--rust,#b85e3c)}
-.site-header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:9px 15px}
-.site-header nav a{font:800 9px/1.4 'DM Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--ink,#18251d);white-space:nowrap}
-.site-header nav a:hover,.site-header nav a:focus-visible{color:var(--rust,#b85e3c)}
-.menu-toggle{display:none;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line,#ded8ca);background:var(--cream,#faf7ef);color:var(--ink,#18251d);padding:10px 13px;font:800 10px/1 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
-.menu-toggle:focus-visible,.site-header a:focus-visible,.skip-link:focus-visible{outline:3px solid var(--gold,#d5ad69);outline-offset:4px}
-.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:var(--ink,#18251d);color:white;padding:12px 16px;font-weight:800;border-radius:2px}
-.skip-link:focus{top:12px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 'DM Sans',sans-serif}a{color:inherit}
+.site-header{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid var(--line);padding:13px max(calc((100% - 1160px)/2),22px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font:700 28px/1 Oswald,sans-serif;letter-spacing:.05em;text-decoration:none}.brand span{color:var(--rust)}
+.site-header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:9px 15px}.site-header nav a{font:800 9px/1.4 'DM Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.site-header nav a:hover,.site-header nav a:focus-visible{color:var(--rust)}
+.menu-toggle{display:none;align-items:center;gap:9px;border:1px solid var(--line);background:var(--cream);padding:10px 13px;font:800 10px 'DM Sans';letter-spacing:.1em;text-transform:uppercase}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:var(--ink);color:white;padding:12px 16px}.skip-link:focus{top:12px}
 :target{scroll-margin-top:110px}
-@media(max-width:980px){
- .site-header{position:sticky;padding:12px 18px}
- .menu-toggle{display:inline-flex;margin-left:auto;min-height:42px}
- .site-header nav{display:none;order:5;width:100%;margin:0;padding:12px 0 5px;border-top:1px solid var(--line,#ded8ca);flex-direction:column;align-items:stretch;gap:0}
- .site-header nav.is-open{display:flex}
- .site-header nav a{display:flex;align-items:center;min-height:45px;padding:10px 12px;border-bottom:1px solid rgba(24,37,29,.08);font-size:11px}
-}
-@media(prefers-reduced-motion:reduce){.site-header nav a{transition:none!important}}
-
+.hero{min-height:510px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(12,25,19,.9),rgba(12,25,19,.22)),url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=88') center 54%/cover;padding:80px 22px}
+.inner{width:min(1160px,100%);margin:auto}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase}h1{font-size:clamp(54px,8vw,94px);line-height:.94;margin:14px 0;max-width:820px}h2{font-size:clamp(32px,4vw,48px);line-height:1.02;margin:0 0 10px}h3{font-size:23px;line-height:1.05;margin:0 0 8px}
+.hero p{max-width:620px;color:#f0eee6;font-size:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--rust);color:white;text-decoration:none;padding:13px 18px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--rust)}
+.btn.ghost{background:transparent;border-color:#ffffff9c}.btn.dark{background:var(--forest);border-color:var(--forest)}.btn:hover{filter:brightness(1.1)}
+.quickbar{background:var(--forest);color:white;padding:15px 22px}.quickbar .inner{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.quickbar strong{font:600 16px Oswald;text-transform:uppercase;margin-right:8px}.quickbar a{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid #ffffff55;border-radius:30px;padding:8px 12px}.quickbar a:hover{background:#ffffff1c}
+main{max-width:1160px;margin:auto;padding:48px 22px 76px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin:50px 0 20px}.section-head:first-child{margin-top:0}.section-head p{max-width:430px;margin:0;color:var(--muted);font-size:12px}.lead{max-width:780px;color:#596357;font-size:15px;margin:0 0 28px}
+.adventure-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.adventure{min-height:235px;position:relative;overflow:hidden;color:white;text-decoration:none;background:#243c2d;isolation:isolate}
+.adventure:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,15,.88),rgba(10,20,15,.04) 75%),var(--photo) center/cover;z-index:-1;transition:transform .35s}
+.adventure:hover:before{transform:scale(1.05)}
+.adventure .copy{position:absolute;left:17px;right:14px;bottom:17px}.adventure .tag{font-size:9px;letter-spacing:.16em;font-weight:800;color:#f0c984;text-transform:uppercase}.adventure h3{font-size:25px;margin:5px 0}.adventure span:last-child{font-size:11px;color:#eee}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.product{background:white;border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.product-photo{height:165px;background-position:center;background-size:cover;position:relative}
+.product-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101a1430,transparent)}
+.product-body{padding:16px;display:flex;flex-direction:column;flex:1}
+.product .label{font-size:9px;font-weight:800;letter-spacing:.14em;color:var(--rust);text-transform:uppercase;margin-bottom:7px}
+.product h3{font-size:20px}.product p{font-size:11px;color:var(--muted);margin:0 0 15px;flex:1}
+.product .btn{width:100%;margin-top:12px;padding:11px 8px;font-size:9px}
+.mini-note{font-size:10px;color:var(--muted);margin-top:12px}
+.experience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.experience{background:var(--sand);padding:22px;display:flex;flex-direction:column;min-height:205px}
+.experience .icon{font-size:25px;margin-bottom:13px}.experience h3{font-size:23px}.experience p{font-size:12px;color:#62695f;margin:0 0 16px;flex:1}.experience a{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);text-decoration:none}
+.ride-strip{background:var(--ink);color:white;padding:30px;margin-top:50px;display:grid;grid-template-columns:1.2fr 2fr;gap:25px;align-items:center}
+.ride-strip h2{color:#f0c984}.ride-strip p{font-size:12px;color:#d4dbd1;margin:0}.ride-links{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.ride-links a{padding:13px;background:#ffffff12;border:1px solid #ffffff38;text-decoration:none;font-size:11px;font-weight:800}.ride-links a span{display:block;color:#d6bd91;font-size:9px;font-weight:500;margin-top:4px}
+.region-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.region{background:white;border:1px solid var(--line);padding:17px}.region b{font:600 19px Oswald;text-transform:uppercase;display:block}.region span{font-size:11px;color:var(--muted)}
+.safety{margin-top:45px;padding:23px;background:#eee8da;border-left:4px solid var(--rust);display:flex;justify-content:space-between;gap:20px;align-items:center}.safety p{font-size:11px;color:#62695f;margin:4px 0 0;max-width:750px}.safety a{white-space:nowrap;color:var(--rust);font-size:10px;font-weight:800;text-transform:uppercase;text-decoration:none}
+footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-size:10px}footer a{color:#e3bd7c}
+@media(max-width:900px){.adventure-grid,.product-grid{grid-template-columns:repeat(2,1fr)}.ride-strip{grid-template-columns:1fr}.experience-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:980px){.site-header{padding:12px 18px}.menu-toggle{display:inline-flex;margin-left:auto;min-height:42px}.site-header nav{display:none;order:5;width:100%;padding:12px 0 5px;border-top:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.site-header nav.is-open{display:flex}.site-header nav a{display:flex;align-items:center;min-height:45px;padding:10px 12px;border-bottom:1px solid #18251d12;font-size:11px}}
+@media(max-width:600px){.hero{min-height:440px;padding:60px 18px}.hero p{font-size:14px}.quickbar .inner{gap:7px}.quickbar strong{width:100%}main{padding:34px 16px 55px}.section-head{display:block;margin:39px 0 17px}.section-head p{margin-top:8px}.adventure-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.adventure{min-height:190px}.adventure .copy{left:12px;bottom:12px}.adventure h3{font-size:20px}.adventure span:last-child{font-size:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-photo{height:120px}.product-body{padding:12px}.product h3{font-size:18px}.product p{font-size:10px}.experience-grid,.region-grid{grid-template-columns:1fr}.experience{min-height:0}.ride-strip{padding:22px 18px}.ride-links{grid-template-columns:1fr 1fr}.safety{display:block}.safety a{display:inline-block;margin-top:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.adventure:before{transition:none}}
 </style>
 </head>
 <body>
@@ -42,45 +60,74 @@
 <nav id="site-navigation" aria-label="Main navigation">
 <a href="../index.html">Home</a><a href="../explore/">Explore USA</a><a href="../index.html#product-finder">Gear finder</a><a href="../experiences/">Experiences</a><a href="../index.html#welcome-outdoors">Community</a><a href="../index.html#field-notes">Field Notes</a><a href="../index.html#expedition">Plan an adventure</a><a href="../categories/fishing-marine.html">Fishing &amp; Marine</a><a href="../services/trail-rescue.html">Trail Rescue</a>
 </nav></header>
-<section class="hero"><div class="inner"><div class="eyebrow">FRONTERA / Outdoor marketplace</div><h1>Fishing.<br>Boating. Open water.</h1><p>From neighborhood ponds and mountain streams to Great Lakes, coastal fisheries and open-water adventures, discover the equipment, places and experiences that bring people to the water.</p><div class="hero-links"><a class="button" href="#categories">Explore the categories ↓</a><a class="button secondary" href="#trip-planning">Plan a water trip ↗</a></div></div></section>
-<main id="main-content" class="main">
-<p class="intro">FRONTERA's fishing and marine collection is designed for the whole country—not one region or one kind of angler. We are building a connected guide to gear, watercraft, destinations, local outfitters, rentals and on-the-water experiences. The goal is to help people compare choices and find the next place to explore.</p>
-<div class="notice"><strong>How to use this collection:</strong> These are discovery categories and trusted planning resources, not a claim that every product, rental or service is currently available through FRONTERA. Product listings and partner links will be added as merchant relationships and product details are verified. Always check local regulations, licenses, weather, water conditions, equipment ratings and required safety gear before heading out.</div>
-<div class="section-title" id="categories"><div><div class="eyebrow">Build the water setup</div><h2>Explore fishing & marine</h2></div><p>Organized around what people actually need—from choosing a rod to planning a multi-day boating trip.</p></div>
-<div class="grid">
-<article class="card"><span class="num">01 / FRESHWATER</span><h3>Lakes, rivers & streams</h3><p>Gear and trip resources for bass, trout, panfish, catfish, walleye and other freshwater pursuits.</p><ul><li>Rods, reels, line and terminal tackle</li><li>Lures, bait storage and tackle organization</li><li>Waders, nets, landing tools and fish care</li></ul></article>
-<article class="card"><span class="num">02 / SALTWATER</span><h3>Coastal & offshore</h3><p>Explore inshore, surf, pier, bay and offshore fishing equipment and trip-planning needs.</p><ul><li>Saltwater rods, reels, leaders and hooks</li><li>Surf and pier equipment</li><li>Coolers, deck gear and corrosion-resistant tools</li></ul></article>
-<article class="card"><span class="num">03 / PADDLE SPORTS</span><h3>Kayaks, canoes & SUP</h3><p>Compare human-powered ways to explore lakes, protected coastlines and suitable waterways.</p><ul><li>Fishing kayaks and recreational kayaks</li><li>Canoes, paddleboards and packrafts</li><li>Paddles, PFDs, carts and transport systems</li></ul></article>
-<article class="card"><span class="num">04 / BOATING</span><h3>Boats & marine hardware</h3><p>Build a boating setup, maintain a vessel and discover useful equipment for time on the water.</p><ul><li>Boat accessories, anchors and docking gear</li><li>Marine batteries, electrical and lighting</li><li>Maintenance, covers and storage</li></ul></article>
-<article class="card"><span class="num">05 / ELECTRONICS</span><h3>Navigation & fish finding</h3><p>Understand the tools used to navigate, communicate and interpret underwater structure.</p><ul><li>Fish finders, sonar and chartplotters</li><li>GPS, marine radios and communications</li><li>Power systems and electronics accessories</li></ul></article>
-<article class="card"><span class="num">06 / SAFETY & SUPPORT</span><h3>Be ready on the water</h3><p>Safety equipment and practical support gear for boating, paddling and fishing outings.</p><ul><li>Properly sized, approved personal flotation devices</li><li>First-aid, signaling and emergency supplies</li><li>Dry storage, sun protection and weather layers</li></ul></article>
+
+<section class="hero"><div class="inner">
+<div class="eyebrow">FRONTERA / The water is calling</div>
+<h1>Pick your water.<br>Find your adventure.</h1>
+<p>Fishing days, boats, jet skis, kayaks, diving, charters and the gear that gets you out there. Start with what sounds fun—we'll help you explore the options.</p>
+<div class="actions"><a class="btn" href="#choose-adventure">Find your kind of water ↓</a><a class="btn ghost" href="#gear">Explore real gear ↗</a></div>
+</div></section>
+<div class="quickbar"><div class="inner"><strong>Jump right in</strong><a href="#choose-adventure">Choose an adventure</a><a href="#gear">Shop gear</a><a href="#rentals">Rentals &amp; charters</a><a href="#watercraft">Boats &amp; watercraft</a></div></div>
+
+<main id="main-content">
+<p class="lead">You don't have to be an expert—or even own a boat—to enjoy the water. Browse a few directions, compare gear, find a rental or discover a new place to launch. FRONTERA is building this as a water-adventure hub, not just a list of fishing rules.</p>
+
+<div class="section-head" id="choose-adventure"><div><div class="eyebrow">First, what sounds fun?</div><h2>Choose your water adventure</h2></div><p>Tap a card and follow the kind of day you want. No long reading required.</p></div>
+<div class="adventure-grid">
+<a class="adventure" href="#gear" style="--photo:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Freshwater / saltwater</span><h3>Fishing</h3><span>Rods, reels, tackle &amp; fish finders ↗</span></div></a>
+<a class="adventure" href="https://www.getmyboat.com/" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Cruise / fish / explore</span><h3>Boats &amp; pontoons</h3><span>Discover boat rentals ↗</span></div></a>
+<a class="adventure" href="https://www.getmyboat.com/" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Personal watercraft</span><h3>Jet skis</h3><span>Find a PWC rental ↗</span></div></a>
+<a class="adventure" href="https://www.confluenceoutdoor.com/pages/catch-fishing" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Fish / paddle / pedal</span><h3>Fishing kayaks</h3><span>Explore kayak styles ↗</span></div></a>
+<a class="adventure" href="https://www.getmyboat.com/" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Paddle / float / tour</span><h3>Kayaks &amp; SUP</h3><span>Find watercraft and rentals ↗</span></div></a>
+<a class="adventure" href="https://www.boatsetter.com/fishing" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Inshore / offshore</span><h3>Fishing charters</h3><span>Go with a local captain ↗</span></div></a>
+<a class="adventure" href="https://www.padi.com/" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Under the surface</span><h3>Diving &amp; snorkeling</h3><span>Discover underwater adventures ↗</span></div></a>
+<a class="adventure" href="../experiences/"><div class="copy"><span class="tag">Find your next stop</span><h3>Water experiences</h3><span>Browse by state and activity ↗</span></div></a>
 </div>
-<div class="section-title"><div><div class="eyebrow">A national perspective</div><h2>Different waters. Different adventures.</h2></div><p>Our directory will connect regional water environments with relevant products, local businesses and experiences as verified listings are added.</p></div>
+
+<div class="section-head" id="gear"><div><div class="eyebrow">Actual products to explore</div><h2>Gear up for the water</h2></div><p>Real examples—not just categories. Check the retailer for current price, fit, stock and delivery.</p></div>
+<div class="product-grid">
+<article class="product"><div class="product-photo" style="background-image:url('https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=700&q=82')"></div><div class="product-body"><div class="label">Fishing kayak</div><h3>Old Town Sportsman PDL 106</h3><p>Pedal-drive fishing kayak with hands-free forward and reverse propulsion.</p><a class="btn dark" href="https://www.basspro.com/p/old-town-sportsman-pdl-106-pedal-sit-on-top-kayak" target="_blank" rel="noopener">View at Bass Pro ↗</a></div></article>
+<article class="product"><div class="product-photo" style="background-image:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=700&q=82')"></div><div class="product-body"><div class="label">Entry-level fishing boat</div><h3>Ascend 10Si Fishing Kayak</h3><p>A sit-in fishing kayak package for anglers looking for a compact setup.</p><a class="btn dark" href="https://www.basspro.com/p/ascend-10si-sit-in-kayak-fishing-package" target="_blank" rel="noopener">View at Bass Pro ↗</a></div></article>
+<article class="product"><div class="product-photo" style="background-image:url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=82')"></div><div class="product-body"><div class="label">Marine electronics</div><h3>Garmin STRIKER 4 Fishfinder</h3><p>Compact sonar and GPS fish finder for locating fish, structure and marked spots.</p><a class="btn dark" href="https://www.basspro.com/p/garmin-striker-4-sonar-fish-finder-and-gps-plotter" target="_blank" rel="noopener">View at Bass Pro ↗</a></div></article>
+<article class="product"><div class="product-photo" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=82')"></div><div class="product-body"><div class="label">Inflatable kayak</div><h3>NIXY Tahoe Inflatable Kayak</h3><p>A portable tandem-style option for lake and recreational paddling adventures.</p><a class="btn dark" href="https://nixysports.com/products/nixy-inflatable-kayak" target="_blank" rel="noopener">View at NIXY ↗</a></div></article>
+</div>
+<p class="mini-note">These are independent discovery links to retailer/manufacturer pages, not confirmed FRONTERA affiliate partners. Product prices and availability can change. FRONTERA will add tracked partner listings as approvals and authorized product feeds become available.</p>
+
+<section class="ride-strip" id="watercraft"><div><div class="eyebrow">Want something with a motor?</div><h2>Find your ride on the water</h2><p>Explore complete watercraft and boating options—not only accessories. Always verify vessel condition, licensing, registration, safety equipment and local operating rules with the seller or rental operator.</p></div><div class="ride-links">
+<a href="https://www.boattrader.com/" target="_blank" rel="noopener">Powerboats &amp; fishing boats<span>Browse boats for sale</span></a>
+<a href="https://www.getmyboat.com/" target="_blank" rel="noopener">Boat &amp; pontoon rentals<span>Rent by destination</span></a>
+<a href="https://www.sea-doo.com/" target="_blank" rel="noopener">Personal watercraft<span>Explore Sea-Doo models</span></a>
+<a href="https://www.yamahawaverunners.com/" target="_blank" rel="noopener">WaveRunners<span>Explore Yamaha models</span></a>
+<a href="https://www.trackerboats.com/" target="_blank" rel="noopener">Fishing boats<span>Explore Tracker models</span></a>
+<a href="https://nativewatercraft.com/pages/our-kayaks" target="_blank" rel="noopener">Pedal &amp; motor-ready kayaks<span>Explore Native Watercraft</span></a>
+</div></section>
+
+<div class="section-head" id="rentals"><div><div class="eyebrow">Don't own a boat? No problem.</div><h2>Book a day on the water</h2></div><p>Find local captains, boat owners and water experiences. Availability, prices and operator requirements are set by each provider.</p></div>
+<div class="experience-grid">
+<article class="experience"><div class="icon" aria-hidden="true">🎣</div><h3>Fishing charters</h3><p>Compare guided trips, target species, boat details, trip lengths and customer reviews.</p><a href="https://fishingbooker.com/" target="_blank" rel="noopener">Explore FishingBooker ↗</a></article>
+<article class="experience"><div class="icon" aria-hidden="true">🛥️</div><h3>Boat rentals</h3><p>Search powerboats, pontoons, sailboats, yachts and captained outings by location.</p><a href="https://www.getmyboat.com/" target="_blank" rel="noopener">Explore Getmyboat ↗</a></article>
+<article class="experience"><div class="icon" aria-hidden="true">🌊</div><h3>Boat tours &amp; cruises</h3><p>Discover sightseeing, island hopping, swimming, snorkeling and private boat trips.</p><a href="https://boatbooker.com/" target="_blank" rel="noopener">Explore BoatBooker ↗</a></article>
+</div>
+
+<div class="section-head"><div><div class="eyebrow">Explore by region</div><h2>Where will the water take you?</h2></div><p>Start with a region, then narrow down to lakes, rivers, coastlines and local access points.</p></div>
 <div class="region-grid">
-<div class="region"><b>Pacific & Alaska</b><span>Coastal fisheries, salmon rivers, cold-water lakes, offshore and paddle routes.</span></div>
-<div class="region"><b>Southwest & Desert</b><span>Reservoirs, warm-water lakes, river corridors and remote-water trip preparation.</span></div>
-<div class="region"><b>Rocky Mountains</b><span>High-country lakes, trout streams, reservoirs and seasonal conditions.</span></div>
-<div class="region"><b>Great Lakes & Midwest</b><span>Freshwater boating, walleye and bass fisheries, inland lakes and river systems.</span></div>
-<div class="region"><b>Southeast & Gulf</b><span>Estuaries, marshes, flats, coastal boating and warm-water fisheries.</span></div>
-<div class="region"><b>Atlantic & Northeast</b><span>Surf and pier fishing, bays, tidal rivers, lakes and offshore destinations.</span></div>
+<div class="region"><b>Pacific &amp; Alaska</b><span>Salmon rivers, rugged coastlines, cold-water lakes and offshore fishing.</span></div>
+<div class="region"><b>Southwest &amp; Desert</b><span>Reservoirs, warm-water lakes, desert rivers and high-country escapes.</span></div>
+<div class="region"><b>Rocky Mountains</b><span>Trout streams, alpine lakes, reservoirs and scenic paddling.</span></div>
+<div class="region"><b>Great Lakes &amp; Midwest</b><span>Freshwater boating, walleye and bass fishing, inland lakes and rivers.</span></div>
+<div class="region"><b>Southeast &amp; Gulf</b><span>Estuaries, marshes, flats, coastal boating and warm-water fisheries.</span></div>
+<div class="region"><b>Atlantic &amp; Northeast</b><span>Surf and pier fishing, bays, tidal rivers, lakes and offshore destinations.</span></div>
 </div>
-<div class="section-title" id="trip-planning"><div><div class="eyebrow">Plan responsibly</div><h2>Start with reliable information.</h2></div><p>Rules and conditions vary by state, waterbody, season and managing authority. These official resources are starting points—not substitutes for checking local rules.</p></div>
-<div class="resource-grid">
-<article class="resource"><b>U.S. Fish & Wildlife Service</b><p>Federal information about fisheries, aquatic resources and national fish hatcheries.</p><a href="https://www.fws.gov/program/fisheries-and-aquatic-conservation" target="_blank" rel="noopener">Fisheries & aquatic conservation ↗</a></article>
-<article class="resource"><b>NOAA Fisheries</b><p>Marine fisheries, protected resources, regional information and federal saltwater context.</p><a href="https://www.fisheries.noaa.gov/" target="_blank" rel="noopener">NOAA Fisheries ↗</a></article>
-<article class="resource"><b>U.S. Coast Guard Boating</b><p>Boating safety guidance, required equipment information and safe boating resources.</p><a href="https://www.uscgboating.org/" target="_blank" rel="noopener">Boating safety ↗</a></article>
-<article class="resource"><b>BoatUS Foundation</b><p>Boating safety education, courses and practical resources for recreational boaters.</p><a href="https://www.boatus.org/" target="_blank" rel="noopener">Safety courses & resources ↗</a></article>
-<article class="resource"><b>State fishing licenses & regulations</b><p>Fishing licenses, seasons, limits and local rules are administered by state agencies.</p><a href="https://www.fws.gov/program/sport-fish-restoration" target="_blank" rel="noopener">Federal sport-fish restoration overview ↗</a></article>
-<article class="resource"><b>National Weather Service</b><p>Check forecasts, watches and warnings; marine forecasts are especially important before coastal or open-water trips.</p><a href="https://www.weather.gov/" target="_blank" rel="noopener">Weather forecasts & alerts ↗</a></article>
-</div>
-<section class="callout"><div class="eyebrow">The FRONTERA water network</div><h2>From gear to the whole trip.</h2><p>Our next layer is connecting these categories with participating fishing and marine merchants, local tackle shops, marinas, boat and kayak rentals, fishing charters, guides, campgrounds and destinations. National brands help people compare equipment; local operators help them experience the water. Both belong here.</p><p>FRONTERA is a discovery and referral platform. We will label affiliate relationships clearly, distinguish confirmed partners from general resources, and never invent prices, inventory or booking availability.</p><a href="../index.html#partners">Partner with FRONTERA ↗</a></section>
+<div class="actions" style="margin-top:18px"><a class="btn dark" href="../explore/">Explore all 50 states ↗</a><a class="btn" href="../experiences/">Find outdoor experiences ↗</a></div>
+
+<div class="safety"><div><strong>Before you launch</strong><p>Check local fishing rules and licenses, weather and marine forecasts, water conditions, vessel requirements and properly fitted, approved life jackets. Never assume a waterway or rental is suitable for your skill level.</p></div><a href="https://www.uscgboating.org/" target="_blank" rel="noopener">Boating safety ↗</a></div>
 </main>
 <footer>© 2026 FRONTERA · <a href="../explore/">Explore the United States</a> · Everything Outdoors. One Destination.</footer>
 <script>
 (function(){const header=document.querySelector('.site-header');if(!header)return;const toggle=header.querySelector('.menu-toggle');const nav=header.querySelector('#site-navigation');if(!toggle||!nav)return;
- function closeMenu(){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open');toggle.querySelector('.menu-icon').textContent='☰';toggle.querySelector('.menu-label').textContent='Explore menu';}
- toggle.addEventListener('click',function(){const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);toggle.querySelector('.menu-icon').textContent=open?'×':'☰';toggle.querySelector('.menu-label').textContent=open?'Close menu':'Explore menu';});
- nav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus();}});window.addEventListener('resize',function(){if(window.innerWidth>980)closeMenu();});
+function closeMenu(){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open');toggle.querySelector('.menu-icon').textContent='☰';toggle.querySelector('.menu-label').textContent='Explore menu';}
+toggle.addEventListener('click',function(){const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);toggle.querySelector('.menu-icon').textContent=open?'×':'☰';toggle.querySelector('.menu-label').textContent=open?'Close menu':'Explore menu';});
+nav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus();}});window.addEventListener('resize',function(){if(window.innerWidth>980)closeMenu();});
 })();
 </script>
 <script src="../assets/frontera-search.js" defer></script>
