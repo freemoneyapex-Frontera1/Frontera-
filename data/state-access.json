@@ -4,252 +4,402 @@
     {
       "name": "Alabama",
       "slug": "al",
-      "agencyUrl": "https://www.alapark.com/"
+      "agencyUrl": "https://www.alapark.com/",
+      "accessUrl": "https://www.alapark.com/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Alaska",
       "slug": "ak",
-      "agencyUrl": "https://dnr.alaska.gov/parks/"
+      "agencyUrl": "https://dnr.alaska.gov/parks/",
+      "accessUrl": "https://dnr.alaska.gov/parks/passes",
+      "accessLabel": "Official Alaska State Parks passes & permits",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "Arizona",
       "slug": "az",
-      "agencyUrl": "https://azstateparks.com/"
+      "agencyUrl": "https://azstateparks.com/",
+      "accessUrl": "https://azstateparks.com/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Arkansas",
       "slug": "ar",
-      "agencyUrl": "https://www.arkansasstateparks.com/"
+      "agencyUrl": "https://www.arkansasstateparks.com/",
+      "accessUrl": "https://www.arkansasstateparks.com/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "California",
       "slug": "ca",
-      "agencyUrl": "https://www.parks.ca.gov/"
+      "agencyUrl": "https://www.parks.ca.gov/",
+      "accessUrl": "https://parks.ca.gov/?page_id=1049",
+      "accessLabel": "California State Parks pass options",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "Colorado",
       "slug": "co",
-      "agencyUrl": "https://cpw.state.co.us/"
+      "agencyUrl": "https://cpw.state.co.us/",
+      "accessUrl": "https://cpw.state.co.us/parks-passes",
+      "accessLabel": "Colorado Parks & Wildlife pass options",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "Connecticut",
       "slug": "ct",
-      "agencyUrl": "https://portal.ct.gov/deep"
+      "agencyUrl": "https://portal.ct.gov/deep",
+      "accessUrl": "https://portal.ct.gov/deep",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Delaware",
       "slug": "de",
-      "agencyUrl": "https://destateparks.com/"
+      "agencyUrl": "https://destateparks.com/",
+      "accessUrl": "https://destateparks.com/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Florida",
       "slug": "fl",
-      "agencyUrl": "https://www.floridastateparks.org/"
+      "agencyUrl": "https://www.floridastateparks.org/",
+      "accessUrl": "https://www.floridastateparks.org/learn/florida-state-parks-annual-pass",
+      "accessLabel": "Florida State Parks annual entrance passes",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "Georgia",
       "slug": "ga",
-      "agencyUrl": "https://gastateparks.org/"
+      "agencyUrl": "https://gastateparks.org/",
+      "accessUrl": "https://gastateparks.org/ParkPass",
+      "accessLabel": "Georgia State Parks ParkPass",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "Hawaii",
       "slug": "hi",
-      "agencyUrl": "https://dlnr.hawaii.gov/dsp/"
+      "agencyUrl": "https://dlnr.hawaii.gov/dsp/",
+      "accessUrl": "https://dlnr.hawaii.gov/dsp/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Idaho",
       "slug": "id",
-      "agencyUrl": "https://parksandrecreation.idaho.gov/"
+      "agencyUrl": "https://parksandrecreation.idaho.gov/",
+      "accessUrl": "https://parksandrecreation.idaho.gov/idaho-state-parks-passport/",
+      "accessLabel": "Idaho State Parks Passport & vehicle entry",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "Illinois",
       "slug": "il",
-      "agencyUrl": "https://dnr.illinois.gov/"
+      "agencyUrl": "https://dnr.illinois.gov/",
+      "accessUrl": "https://dnr.illinois.gov/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Indiana",
       "slug": "in",
-      "agencyUrl": "https://www.in.gov/dnr/state-parks/"
+      "agencyUrl": "https://www.in.gov/dnr/state-parks/",
+      "accessUrl": "https://www.in.gov/dnr/state-parks/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Iowa",
       "slug": "ia",
-      "agencyUrl": "https://www.iowadnr.gov/"
+      "agencyUrl": "https://www.iowadnr.gov/",
+      "accessUrl": "https://www.iowadnr.gov/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Kansas",
       "slug": "ks",
-      "agencyUrl": "https://ksoutdoors.com/"
+      "agencyUrl": "https://ksoutdoors.com/",
+      "accessUrl": "https://ksoutdoors.com/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Kentucky",
       "slug": "ky",
-      "agencyUrl": "https://parks.ky.gov/"
+      "agencyUrl": "https://parks.ky.gov/",
+      "accessUrl": "https://parks.ky.gov/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Louisiana",
       "slug": "la",
-      "agencyUrl": "https://www.lastateparks.com/"
+      "agencyUrl": "https://www.lastateparks.com/",
+      "accessUrl": "https://www.lastateparks.com/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Maine",
       "slug": "me",
-      "agencyUrl": "https://www.maine.gov/dacf/parks/"
+      "agencyUrl": "https://www.maine.gov/dacf/parks/",
+      "accessUrl": "https://www.maine.gov/dacf/parks/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Maryland",
       "slug": "md",
-      "agencyUrl": "https://dnr.maryland.gov/publiclands/Pages/default.aspx"
+      "agencyUrl": "https://dnr.maryland.gov/publiclands/Pages/default.aspx",
+      "accessUrl": "https://dnr.maryland.gov/publiclands/Pages/default.aspx",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Massachusetts",
       "slug": "ma",
-      "agencyUrl": "https://www.mass.gov/orgs/department-of-conservation-recreation"
+      "agencyUrl": "https://www.mass.gov/orgs/department-of-conservation-recreation",
+      "accessUrl": "https://www.mass.gov/orgs/department-of-conservation-recreation",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Michigan",
       "slug": "mi",
-      "agencyUrl": "https://www.michigan.gov/dnr"
+      "agencyUrl": "https://www.michigan.gov/dnr",
+      "accessUrl": "https://www.michigan.gov/dnr",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Minnesota",
       "slug": "mn",
-      "agencyUrl": "https://www.dnr.state.mn.us/state_parks/index.html"
+      "agencyUrl": "https://www.dnr.state.mn.us/state_parks/index.html",
+      "accessUrl": "https://www.dnr.state.mn.us/state_parks/index.html",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Mississippi",
       "slug": "ms",
-      "agencyUrl": "https://www.mdwfp.com/parks-destinations/state-parks"
+      "agencyUrl": "https://www.mdwfp.com/parks-destinations/state-parks",
+      "accessUrl": "https://www.mdwfp.com/parks-destinations/state-parks",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Missouri",
       "slug": "mo",
-      "agencyUrl": "https://mostateparks.com/"
+      "agencyUrl": "https://mostateparks.com/",
+      "accessUrl": "https://mostateparks.com/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Montana",
       "slug": "mt",
-      "agencyUrl": "https://fwp.mt.gov/stateparks"
+      "agencyUrl": "https://fwp.mt.gov/stateparks",
+      "accessUrl": "https://fwp.mt.gov/stateparks",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Nebraska",
       "slug": "ne",
-      "agencyUrl": "https://outdoornebraska.gov/parks/"
+      "agencyUrl": "https://outdoornebraska.gov/parks/",
+      "accessUrl": "https://outdoornebraska.gov/parks/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Nevada",
       "slug": "nv",
-      "agencyUrl": "https://parks.nv.gov/"
+      "agencyUrl": "https://parks.nv.gov/",
+      "accessUrl": "https://parks.nv.gov/fees/annual-permits",
+      "accessLabel": "Nevada State Parks annual permits",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "New Hampshire",
       "slug": "nh",
-      "agencyUrl": "https://www.nhstateparks.org/"
+      "agencyUrl": "https://www.nhstateparks.org/",
+      "accessUrl": "https://www.nhstateparks.org/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "New Jersey",
       "slug": "nj",
-      "agencyUrl": "https://www.nj.gov/dep/parksandforests/"
+      "agencyUrl": "https://www.nj.gov/dep/parksandforests/",
+      "accessUrl": "https://www.nj.gov/dep/parksandforests/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "New Mexico",
       "slug": "nm",
-      "agencyUrl": "https://www.emnrd.nm.gov/spd/"
+      "agencyUrl": "https://www.emnrd.nm.gov/spd/",
+      "accessUrl": "https://www.emnrd.nm.gov/spd/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "New York",
       "slug": "ny",
-      "agencyUrl": "https://parks.ny.gov/"
+      "agencyUrl": "https://parks.ny.gov/",
+      "accessUrl": "https://shop.parks.ny.gov/store/passes/empire-pass",
+      "accessLabel": "New York Empire Pass — official store",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "North Carolina",
       "slug": "nc",
-      "agencyUrl": "https://www.ncparks.gov/"
+      "agencyUrl": "https://www.ncparks.gov/",
+      "accessUrl": "https://www.ncparks.gov/about-us/annual-passes",
+      "accessLabel": "North Carolina State Parks annual passes",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "North Dakota",
       "slug": "nd",
-      "agencyUrl": "https://www.parkrec.nd.gov/"
+      "agencyUrl": "https://www.parkrec.nd.gov/",
+      "accessUrl": "https://www.parkrec.nd.gov/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Ohio",
       "slug": "oh",
-      "agencyUrl": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property"
+      "agencyUrl": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property",
+      "accessUrl": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Oklahoma",
       "slug": "ok",
-      "agencyUrl": "https://www.travelok.com/state-parks"
+      "agencyUrl": "https://www.travelok.com/state-parks",
+      "accessUrl": "https://www.travelok.com/state-parks",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Oregon",
       "slug": "or",
-      "agencyUrl": "https://stateparks.oregon.gov/"
+      "agencyUrl": "https://stateparks.oregon.gov/",
+      "accessUrl": "https://stateparks.oregon.gov/index.cfm?do=visit.parking",
+      "accessLabel": "Oregon State Parks day-use parking permits",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "Pennsylvania",
       "slug": "pa",
-      "agencyUrl": "https://www.dcnr.pa.gov/StateParks/Pages/default.aspx"
+      "agencyUrl": "https://www.dcnr.pa.gov/StateParks/Pages/default.aspx",
+      "accessUrl": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks",
+      "accessLabel": "Pennsylvania State Parks — free entry & reservations",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "Rhode Island",
       "slug": "ri",
-      "agencyUrl": "https://riparks.ri.gov/"
+      "agencyUrl": "https://riparks.ri.gov/",
+      "accessUrl": "https://riparks.ri.gov/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "South Carolina",
       "slug": "sc",
-      "agencyUrl": "https://southcarolinaparks.com/"
+      "agencyUrl": "https://southcarolinaparks.com/",
+      "accessUrl": "https://southcarolinaparks.com/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "South Dakota",
       "slug": "sd",
-      "agencyUrl": "https://gfp.sd.gov/parks/"
+      "agencyUrl": "https://gfp.sd.gov/parks/",
+      "accessUrl": "https://gfp.sd.gov/parks/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Tennessee",
       "slug": "tn",
-      "agencyUrl": "https://tnstateparks.com/"
+      "agencyUrl": "https://tnstateparks.com/",
+      "accessUrl": "https://tnstateparks.com/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Texas",
       "slug": "tx",
-      "agencyUrl": "https://tpwd.texas.gov/state-parks/"
+      "agencyUrl": "https://tpwd.texas.gov/state-parks/",
+      "accessUrl": "https://tpwd.texas.gov/state-parks/park-information/passes/park-passes/",
+      "accessLabel": "Texas State Parks passes",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "Utah",
       "slug": "ut",
-      "agencyUrl": "https://stateparks.utah.gov/"
+      "agencyUrl": "https://stateparks.utah.gov/",
+      "accessUrl": "https://stateparks.utah.gov/park-passes/",
+      "accessLabel": "Utah State Parks park passes",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "Vermont",
       "slug": "vt",
-      "agencyUrl": "https://vtstateparks.com/"
+      "agencyUrl": "https://vtstateparks.com/",
+      "accessUrl": "https://www.vtstateparks.com/day-use",
+      "accessLabel": "Vermont State Parks day-use fees & passes",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "Virginia",
       "slug": "va",
-      "agencyUrl": "https://www.dcr.virginia.gov/state-parks/"
+      "agencyUrl": "https://www.dcr.virginia.gov/state-parks/",
+      "accessUrl": "https://www.virginiastateparks.gov/state-parks/passes",
+      "accessLabel": "Virginia State Parks annual passes",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "Washington",
       "slug": "wa",
-      "agencyUrl": "https://parks.wa.gov/"
+      "agencyUrl": "https://parks.wa.gov/",
+      "accessUrl": "https://parks.wa.gov/passes-permits/get-park-pass/discover-pass",
+      "accessLabel": "Washington Discover Pass & other passes",
+      "accessType": "Direct pass / entry information"
     },
     {
       "name": "West Virginia",
       "slug": "wv",
-      "agencyUrl": "https://wvstateparks.com/"
+      "agencyUrl": "https://wvstateparks.com/",
+      "accessUrl": "https://wvstateparks.com/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Wisconsin",
       "slug": "wi",
-      "agencyUrl": "https://dnr.wisconsin.gov/topic/parks"
+      "agencyUrl": "https://dnr.wisconsin.gov/topic/parks",
+      "accessUrl": "https://dnr.wisconsin.gov/topic/parks",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     },
     {
       "name": "Wyoming",
       "slug": "wy",
-      "agencyUrl": "https://wyoparks.wyo.gov/"
+      "agencyUrl": "https://wyoparks.wyo.gov/",
+      "accessUrl": "https://wyoparks.wyo.gov/",
+      "accessLabel": "Official state parks agency & access information",
+      "accessType": "Agency starting point — check destination-specific fees, permits and reservations"
     }
   ]
 }
