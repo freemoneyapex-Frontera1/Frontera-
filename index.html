@@ -1062,7 +1062,7 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   if(!guides.some(x=>x.name==='Arizona'))guides.push({name:'Arizona',abbr:'az',region:'Southwest & Texas',tagline:'Desert canyons, pine forests and high-country lakes',places:['Grand Canyon National Park','Saguaro National Park','Coconino National Forest'],activities:['Hiking','camping','fishing','off-road riding']});
   if(!guides.some(x=>x.name==='Utah'))guides.push({name:'Utah',abbr:'ut',region:'Rocky Mountains',tagline:'Red-rock country, alpine peaks and extraordinary public lands',places:['Zion National Park','Arches National Park','Canyonlands National Park'],activities:['Hiking','camping','climbing','off-road touring']});
   const q=nrm(place);
-  let state=guides.find(x=>q===nrm(x.name)||q.includes(nrm(x.name))||q===nrm(x.abbr));
+  let state=guides.find(x=>q===nrm(x.name)||q.split(' ').includes(nrm(x.abbr))||q.includes(nrm(x.name)));
   if(!state)state=guides.find(x=>(x.places||[]).some(p=>q.includes(nrm(p))||nrm(p).includes(q)));
   if(!state)state=guides.find(x=>(x.places||[]).some(p=>nrm(p).split(' ').some(w=>w.length>4&&q.includes(w))));
   const stateName=state?.name||place;
