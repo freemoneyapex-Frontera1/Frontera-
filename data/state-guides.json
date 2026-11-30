@@ -1,0 +1,917 @@
+{
+  "states": [
+    {
+      "name": "Alabama",
+      "abbr": "al",
+      "region": "Southeast",
+      "tagline": "River country, pine forests and Gulf Coast",
+      "places": [
+        "Little River Canyon",
+        "Cheaha State Park",
+        "Gulf State Park",
+        "Bankhead National Forest"
+      ],
+      "activities": [
+        "Paddling",
+        "fishing",
+        "hiking",
+        "camping",
+        "coastal days"
+      ]
+    },
+    {
+      "name": "Alaska",
+      "abbr": "ak",
+      "region": "Pacific & West",
+      "tagline": "Wild country on an extraordinary scale",
+      "places": [
+        "Denali National Park",
+        "Kenai Fjords",
+        "Chugach State Park",
+        "Tongass National Forest"
+      ],
+      "activities": [
+        "Wildlife viewing",
+        "backpacking",
+        "sea kayaking",
+        "fishing",
+        "glacier trips"
+      ]
+    },
+    {
+      "name": "Arkansas",
+      "abbr": "ar",
+      "region": "Southwest & Texas",
+      "tagline": "Ozark ridges, clear rivers and lake country",
+      "places": [
+        "Buffalo National River",
+        "Ozark National Forest",
+        "Petit Jean State Park",
+        "Hot Springs National Park"
+      ],
+      "activities": [
+        "Paddling",
+        "trout fishing",
+        "hiking",
+        "mountain biking",
+        "camping"
+      ]
+    },
+    {
+      "name": "California",
+      "abbr": "ca",
+      "region": "Pacific & West",
+      "tagline": "Pacific coast, giant forests and high alpine country",
+      "places": [
+        "Yosemite National Park",
+        "Redwood National and State Parks",
+        "Joshua Tree National Park",
+        "Point Reyes"
+      ],
+      "activities": [
+        "Surfing",
+        "backpacking",
+        "climbing",
+        "paddling",
+        "desert exploring"
+      ]
+    },
+    {
+      "name": "Colorado",
+      "abbr": "co",
+      "region": "Rocky Mountains",
+      "tagline": "High country, alpine lakes and legendary backroads",
+      "places": [
+        "Rocky Mountain National Park",
+        "Great Sand Dunes",
+        "Black Canyon of the Gunnison",
+        "San Juan National Forest"
+      ],
+      "activities": [
+        "Hiking",
+        "skiing",
+        "rafting",
+        "mountain biking",
+        "camping"
+      ]
+    },
+    {
+      "name": "Connecticut",
+      "abbr": "ct",
+      "region": "Northeast & Mid-Atlantic",
+      "tagline": "Woodland trails and a historic shoreline",
+      "places": [
+        "Sleeping Giant State Park",
+        "Hammonasset Beach",
+        "Devil's Hopyard",
+        "Connecticut River"
+      ],
+      "activities": [
+        "Coastal paddling",
+        "hiking",
+        "cycling",
+        "fishing",
+        "camping"
+      ]
+    },
+    {
+      "name": "Delaware",
+      "abbr": "de",
+      "region": "Northeast & Mid-Atlantic",
+      "tagline": "Atlantic beaches, bays and quiet coastal nature",
+      "places": [
+        "Cape Henlopen State Park",
+        "Delaware Seashore",
+        "Bombay Hook",
+        "Trap Pond"
+      ],
+      "activities": [
+        "Beach days",
+        "surf fishing",
+        "birdwatching",
+        "paddling",
+        "cycling"
+      ]
+    },
+    {
+      "name": "Florida",
+      "abbr": "fl",
+      "region": "Southeast",
+      "tagline": "Springs, wetlands, islands and two coastlines",
+      "places": [
+        "Everglades National Park",
+        "Biscayne National Park",
+        "Dry Tortugas",
+        "Ocala National Forest"
+      ],
+      "activities": [
+        "Paddling",
+        "snorkeling",
+        "fishing",
+        "wildlife viewing",
+        "camping"
+      ]
+    },
+    {
+      "name": "Georgia",
+      "abbr": "ga",
+      "region": "Southeast",
+      "tagline": "Blue Ridge mountains to salt-marsh coast",
+      "places": [
+        "Chattahoochee National Forest",
+        "Amicalola Falls",
+        "Okefenokee",
+        "Cumberland Island"
+      ],
+      "activities": [
+        "Hiking",
+        "paddling",
+        "fishing",
+        "backpacking",
+        "coastal wildlife"
+      ]
+    },
+    {
+      "name": "Hawaii",
+      "abbr": "hi",
+      "region": "Pacific & West",
+      "tagline": "Volcanic islands, rainforest and Pacific water",
+      "places": [
+        "Hawaiʻi Volcanoes National Park",
+        "Haleakalā",
+        "Nā Pali Coast",
+        "Kalalau Trail"
+      ],
+      "activities": [
+        "Snorkeling",
+        "hiking",
+        "surfing",
+        "paddling",
+        "volcanic landscapes"
+      ]
+    },
+    {
+      "name": "Idaho",
+      "abbr": "id",
+      "region": "Rocky Mountains",
+      "tagline": "Wild rivers, deep forests and rugged mountains",
+      "places": [
+        "Sawtooth National Recreation Area",
+        "Craters of the Moon",
+        "Hells Canyon",
+        "Salmon-Challis Forest"
+      ],
+      "activities": [
+        "Whitewater rafting",
+        "hiking",
+        "fishing",
+        "camping",
+        "mountain biking"
+      ]
+    },
+    {
+      "name": "Illinois",
+      "abbr": "il",
+      "region": "Midwest & Great Lakes",
+      "tagline": "Prairie, river bluffs and Great Lakes shoreline",
+      "places": [
+        "Shawnee National Forest",
+        "Starved Rock",
+        "Illinois Beach",
+        "Mississippi Palisades"
+      ],
+      "activities": [
+        "Hiking",
+        "paddling",
+        "birdwatching",
+        "fishing",
+        "cycling"
+      ]
+    },
+    {
+      "name": "Indiana",
+      "abbr": "in",
+      "region": "Midwest & Great Lakes",
+      "tagline": "Dunes, forests and winding waterways",
+      "places": [
+        "Indiana Dunes",
+        "Brown County State Park",
+        "Turkey Run",
+        "Hoosier National Forest"
+      ],
+      "activities": [
+        "Hiking",
+        "paddling",
+        "fishing",
+        "camping",
+        "cycling"
+      ]
+    },
+    {
+      "name": "Iowa",
+      "abbr": "ia",
+      "region": "Midwest & Great Lakes",
+      "tagline": "River corridors, prairie and rolling countryside",
+      "places": [
+        "Effigy Mounds",
+        "Maquoketa Caves",
+        "Loess Hills",
+        "Backbone State Park"
+      ],
+      "activities": [
+        "Cycling",
+        "paddling",
+        "fishing",
+        "birdwatching",
+        "camping"
+      ]
+    },
+    {
+      "name": "Kansas",
+      "abbr": "ks",
+      "region": "Midwest & Great Lakes",
+      "tagline": "Open prairie, reservoirs and big-sky horizons",
+      "places": [
+        "Tallgrass Prairie National Preserve",
+        "Konza Prairie",
+        "Wilson State Park",
+        "Cheney State Park"
+      ],
+      "activities": [
+        "Hiking",
+        "birdwatching",
+        "fishing",
+        "boating",
+        "camping"
+      ]
+    },
+    {
+      "name": "Kentucky",
+      "abbr": "ky",
+      "region": "Southeast",
+      "tagline": "Cave country, forested hills and bluegrass waterways",
+      "places": [
+        "Mammoth Cave",
+        "Red River Gorge",
+        "Daniel Boone National Forest",
+        "Land Between the Lakes"
+      ],
+      "activities": [
+        "Caving",
+        "climbing",
+        "paddling",
+        "hiking",
+        "fishing"
+      ]
+    },
+    {
+      "name": "Louisiana",
+      "abbr": "la",
+      "region": "Southwest & Texas",
+      "tagline": "Bayous, wetlands and wild Gulf waters",
+      "places": [
+        "Jean Lafitte",
+        "Atchafalaya",
+        "Kisatchie National Forest",
+        "Rockefeller Wildlife Refuge"
+      ],
+      "activities": [
+        "Fishing",
+        "paddling",
+        "birdwatching",
+        "boating",
+        "wildlife viewing"
+      ]
+    },
+    {
+      "name": "Maine",
+      "abbr": "me",
+      "region": "Northeast & Mid-Atlantic",
+      "tagline": "Rocky Atlantic shores, lakes and northern forest",
+      "places": [
+        "Acadia National Park",
+        "Baxter State Park",
+        "Allagash Wilderness Waterway",
+        "Moosehead Lake"
+      ],
+      "activities": [
+        "Sea kayaking",
+        "hiking",
+        "fishing",
+        "camping",
+        "wildlife watching"
+      ]
+    },
+    {
+      "name": "Maryland",
+      "abbr": "md",
+      "region": "Northeast & Mid-Atlantic",
+      "tagline": "Chesapeake waterways and Appalachian trails",
+      "places": [
+        "Assateague Island",
+        "C&O Canal",
+        "Patapsco Valley",
+        "Deep Creek Lake"
+      ],
+      "activities": [
+        "Paddling",
+        "sailing",
+        "fishing",
+        "hiking",
+        "birdwatching"
+      ]
+    },
+    {
+      "name": "Massachusetts",
+      "abbr": "ma",
+      "region": "Northeast & Mid-Atlantic",
+      "tagline": "Cape shores, island trails and inland forests",
+      "places": [
+        "Cape Cod National Seashore",
+        "Mount Greylock",
+        "Boston Harbor Islands",
+        "Walden Pond"
+      ],
+      "activities": [
+        "Coastal hiking",
+        "paddling",
+        "cycling",
+        "fishing",
+        "camping"
+      ]
+    },
+    {
+      "name": "Michigan",
+      "abbr": "mi",
+      "region": "Midwest & Great Lakes",
+      "tagline": "Four Great Lakes, forests and freshwater adventure",
+      "places": [
+        "Pictured Rocks",
+        "Sleeping Bear Dunes",
+        "Isle Royale",
+        "Porcupine Mountains"
+      ],
+      "activities": [
+        "Kayaking",
+        "boating",
+        "fishing",
+        "hiking",
+        "camping"
+      ]
+    },
+    {
+      "name": "Minnesota",
+      "abbr": "mn",
+      "region": "Midwest & Great Lakes",
+      "tagline": "Northwoods lakes and boundary waters",
+      "places": [
+        "Boundary Waters Canoe Area",
+        "Voyageurs",
+        "Itasca State Park",
+        "Superior National Forest"
+      ],
+      "activities": [
+        "Canoe camping",
+        "fishing",
+        "hiking",
+        "boating",
+        "winter recreation"
+      ]
+    },
+    {
+      "name": "Mississippi",
+      "abbr": "ms",
+      "region": "Southeast",
+      "tagline": "Delta waterways, pine forests and Gulf shoreline",
+      "places": [
+        "Gulf Islands National Seashore",
+        "Natchez Trace",
+        "De Soto Forest",
+        "Sandhill Crane Refuge"
+      ],
+      "activities": [
+        "Fishing",
+        "paddling",
+        "boating",
+        "birdwatching",
+        "camping"
+      ]
+    },
+    {
+      "name": "Missouri",
+      "abbr": "mo",
+      "region": "Midwest & Great Lakes",
+      "tagline": "Ozark rivers, caves and wooded hills",
+      "places": [
+        "Ozark National Scenic Riverways",
+        "Mark Twain Forest",
+        "Katy Trail",
+        "Lake of the Ozarks"
+      ],
+      "activities": [
+        "Floating",
+        "fishing",
+        "hiking",
+        "caving",
+        "cycling"
+      ]
+    },
+    {
+      "name": "Montana",
+      "abbr": "mt",
+      "region": "Rocky Mountains",
+      "tagline": "Big skies, glacier country and wild rivers",
+      "places": [
+        "Glacier National Park",
+        "Yellowstone",
+        "Bob Marshall Wilderness",
+        "Flathead Forest"
+      ],
+      "activities": [
+        "Backpacking",
+        "fly fishing",
+        "rafting",
+        "wildlife watching",
+        "camping"
+      ]
+    },
+    {
+      "name": "Nebraska",
+      "abbr": "ne",
+      "region": "Midwest & Great Lakes",
+      "tagline": "Sandhills, prairie and river migration routes",
+      "places": [
+        "Niobrara River",
+        "Scotts Bluff",
+        "Nebraska National Forest",
+        "Lake McConaughy"
+      ],
+      "activities": [
+        "Paddling",
+        "birdwatching",
+        "fishing",
+        "hiking",
+        "camping"
+      ]
+    },
+    {
+      "name": "Nevada",
+      "abbr": "nv",
+      "region": "Pacific & West",
+      "tagline": "Desert basins, alpine lakes and wide-open ranges",
+      "places": [
+        "Great Basin National Park",
+        "Lake Tahoe Nevada State Park",
+        "Valley of Fire",
+        "Red Rock Canyon"
+      ],
+      "activities": [
+        "Hiking",
+        "climbing",
+        "off-road touring",
+        "paddling",
+        "stargazing"
+      ]
+    },
+    {
+      "name": "New Hampshire",
+      "abbr": "nh",
+      "region": "Northeast & Mid-Atlantic",
+      "tagline": "White Mountain peaks and northern lakes",
+      "places": [
+        "White Mountain National Forest",
+        "Franconia Notch",
+        "Mount Washington",
+        "Lake Winnipesaukee"
+      ],
+      "activities": [
+        "Hiking",
+        "skiing",
+        "paddling",
+        "fishing",
+        "camping"
+      ]
+    },
+    {
+      "name": "New Jersey",
+      "abbr": "nj",
+      "region": "Northeast & Mid-Atlantic",
+      "tagline": "Jersey Shore, pine barrens and river trails",
+      "places": [
+        "Delaware Water Gap",
+        "Gateway National Recreation Area",
+        "Wharton State Forest",
+        "Island Beach"
+      ],
+      "activities": [
+        "Beach activities",
+        "paddling",
+        "birdwatching",
+        "fishing",
+        "cycling"
+      ]
+    },
+    {
+      "name": "New Mexico",
+      "abbr": "nm",
+      "region": "Southwest & Texas",
+      "tagline": "High desert, ancient cultures and mountain forests",
+      "places": [
+        "White Sands",
+        "Carlsbad Caverns",
+        "Bandelier",
+        "Gila Wilderness"
+      ],
+      "activities": [
+        "Hiking",
+        "stargazing",
+        "climbing",
+        "camping",
+        "mountain biking"
+      ]
+    },
+    {
+      "name": "New York",
+      "abbr": "ny",
+      "region": "Northeast & Mid-Atlantic",
+      "tagline": "Adirondack wilderness, lakes and Atlantic coast",
+      "places": [
+        "Adirondack Park",
+        "Catskill Park",
+        "Letchworth",
+        "Fire Island"
+      ],
+      "activities": [
+        "Paddling",
+        "hiking",
+        "fishing",
+        "skiing",
+        "camping"
+      ]
+    },
+    {
+      "name": "North Carolina",
+      "abbr": "nc",
+      "region": "Southeast",
+      "tagline": "Blue Ridge mountains, forests and Outer Banks",
+      "places": [
+        "Great Smoky Mountains",
+        "Pisgah Forest",
+        "Cape Hatteras",
+        "Uwharrie Forest"
+      ],
+      "activities": [
+        "Hiking",
+        "whitewater",
+        "surf fishing",
+        "paddling",
+        "camping"
+      ]
+    },
+    {
+      "name": "North Dakota",
+      "abbr": "nd",
+      "region": "Midwest & Great Lakes",
+      "tagline": "Badlands, prairie lakes and open skies",
+      "places": [
+        "Theodore Roosevelt National Park",
+        "Lake Sakakawea",
+        "Turtle Mountain",
+        "Sheyenne Grassland"
+      ],
+      "activities": [
+        "Hiking",
+        "fishing",
+        "birdwatching",
+        "boating",
+        "camping"
+      ]
+    },
+    {
+      "name": "Ohio",
+      "abbr": "oh",
+      "region": "Midwest & Great Lakes",
+      "tagline": "Lake Erie shores, wooded gorges and river country",
+      "places": [
+        "Cuyahoga Valley",
+        "Hocking Hills",
+        "Wayne National Forest",
+        "Lake Erie Islands"
+      ],
+      "activities": [
+        "Hiking",
+        "paddling",
+        "fishing",
+        "cycling",
+        "camping"
+      ]
+    },
+    {
+      "name": "Oklahoma",
+      "abbr": "ok",
+      "region": "Southwest & Texas",
+      "tagline": "Red-rock mesas, prairie and lake country",
+      "places": [
+        "Wichita Mountains",
+        "Beavers Bend",
+        "Chickasaw NRA",
+        "Gloss Mountain"
+      ],
+      "activities": [
+        "Fishing",
+        "boating",
+        "hiking",
+        "off-road recreation",
+        "camping"
+      ]
+    },
+    {
+      "name": "Oregon",
+      "abbr": "or",
+      "region": "Pacific & West",
+      "tagline": "Pacific coast, volcanic peaks and evergreen forests",
+      "places": [
+        "Crater Lake",
+        "Columbia River Gorge",
+        "Mount Hood Forest",
+        "Oregon Dunes"
+      ],
+      "activities": [
+        "Hiking",
+        "surfing",
+        "rafting",
+        "mountain biking",
+        "camping"
+      ]
+    },
+    {
+      "name": "Pennsylvania",
+      "abbr": "pa",
+      "region": "Northeast & Mid-Atlantic",
+      "tagline": "Appalachian forests, river valleys and wild water",
+      "places": [
+        "Allegheny National Forest",
+        "Delaware Water Gap",
+        "Ohiopyle",
+        "Pine Creek Gorge"
+      ],
+      "activities": [
+        "Hiking",
+        "whitewater",
+        "fishing",
+        "cycling",
+        "camping"
+      ]
+    },
+    {
+      "name": "Rhode Island",
+      "abbr": "ri",
+      "region": "Northeast & Mid-Atlantic",
+      "tagline": "Small-state shoreline and saltwater escapes",
+      "places": [
+        "Block Island Refuge",
+        "Ninigret Refuge",
+        "Colt State Park",
+        "Arcadia Management Area"
+      ],
+      "activities": [
+        "Sailing",
+        "kayaking",
+        "beach days",
+        "fishing",
+        "cycling"
+      ]
+    },
+    {
+      "name": "South Carolina",
+      "abbr": "sc",
+      "region": "Southeast",
+      "tagline": "Lowcountry marshes, barrier islands and forest trails",
+      "places": [
+        "Congaree National Park",
+        "ACE Basin",
+        "Francis Marion Forest",
+        "Huntington Beach"
+      ],
+      "activities": [
+        "Kayaking",
+        "fishing",
+        "birdwatching",
+        "hiking",
+        "boating"
+      ]
+    },
+    {
+      "name": "South Dakota",
+      "abbr": "sd",
+      "region": "Midwest & Great Lakes",
+      "tagline": "Black Hills, prairie and dramatic badlands",
+      "places": [
+        "Badlands National Park",
+        "Wind Cave",
+        "Custer State Park",
+        "Black Hills Forest"
+      ],
+      "activities": [
+        "Hiking",
+        "cycling",
+        "wildlife watching",
+        "fishing",
+        "camping"
+      ]
+    },
+    {
+      "name": "Tennessee",
+      "abbr": "tn",
+      "region": "Southeast",
+      "tagline": "Smoky Mountain ridges and winding rivers",
+      "places": [
+        "Great Smoky Mountains",
+        "Cherokee National Forest",
+        "Big South Fork",
+        "Fall Creek Falls"
+      ],
+      "activities": [
+        "Hiking",
+        "paddling",
+        "fishing",
+        "climbing",
+        "camping"
+      ]
+    },
+    {
+      "name": "Texas",
+      "abbr": "tx",
+      "region": "Southwest & Texas",
+      "tagline": "Big country: Hill Country, desert mountains and Gulf Coast",
+      "places": [
+        "Big Bend",
+        "Guadalupe Mountains",
+        "Padre Island",
+        "Enchanted Rock"
+      ],
+      "activities": [
+        "Fishing",
+        "paddling",
+        "off-road recreation",
+        "hiking",
+        "hunting",
+        "camping"
+      ]
+    },
+    {
+      "name": "Vermont",
+      "abbr": "vt",
+      "region": "Northeast & Mid-Atlantic",
+      "tagline": "Green Mountain trails and quiet lake country",
+      "places": [
+        "Green Mountain Forest",
+        "Camel's Hump",
+        "Lake Champlain",
+        "Long Trail"
+      ],
+      "activities": [
+        "Hiking",
+        "mountain biking",
+        "paddling",
+        "skiing",
+        "camping"
+      ]
+    },
+    {
+      "name": "Virginia",
+      "abbr": "va",
+      "region": "Southeast",
+      "tagline": "Blue Ridge overlooks, river valleys and Chesapeake waters",
+      "places": [
+        "Shenandoah",
+        "George Washington Forest",
+        "Assateague Island",
+        "James River"
+      ],
+      "activities": [
+        "Hiking",
+        "paddling",
+        "fishing",
+        "cycling",
+        "camping"
+      ]
+    },
+    {
+      "name": "Washington",
+      "abbr": "wa",
+      "region": "Pacific & West",
+      "tagline": "Rainforests, volcanoes and wild Pacific coast",
+      "places": [
+        "Olympic National Park",
+        "Mount Rainier",
+        "North Cascades",
+        "Mount Baker-Snoqualmie Forest"
+      ],
+      "activities": [
+        "Hiking",
+        "sea kayaking",
+        "skiing",
+        "climbing",
+        "fishing"
+      ]
+    },
+    {
+      "name": "West Virginia",
+      "abbr": "wv",
+      "region": "Southeast",
+      "tagline": "Mountain rivers, forested gorges and wild trails",
+      "places": [
+        "New River Gorge",
+        "Monongahela Forest",
+        "Blackwater Falls",
+        "Seneca Rocks"
+      ],
+      "activities": [
+        "Whitewater rafting",
+        "climbing",
+        "hiking",
+        "fishing",
+        "mountain biking"
+      ]
+    },
+    {
+      "name": "Wisconsin",
+      "abbr": "wi",
+      "region": "Midwest & Great Lakes",
+      "tagline": "Northwoods lakes, river bluffs and Great Lakes shore",
+      "places": [
+        "Apostle Islands",
+        "Wisconsin Dells",
+        "Chequamegon-Nicolet Forest",
+        "Devil's Lake"
+      ],
+      "activities": [
+        "Fishing",
+        "paddling",
+        "boating",
+        "hiking",
+        "camping"
+      ]
+    },
+    {
+      "name": "Wyoming",
+      "abbr": "wy",
+      "region": "Rocky Mountains",
+      "tagline": "High plains, geyser basins and immense mountain ranges",
+      "places": [
+        "Yellowstone",
+        "Grand Teton",
+        "Devils Tower",
+        "Wind River Range"
+      ],
+      "activities": [
+        "Backpacking",
+        "wildlife viewing",
+        "fly fishing",
+        "climbing",
+        "camping"
+      ]
+    }
+  ]
+}
