@@ -1,4 +1,4 @@
-name: Refresh FRONTERA product catalog
+name: Refresh FRONTERA approved partner catalog
 
 on:
   workflow_dispatch:
@@ -8,26 +8,62 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: frontera-partner-catalog
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out website
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
-      - name: Refresh approved product feeds
+          python-version: "3.12"
+      - name: Refresh approved partner feeds
         run: python scripts/update_catalog.py
+      - name: Validate catalog output
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("data/products.json").read_text(encoding="utf-8"))
+          products = data.get("products") if isinstance(data, dict) else None
+          if not isinstance(products, list):
+              raise SystemExit("Catalog output is missing its products list.")
+          print(f"Validated catalog: {len(products)} products")
+          print(f"Feed errors: {len(data.get('feed_errors', []))}")
+          PY
       - name: Publish catalog changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/products.json
           if ! git diff --cached --quiet; then
-            git commit -m "Refresh FRONTERA product prices and availability"
+            git commit -m "Refresh FRONTERA approved partner catalog"
             git push
           else
             echo "No catalog changes to publish."
           fi
+      - name: Write feed health summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          p = Path("data/products.json")
+          data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+          products = data.get("products", [])
+          errors = data.get("feed_errors", [])
+          print("# FRONTERA partner catalog refresh")
+          print(f"- Catalog products: **{len(products)}**")
+          print(f"- Last catalog update: **{data.get('updated_at', 'not recorded')}**")
+          print(f"- Feed errors: **{len(errors)}**")
+          if errors:
+              print("\\n## Feed errors")
+              for error in errors:
+                  print(f"- {error}")
+          PY
