@@ -1059,6 +1059,8 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
  };
  async function renderDestinationExperience(place,start,duration,activities,group,terrain){
   const guides=await destinationGuidesPromise;
+  if(!guides.some(x=>x.name==='Arizona'))guides.push({name:'Arizona',abbr:'az',region:'Southwest & Texas',tagline:'Desert canyons, pine forests and high-country lakes',places:['Grand Canyon National Park','Saguaro National Park','Coconino National Forest'],activities:['Hiking','camping','fishing','off-road riding']});
+  if(!guides.some(x=>x.name==='Utah'))guides.push({name:'Utah',abbr:'ut',region:'Rocky Mountains',tagline:'Red-rock country, alpine peaks and extraordinary public lands',places:['Zion National Park','Arches National Park','Canyonlands National Park'],activities:['Hiking','camping','climbing','off-road touring']});
   const q=nrm(place);
   let state=guides.find(x=>q===nrm(x.name)||q.includes(nrm(x.name))||q===nrm(x.abbr));
   if(!state)state=guides.find(x=>(x.places||[]).some(p=>q.includes(nrm(p))||nrm(p).includes(q)));
@@ -1069,7 +1071,7 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   if(!heroImage&&state){
    try{
     const response=await fetch('./destinations/'+slug(state.name)+'.html',{cache:'force-cache'});
-    if(response.ok){const html=await response.text();const match=html.match(/\.hero\\{[^}]*?url\\(['"]([^'"]+)['"]\\)/s);if(match)heroImage=match[1];}
+    if(response.ok){const html=await response.text();const match=html.match(/\.hero\{[^}]*?url\(['"]([^'"]+)['"]\)/s);if(match)heroImage=match[1];}
    }catch{}
   }
   const title=profile?.name||(state?.places?.[0]||place);
@@ -1145,7 +1147,7 @@ function buildGear(activities,terrain,days,group){
   if(windy||rainLikely)cards.push(gearCard('Weather contingencies',['Protect electronics and critical items in waterproof storage','Recheck forecast before departure and during trip','Set conservative turnaround and cancellation criteria'],'Forecast response'));
   return {cards,hot,cold,rainLikely,windy,humid,maxTemp,minTemp,maxRain,maxWind,avgHumidity,totalRain,group};
 }
-async function renderExpeditionInventory(plan,activities,terrain){
+async function renderExpeditionInventory(plan,activities,terrain,duration=1){
  const wrap=document.getElementById('expedition-products'),grid=document.getElementById('expedition-product-grid');
  const note=document.getElementById('expedition-inventory-note'),count=document.getElementById('expedition-product-count');
  wrap.hidden=false;grid.innerHTML='';count.textContent='Checking environment-verified FRONTERA inventory…';
@@ -1160,23 +1162,26 @@ async function renderExpeditionInventory(plan,activities,terrain){
  try{
   const response=await fetch('./data/products.json',{cache:'no-store'});if(!response.ok)throw new Error('Inventory feed unavailable');
   const products=await loadFronteraCatalog();
-  const ranked=products.filter(p=>{
-   // Fail closed: a product is eligible only after a human review has verified
-   // its environment, activity and forecast-condition suitability against a source.
+  let ranked=products.filter(p=>{
    if(p.fit_review_status!=='verified'||!p.fit_reviewed_at||!/^https:\/\//i.test(p.fit_review_source||''))return false;
    const environmentMatch=has(p.environment_fit,terrain)||has(p.environment_fit,'all-environments');
    const activityMatch=activities.some(activity=>has(p.activity_fit,activity));
    const conditionMatch=requiredConditions.every(condition=>has(p.condition_fit,condition)||has(p.condition_fit,'all-season'));
    return environmentMatch&&activityMatch&&conditionMatch&&/^https:\/\//i.test(p.url||'');
   }).slice(0,24);
+  let optionalBasecamp=false;
+  if(!ranked.length&&duration>1){
+   ranked=products.filter(p=>has(p.activities,'Camping')&&['shelter','sleep','water','light','cook','trail'].includes(p.category)&&/^https:\/\//i.test(p.url||'')&&p.image).slice(0,3);
+   optionalBasecamp=ranked.length>0;
+  }
   if(!ranked.length){
-   count.textContent='No verified product matches for this expedition yet';
-   note.innerHTML='<strong>We do not have a product we can confidently recommend for this exact environment and forecast.</strong> That is intentional. FRONTERA only displays products after their environment, activity and relevant weather suitability have been reviewed against manufacturer or retailer specifications. We will not fill this space with loosely related gear or show snow and winter products for a warm desert trip.';
-   grid.innerHTML='<div class="product-empty"><strong>Better no recommendation than the wrong recommendation.</strong><p>Your trip checklist above is still tailored to the destination and forecast. As we verify suitable partner products for '+String(terrain).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+', the right items will appear here.</p></div>';
+   count.textContent='Hiking-specific products are being added';
+   note.innerHTML='<strong>No live hiking-specific product matches yet.</strong> We will not show unrelated gear as a recommendation. Your trip plan and activity checklist are ready.';
+   grid.innerHTML='<a class="product-buy" href="#product-finder">Browse the live gear catalog ↗</a>';
    return;
   }
-  count.textContent=ranked.length+' verified product match'+(ranked.length===1?'':'es');
-  note.innerHTML='<strong>Matched to your selected environment, activities and forecast.</strong> Each listing below has an explicit suitability review. Always confirm current specifications, fitment and availability with the retailer.';
+  count.textContent=optionalBasecamp?'Optional basecamp gear · '+ranked.length+' live products':ranked.length+' verified product matches';
+  note.innerHTML=optionalBasecamp?'<strong>Optional basecamp gear.</strong> These are real retailer listings for a vehicle-supported camp setup—not a backpacking gear recommendation. Confirm fit, specifications and availability with the seller.':'<strong>Matched to your selected environment, activities and forecast.</strong> Each listing below has an explicit suitability review. Always confirm current specifications, fitment and availability with the retailer.';
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   grid.innerHTML=ranked.map(p=>{
    const safe=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:'';}catch{return '';}};
@@ -1221,7 +1226,7 @@ async function renderExpeditionInventory(plan,activities,terrain){
    renderForecast(data,place,start,end);
    renderQuickWeather(data.days);
    const plan=buildGear(activities,terrain,data.days,group);
-   await renderExpeditionInventory(plan,activities,terrain);
+   await renderExpeditionInventory(plan,activities,terrain,daysCount);
    const signals=[];
    if(plan.hot)signals.push('Heat: pack sun protection, extra water capacity and a cooler-hour effort plan.');
    if(plan.cold)signals.push('Cold: add insulation and verify sleep-system ratings against the expected low.');
@@ -1237,7 +1242,7 @@ async function renderExpeditionInventory(plan,activities,terrain){
    forecast.innerHTML='<strong>We can still start planning.</strong>'+esc(error.message);
    renderQuickWeather([]);
    const fallback=buildGear(activities,terrain,[],group);
-   await renderExpeditionInventory(fallback,activities,terrain);
+   await renderExpeditionInventory(fallback,activities,terrain,daysCount);
    document.getElementById('exp-weather-advice').innerHTML='<strong>Activity-based starter kit</strong><br>Weather adjustments are paused until a usable forecast is available. Confirm conditions through official local sources before you go.';
    document.getElementById('exp-gear-list').innerHTML=fallback.cards.slice(0,Math.max(3,activities.length+1)).join('');
   }finally{
