@@ -1,6 +1,7 @@
 (()=>{
 'use strict';
 if(document.getElementById('frontera-universal-search')) return;
+const basePath=new URL('../',document.currentScript.src).pathname;
 const routes=[
 {title:'Explore destinations across the USA',desc:'Find states, regions, parks, trails and places to explore.',url:'/explore/',keys:'explore destination destinations state states national park parks trail trails hiking nature wildlife bird birds outdoors camping'},
 {title:'Arizona outdoor guide',desc:'Explore Arizona destinations and outdoor inspiration.',url:'/destinations/arizona.html',keys:'arizona phoenix desert saguaro sonoran'},
@@ -26,8 +27,8 @@ function render(value){
  let matches=routes.filter(r=>!q||r.keys.split(' ').some(k=>k.includes(q)||q.includes(k))||r.title.toLowerCase().includes(q)||r.desc.toLowerCase().includes(q));
  if(q){const terms=q.split(/\s+/).filter(Boolean);matches=routes.map(r=>({r,score:terms.reduce((n,t)=>n+(r.keys.includes(t)?2:0)+(r.title.toLowerCase().includes(t)?3:0)+(r.desc.toLowerCase().includes(t)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.r)}
  if(!q)matches=routes.filter(r=>['Explore destinations across the USA','Outdoor experiences','Gear finder','Fishing & Marine','Camp cooking & food'].includes(r.title));
- if(matches.length){results.innerHTML=matches.slice(0,7).map(r=>'<a class="fr-search-result" href="'+r.url+'"><strong>'+r.title+'</strong><span>'+r.desc+'</span></a>').join('')}
- else{results.innerHTML='<div class="fr-search-result"><strong>Let’s keep looking.</strong><span>Try a broader term like fishing, camping, Arizona, food, wildlife or gear.</span></div><a class="fr-search-result" href="/explore/"><strong>Browse Explore USA</strong><span>Start with places and regions.</span></a>'}
+ if(matches.length){results.innerHTML=matches.slice(0,7).map(r=>'<a class="fr-search-result" href="'+basePath+r.url.replace(/^\\/+/, '')+'"><strong>'+r.title+'</strong><span>'+r.desc+'</span></a>').join('')}
+ else{results.innerHTML='<div class="fr-search-result"><strong>Let’s keep looking.</strong><span>Try a broader term like fishing, camping, Arizona, food, wildlife or gear.</span></div><a class="fr-search-result" href="'+basePath+'explore/'+'"><strong>Browse Explore USA</strong><span>Start with places and regions.</span></a>'}
 }
 button.addEventListener('click',openSearch);close.addEventListener('click',closeSearch);input.addEventListener('input',()=>render(input.value));
 layer.addEventListener('click',e=>{if(e.target===layer)closeSearch()});
