@@ -71,6 +71,11 @@ fetch('./data/state-guides.json',{cache:'no-cache'}).then(response=>{
  return response.json();
 }).then(data=>{
  states=Array.isArray(data.states)?data.states:[];
+ const supplemental=[
+  {name:'Arizona',abbr:'az',region:'Southwest & Texas',tagline:'Desert canyons, pine forests and high-country lakes',places:['Grand Canyon National Park','Saguaro National Park','Coconino National Forest','Lake Powell'],activities:['Hiking','camping','fishing','off-road riding','boating','wildlife viewing']},
+  {name:'Utah',abbr:'ut',region:'Rocky Mountains',tagline:'Red-rock country, alpine peaks and extraordinary public lands',places:['Zion National Park','Arches National Park','Canyonlands National Park','Bryce Canyon National Park'],activities:['Hiking','camping','climbing','off-road touring','mountain biking','paddling']}
+ ];
+ supplemental.forEach(state=>{if(!states.some(existing=>existing.name===state.name))states.push(state);});
  const options=[];
  states.forEach(state=>{
   options.push('<option value="'+esc(state.name+', USA')+'">');
