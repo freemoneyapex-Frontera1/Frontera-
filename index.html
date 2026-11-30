@@ -1048,7 +1048,7 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   cache.set(key,data);return data;
  }
  const destinationGuidesPromise=fetch('./data/state-guides.json',{cache:'force-cache'}).then(r=>r.json()).then(d=>Array.isArray(d.states)?d.states:[]).catch(()=>[]);
- const nrm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();
+ const nrm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
  const slug=value=>nrm(value).replace(/ /g,'-');
  const destinationImages={
   california:{hero:'https://www.nps.gov/common/uploads/structured_data/05383E91-AA28-2DDC-AB517507594F9FA6.jpg?maxHeight=800&maxWidth=1200&quality=90',credit:'National Park Service',days:[
@@ -1076,7 +1076,7 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   }
   const title=profile?.name||(state?.places?.[0]||place);
   const description=profile?.sub||(state?.tagline||'A destination worth discovering across the United States.');
-  const official=profile?.official||(stateName==='Arizona'?'https://www.nps.gov/state/az/index.htm':stateName==='Utah'?'https://www.nps.gov/state/ut/index.htm':'https://www.nps.gov/');
+  const official=profile?.official||('https://www.nps.gov/state/'+(state?.abbr||'us')+'/index.htm');
   const guide=profile?.guide||('./destinations/'+slug(stateName)+'.html');
   const days=profile?.days||[
    {title:title,text:'Arrive, get oriented and explore the signature landscape. Check access and current conditions before setting out.',image:heroImage},
