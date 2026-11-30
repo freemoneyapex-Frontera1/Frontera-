@@ -61,7 +61,7 @@ jobs:
               if not title or not link.startswith("https://") or not image.startswith("https://"):
                   continue
               raw_price = str(item.get("price") or "")
-              match = re.search(r"[0-9]+(?:\\.[0-9]+)?", raw_price.replace(",", ""))
+              match = re.search(r"[0-9]+(?:\.[0-9]+)?", raw_price.replace(",", ""))
               if not match:
                   continue
               price = float(match.group(0))
