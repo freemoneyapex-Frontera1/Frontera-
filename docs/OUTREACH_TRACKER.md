@@ -7,8 +7,8 @@ This is an internal operating record. "Contacted" means an inquiry was sent; it 
 
 | Network / program | Status | Next action |
 |---|---|---|
-| Awin publisher setup | Owner reports publisher setup completed November 30. Known publisher IDs: FRONTERA 3168539; ALEJOS 3168625. Awin advertiser invitations received for SimpleProject and MeoWant link to PID 3168625, not 3168539. | Before applying to outdoor advertisers or creating links, verify that the application is being made under FRONTERA publisher ID 3168539. |
-| TOPOAK Overland on Awin | Lee at TOPOAK invited FRONTERA to apply through Awin on Nov 26 and confirmed on Nov 27 that the application was approved. | Verify the TOPOAK advertiser relationship appears under FRONTERA PID 3168539; then review commission, cookie, payment, feed, image, and deep-link terms before publishing. |
+| Awin publisher setup | Awin confirmed the FRONTERA publisher account was activated Nov 26 under PID 3168539. ALEJOS was separately activated under PID 3168625. The Nov 30 SimpleProject and MeoWant invitations link to PID 3168625. | Use FRONTERA PID 3168539 for FRONTERA advertiser applications and tracking links; keep ALEJOS activity separate. |
+| TOPOAK Overland on Awin | Awin confirmed active membership with TopOak Overland (advertiser ID 108374) under FRONTERA PID 3168539 on Nov 26. Lee separately confirmed approval on Nov 27. | Review current commission, cookie, payment, product-feed, image, and deep-link terms before publishing. |
 | AvantLink US | Application 1689141; website ownership verification was completed Nov 25. Rejected Nov 30 because the website or affiliate model did not appear to fit AvantLink's network. This is a network application rejection, not a brand-specific rejection. | Do not submit a duplicate application. Reconsider only after a material change to the site/model or a carefully supported appeal. |
 | Awin — SilverAnt Outdoors | FRONTERA program application (PID 3168539, advertiser ID 45577) rejected Nov 27 with reason "Site not live." | Do not reapply until the site has been reviewed and the current live status can be demonstrated. |
 | Impact publisher application | Media Partner account 8343395 received an application confirmation Nov 28. Impact said its review team should contact FRONTERA within three business days; no approval is confirmed yet. | Monitor for the review decision; do not treat the account as fully approved until confirmed. |
@@ -48,6 +48,12 @@ This is an internal operating record. "Contacted" means an inquiry was sent; it 
 | Organization | First contact | Current status | Next action |
 |---|---:|---|---|
 | Offroad Portal | Nov 29 | Founder Al Fontan approved FRONTERA listing Offroad Portal as an independent volunteer off-road recovery resource and supplied coverage, vehicle, safety, and request-process details. He reviewed the proposed wording as generally good, supplied a logo and volunteer map, and asked for a prominent listing alongside other recovery resources in relevant state searches with a visible "Request Recovery" button. FRONTERA replied Nov 30 agreeing to improve placement. | Implement the revised placement and state-search visibility, preserve the availability / no-guarantee / emergency-service disclaimers, and send Al a revised preview before publication. |
+
+## Feed automation
+
+| Workflow | Status | Next action |
+|---|---|---|
+| TopOak Awin product feed | Run 46337798436 failed Nov 30 at the Git commit step. The feed download and validation succeeded and prepared 129 in-stock products from 134 records, but the run's checked-out workflow tried to remove a missing legacy file (data/topoak-products.b64), so it did not publish the refreshed catalog. The current workflow file contains a guarded `git rm -f --ignore-unmatch` command. | Verify a subsequent run completes and the refreshed data/topoak-products.json is committed before treating the catalog as updated. |
 
 ## Follow-up actions completed November 30
 
