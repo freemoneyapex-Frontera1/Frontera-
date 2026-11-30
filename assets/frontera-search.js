@@ -125,7 +125,7 @@ function applySearchToPlanner(){
  const terrain=document.getElementById('exp-terrain');
  if(terrain&&/fish|fishing|lake|river|kayak|paddl|boat/i.test(lower))terrain.value='River / lake';
  const boxes=document.querySelectorAll('#expedition-form input[name="activity"]');
- boxes.forEach(box=>{if(box.value==='Hiking')box.checked=false;if(/fish|fishing/.test(lower)&&box.value==='Fishing')box.checked=true;if(/camp|weekend/.test(lower)&&box.value==='Camping')box.checked=true;if(/kayak|paddl|raft|boat/.test(lower)&&/Packrafting|Water sports/.test(box.value))box.checked=true;});
+ boxes.forEach(box=>{if(box.value==='Hiking')box.checked=false;if(/fish|fishing/.test(lower)&&box.value==='Fishing')box.checked=true;if(/camping|campground|camp\\s+out/i.test(lower)&&box.value==='Camping')box.checked=true;if(/kayak|paddl|raft|boat/.test(lower)&&/Packrafting|Water sports/.test(box.value))box.checked=true;});
  window.history.replaceState({},'',window.location.pathname+window.location.hash);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applySearchToPlanner);else applySearchToPlanner();
