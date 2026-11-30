@@ -43,7 +43,7 @@ style.textContent=`
 #frontera-search-panel{width:min(760px,100%);max-height:82vh;overflow:auto;background:#faf7ef;color:#18251d;box-shadow:0 22px 70px #0005;padding:clamp(20px,4vw,34px);border-top:5px solid #b85e3c}
 #frontera-search-panel h2{font:600 clamp(28px,5vw,42px)/1.05 Oswald,sans-serif;text-transform:uppercase;margin:0 0 7px}
 #frontera-search-panel p{color:#6b7066;font-size:13px;margin:0 0 18px}
-#frontera-search-input{width:100%;padding:16px;border:1px solid #cfc8b8;background:#fff;color:#18251d;font:16px 'DM Sans',sans-serif}
+#frontera-search-form{display:flex;gap:8px;align-items:stretch}#frontera-search-input{flex:1;min-width:0;padding:16px;border:1px solid #cfc8b8;background:#fff;color:#18251d;font:16px 'DM Sans',sans-serif}#frontera-search-submit{border:0;background:#18251d;color:#fff;padding:0 22px;font:800 11px 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}#frontera-search-submit:hover,#frontera-search-submit:focus{background:#b85e3c;outline:2px solid #d5ad69;outline-offset:2px}@media(max-width:430px){#frontera-search-form{flex-direction:column}#frontera-search-submit{padding:13px}}
 #frontera-search-results{display:grid;gap:8px;margin-top:16px}
 .fr-search-label{font:700 10px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77796d;margin:12px 0 2px}
 .fr-search-result{display:block;background:#fff;border:1px solid #ded8ca;padding:14px 16px;text-decoration:none;color:#18251d}
@@ -63,7 +63,7 @@ style.textContent=`
 document.head.appendChild(style);
 const button=document.createElement('button');button.id='frontera-search-launch';button.type='button';button.textContent='⌕  Search FRONTERA';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','frontera-search-layer');
 const layer=document.createElement('div');layer.id='frontera-search-layer';
-layer.innerHTML='<section id="frontera-search-panel" role="dialog" aria-modal="true" aria-labelledby="frontera-search-title"><button id="frontera-search-close" type="button" aria-label="Close search">Close ✕</button><h2 id="frontera-search-title">What are you looking for?</h2><p>Search naturally. We’ll help you find your way around the outdoors.</p><input id="frontera-search-input" type="search" autocomplete="off" placeholder="Try fishing near Phoenix, camp food, birds, ATV rentals…" aria-label="Search all of FRONTERA"><div class="fr-search-chips"><button class="fr-search-chip" type="button">Fishing</button><button class="fr-search-chip" type="button">Arizona</button><button class="fr-search-chip" type="button">Camp cooking</button><button class="fr-search-chip" type="button">Birdwatching</button></div><div id="frontera-search-results" aria-live="polite"></div><div id="frontera-search-hint">Search for a place, activity, product, service or idea.</div></section>';
+layer.innerHTML='<section id="frontera-search-panel" role="dialog" aria-modal="true" aria-labelledby="frontera-search-title"><button id="frontera-search-close" type="button" aria-label="Close search">Close ✕</button><h2 id="frontera-search-title">What are you looking for?</h2><p>Search naturally. We’ll help you find your way around the outdoors.</p><form id="frontera-search-form" role="search"><input id="frontera-search-input" type="search" autocomplete="off" placeholder="Try fishing near Phoenix, camp food, birds, ATV rentals…" aria-label="Search all of FRONTERA"><button id="frontera-search-submit" type="submit">Search ↗</button></form><div class="fr-search-chips"><button class="fr-search-chip" type="button">Fishing</button><button class="fr-search-chip" type="button">Arizona</button><button class="fr-search-chip" type="button">Camp cooking</button><button class="fr-search-chip" type="button">Birdwatching</button></div><div id="frontera-search-results" aria-live="polite"></div><div id="frontera-search-hint">Search for a place, activity, product, service or idea.</div></section>';
 document.body.append(button,layer);
 const input=layer.querySelector('input'),results=layer.querySelector('#frontera-search-results'),close=layer.querySelector('#frontera-search-close');
 let products=[],catalogReady=false;
@@ -114,6 +114,19 @@ function render(value){
  }
  if(!catalogReady){results.innerHTML+='<div id="frontera-search-hint">Loading the latest product catalog…</div>'}
 }
+const searchForm=layer.querySelector('#frontera-search-form');
+function goToBestMatch(){
+ const q=input.value.trim();if(!q){input.focus();return;}
+ const terms=expandedTerms(q);
+ const bestRoute=routes.map(r=>({item:r,score:routeScore(r,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)[0];
+ const bestProduct=products.map(p=>({item:p,score:productScore(p,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)[0];
+ if(bestProduct&&(!bestRoute||bestProduct.score>bestRoute.score)){
+  const target=bestProduct.item.url||routeHref('/#product-finder');window.open(target,'_blank','noopener');return;
+ }
+ if(bestRoute){window.location.href=routeHref(bestRoute.item.url);return;}
+ window.location.href=routeHref('/explore/');
+}
+searchForm.addEventListener('submit',e=>{e.preventDefault();goToBestMatch()});
 button.addEventListener('click',openSearch);close.addEventListener('click',closeSearch);input.addEventListener('input',()=>render(input.value));
 layer.querySelectorAll('.fr-search-chip').forEach(chip=>chip.addEventListener('click',()=>{input.value=chip.textContent;render(input.value);input.focus()}));
 layer.addEventListener('click',e=>{if(e.target===layer)closeSearch()});
