@@ -14,7 +14,15 @@ const routes=[
 {title:'Field Notes & nature guides',desc:'Read outdoor stories, wildlife knowledge and practical field guidance.',url:'/field-notes/desert-country.html',keys:'field notes stories article articles desert wildlife birds birdwatching birding animals nature guide safety heat water flash flood'},
 {title:'Trail Rescue',desc:'Find independent off-road recovery resources and important limitations.',url:'/services/trail-rescue.html',keys:'rescue recovery stuck mud sand snow offroad off-road 4x4 winch emergency vehicle'},
 {title:'Gear finder',desc:'Search outdoor products and compare available listings.',url:'/#product-finder',keys:'gear product products equipment tent tents sleeping bag backpack boots apparel clothing power battery solar water filter light lantern knife camping'}
-];
+;
+routes.push(
+{title:'Arizona state parks & camping',desc:'Find Arizona parks, campgrounds, cabins and reservation resources.',url:'/destinations/arizona.html#arizona-parks',keys:'arizona state parks campground campgrounds camping cabins reserve campsite park hiking swimming'},
+{title:'Arizona fishing & lake map',desc:'Explore fishing waters, community lakes, stocking information and fishing rules.',url:'/destinations/arizona.html#arizona-fishing',keys:'arizona fishing fish lake lakes community fishing trout bass catfish stocking fish boat map angler'},
+{title:'Arizona wildlife & birdwatching',desc:'Discover wildlife areas, birding destinations and responsible wildlife-viewing resources.',url:'/destinations/arizona.html#arizona-wildlife',keys:'arizona wildlife birds birding birdwatching cranes waterfowl wildlife area nature viewing'},
+{title:'Arizona ATV, UTV & off-road guide',desc:'Find official OHV rules, route maps, safety information and responsible riding resources.',url:'/destinations/arizona.html#arizona-ohv',keys:'arizona atv utv ohv offroad off-road 4x4 side by side trail riding dirt bike off highway'},
+{title:'Arizona hiking & backpacking trails',desc:'Explore Arizona Trail passages, maps, navigation and trail planning resources.',url:'/destinations/arizona.html#arizona-trails',keys:'arizona hiking backpacking trail trails mountain bike cycling equestrian Arizona Trail'},
+{title:'Arizona boating & water adventures',desc:'Find Arizona boating, paddling, rafting, lake and water-safety resources.',url:'/destinations/arizona.html#arizona-water',keys:'arizona boating boat kayak canoe paddle paddleboard rafting river lake water jet ski watersports'}
+);
 const synonyms={
 bird:'birds birdwatching birding binoculars wildlife',birds:'bird birdwatching birding binoculars wildlife',birdwatching:'birds bird birding wildlife',
 fishing:'fish angler anglers tackle rod reel charter',fish:'fishing anglers tackle',
