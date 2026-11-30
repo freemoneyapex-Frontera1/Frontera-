@@ -23,6 +23,7 @@ function setActivityFromQuery(query){
  const q=normalize(query);
  const found=activityMap.find(item=>item.terms.some(term=>q.includes(term)));
  if(!found)return;
+ document.querySelectorAll('#expedition-form input[name="activity"]').forEach(box=>{box.checked=false;});
  const checkbox=document.querySelector('#expedition-form input[name="activity"][value="'+CSS.escape(found.activity)+'"]');
  if(checkbox)checkbox.checked=true;
 }
