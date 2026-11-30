@@ -240,6 +240,51 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .forecast-attribution{font-size:9px;color:#77796d;margin-top:12px}
 .forecast-attribution a{color:#9b4e32;text-decoration:underline}
 .expedition-results{margin-top:20px;display:none}
+.expedition-results{scroll-margin-top:24px}
+.expedition-results-head{display:none}
+.expedition-destination-hero{position:relative;min-height:340px;overflow:hidden;border-radius:16px;margin:0 0 18px;background:#263a2c;color:#fff;box-shadow:0 16px 40px #0003}
+.expedition-destination-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.expedition-destination-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,25,18,.88),rgba(13,25,18,.48) 58%,rgba(13,25,18,.08))}
+.expedition-destination-copy{position:relative;z-index:1;max-width:760px;padding:clamp(24px,5vw,48px)}
+.expedition-destination-kicker{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#e9c487}
+.expedition-destination-copy h3{font:600 clamp(36px,6vw,64px)/.98 Oswald;text-transform:uppercase;margin:12px 0}
+.expedition-destination-copy p{max-width:580px;color:#f0eee8;font-size:14px;line-height:1.65;margin:0}
+.expedition-trip-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.expedition-trip-chips span{background:#ffffffdf;color:#18251d;padding:7px 10px;border-radius:3px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.expedition-destination-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.expedition-destination-actions a{background:#d0784e;color:#fff;padding:11px 14px;text-decoration:none;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:3px}
+.expedition-destination-actions a.secondary{background:#ffffff18;border:1px solid #ffffffa8}
+.expedition-itinerary{margin:20px 0 24px}
+.expedition-itinerary-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}
+.expedition-itinerary-head h3{font:600 27px Oswald;text-transform:uppercase;margin:0;color:#fff}
+.expedition-itinerary-head p{margin:0;color:#d1d8ce;font-size:10px}
+.expedition-day-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.expedition-day-card{position:relative;min-height:220px;overflow:hidden;border-radius:10px;background:#344b39;color:#fff}
+.expedition-day-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.expedition-day-card:hover img{transform:scale(1.04)}
+.expedition-day-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,14,.9),rgba(10,20,14,.02) 78%)}
+.expedition-day-copy{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:17px}
+.expedition-day-copy small{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#edc889}
+.expedition-day-copy h4{font:600 22px/1.05 Oswald;text-transform:uppercase;margin:6px 0}
+.expedition-day-copy p{font-size:10px;line-height:1.5;color:#f0eee8;margin:0}
+.expedition-results-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+.expedition-results-toolbar span{font-size:10px;color:#d1d8ce}
+.expedition-edit-trip{border:1px solid #d5ad69;background:transparent;color:#f1d49c;padding:9px 13px;border-radius:3px;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.expedition-quick-weather{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.expedition-quick-weather span{background:#2c4434;border:1px solid #ffffff1c;color:#f6f1e7;padding:9px 12px;border-radius:5px;font-size:10px}
+.expedition-details{background:#f8f5ed;color:#18251d;border-radius:10px;margin:18px 0;padding:0 17px}
+.expedition-details summary{cursor:pointer;list-style:none;padding:16px 0;font:600 17px Oswald;text-transform:uppercase}
+.expedition-details summary::-webkit-details-marker{display:none}
+.expedition-details summary:after{content:"＋";float:right;color:#a65335}
+.expedition-details[open] summary:after{content:"−"}
+.expedition-details .expedition-advice{margin:0 0 12px}
+.expedition-details .expedition-gear{padding-bottom:16px}
+.expedition-details .expedition-caveat{color:#687064;padding:0 0 14px}
+.expedition-products-head h3{color:#fff}
+.expedition-products-head p{color:#d1d8ce}
+.expedition-inventory-note{font-size:10px}
+@media(max-width:700px){.expedition-day-grid{grid-template-columns:1fr}.expedition-day-card{min-height:190px}.expedition-destination-hero{min-height:330px}.expedition-itinerary-head{display:block}.expedition-itinerary-head p{margin-top:5px}}
+
 .expedition-results.show{display:block}
 .expedition-results-head{display:flex;justify-content:space-between;gap:15px;align-items:end;margin-bottom:12px}
 .expedition-results-head h3{font:600 30px Oswald;text-transform:uppercase;margin:0}
@@ -654,17 +699,19 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
    </aside>
   </div>
   <div class="expedition-results" id="expedition-results" aria-live="polite">
-   <div class="expedition-results-head"><h3>Your expedition kit</h3><p id="exp-summary"></p></div>
-   <div class="expedition-advice" id="exp-weather-advice"></div>
-   <div class="expedition-gear" id="exp-gear-list"></div>
-   
+   <div class="expedition-results-toolbar"><span id="exp-summary"></span><button class="expedition-edit-trip" type="button" id="expedition-edit-trip">Edit trip ↑</button></div>
+   <section class="expedition-destination-hero" id="expedition-destination-hero" aria-label="Your destination">
+    <img id="expedition-destination-image" src="https://www.nps.gov/common/uploads/structured_data/05383E91-AA28-2DDC-AB517507594F9FA6.jpg?maxHeight=800&maxWidth=1200&quality=90" alt="Yosemite Valley, waterfalls and granite cliffs">
+    <div class="expedition-destination-copy"><div class="expedition-destination-kicker" id="expedition-destination-kicker">Your USA adventure</div><h3 id="expedition-destination-title">Your destination</h3><p id="expedition-destination-description">A trip shaped around the place and activities you selected.</p><div class="expedition-trip-chips" id="expedition-trip-chips"></div><div class="expedition-destination-actions" id="expedition-destination-actions"></div></div>
+   </section>
+   <div class="expedition-quick-weather" id="expedition-quick-weather"><span>🌤 Weather summary will appear here</span></div>
+   <section class="expedition-itinerary" aria-labelledby="expedition-itinerary-title"><div class="expedition-itinerary-head"><h3 id="expedition-itinerary-title">Your trip, day by day</h3><p>Three days. A real place. Room to explore.</p></div><div class="expedition-day-grid" id="expedition-day-grid"></div></section>
    <div class="expedition-products" id="expedition-products" hidden>
-    <div class="expedition-products-head"><h3>Your recommended inventory</h3><p id="expedition-product-count">Matched from participating brands and retailers</p></div>
-    <div class="expedition-inventory-note" id="expedition-inventory-note"><strong>Real products from participating retailers.</strong> FRONTERA currently connects to live product listings from TopOak Overland. Recommended matches depend on your trip and the available inventory; additional merchant catalogs are being added.</div>
+    <div class="expedition-products-head"><h3>Gear to take along</h3><p id="expedition-product-count">Real products matched to your trip</p></div>
+    <div class="expedition-inventory-note" id="expedition-inventory-note"><strong>Real products from participating retailers.</strong> Recommendations appear only when we have a relevant listing.</div>
     <div class="expedition-product-grid" id="expedition-product-grid"></div>
    </div>
-
-   <p class="expedition-caveat">This is a planning aid, not a safety certification or route assessment. Forecasts can change and may not represent conditions at a specific trail, river, launch, cliff, or elevation. Check official local alerts, land-manager notices, river gauges, and qualified local guidance before departure. Technical climbing, rappelling, aviation and whitewater activities require appropriate training, equipment selection, and qualified supervision.</p>
+   <details class="expedition-details"><summary>Weather, gear checklist & trip details</summary><div id="exp-weather-advice" class="expedition-advice"></div><div class="expedition-gear" id="exp-gear-list"></div><p class="expedition-caveat">This is a planning aid, not a safety certification or route assessment. Forecasts can change and may not represent conditions at a specific trail, river, launch, cliff, or elevation. Check official local alerts, land-manager notices, river gauges, and qualified local guidance before departure. Technical climbing, rappelling, aviation and whitewater activities require appropriate training, equipment selection, and qualified supervision.</p></details>
   </div>
  </div>
 </section>
@@ -1000,6 +1047,67 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   if(!Array.isArray(data.days)||!data.days.length)throw new Error('No daily forecast was returned for these dates.');
   cache.set(key,data);return data;
  }
+ const destinationGuidesPromise=fetch('./data/state-guides.json',{cache:'force-cache'}).then(r=>r.json()).then(d=>Array.isArray(d.states)?d.states:[]).catch(()=>[]);
+ const nrm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();
+ const slug=value=>nrm(value).replace(/ /g,'-');
+ const destinationImages={
+  california:{hero:'https://www.nps.gov/common/uploads/structured_data/05383E91-AA28-2DDC-AB517507594F9FA6.jpg?maxHeight=800&maxWidth=1200&quality=90',credit:'National Park Service',days:[
+   {title:'Yosemite Valley',text:'Start with the valley floor, waterfalls and classic granite viewpoints.',image:'https://www.nps.gov/common/uploads/structured_data/05383E91-AA28-2DDC-AB517507594F9FA6.jpg?maxHeight=800&maxWidth=1200&quality=90'},
+   {title:'High-country views',text:'Choose a suitable viewpoint or trail based on current road, trail and weather access.',image:'https://www.nps.gov/common/uploads/structured_data/3C84C6CF-1DD8-B71B-0B1C7CB883AA8FB1.jpg?maxHeight=800&maxWidth=1200&quality=90'},
+   {title:'Giant sequoias',text:'Explore Mariposa Grove when seasonal access and shuttle service allow.',image:'https://www.nps.gov/common/uploads/structured_data/3C8560E1-1DD8-B71B-0BD3183636F4B861.jpg?maxHeight=800&maxWidth=1200&quality=90'}
+  ],official:'https://www.nps.gov/yose/index.htm',guide:'./destinations/california.html',name:'Yosemite National Park',sub:'Sierra Nevada · California'},
+ };
+ async function renderDestinationExperience(place,start,duration,activities,group,terrain){
+  const guides=await destinationGuidesPromise;
+  const q=nrm(place);
+  let state=guides.find(x=>q===nrm(x.name)||q.includes(nrm(x.name))||q===nrm(x.abbr));
+  if(!state)state=guides.find(x=>(x.places||[]).some(p=>q.includes(nrm(p))||nrm(p).includes(q)));
+  if(!state)state=guides.find(x=>(x.places||[]).some(p=>nrm(p).split(' ').some(w=>w.length>4&&q.includes(w))));
+  const stateName=state?.name||place;
+  const profile=destinationImages[nrm(stateName)]||null;
+  let heroImage=profile?.hero||'';
+  if(!heroImage&&state){
+   try{
+    const response=await fetch('./destinations/'+slug(state.name)+'.html',{cache:'force-cache'});
+    if(response.ok){const html=await response.text();const match=html.match(/\.hero\\{[^}]*?url\\(['"]([^'"]+)['"]\\)/s);if(match)heroImage=match[1];}
+   }catch{}
+  }
+  const title=profile?.name||(state?.places?.[0]||place);
+  const description=profile?.sub||(state?.tagline||'A destination worth discovering across the United States.');
+  const official=profile?.official||(stateName==='Arizona'?'https://www.nps.gov/state/az/index.htm':stateName==='Utah'?'https://www.nps.gov/state/ut/index.htm':'https://www.nps.gov/');
+  const guide=profile?.guide||('./destinations/'+slug(stateName)+'.html');
+  const days=profile?.days||[
+   {title:title,text:'Arrive, get oriented and explore the signature landscape. Check access and current conditions before setting out.',image:heroImage},
+   {title:'Trails & open spaces',text:'Choose a route that matches your group, daylight and conditions. Keep a flexible turnaround plan.',image:heroImage},
+   {title:'One more outdoor moment',text:'Explore a nearby nature area, waterway or scenic viewpoint before heading home.',image:heroImage}
+  ];
+  const activityNames=activities.length?activities:['Explore'];
+  const durationNumber=Math.max(1,Number(duration)||3);
+  const cards=Array.from({length:durationNumber},(_,i)=>{
+   const item=days[i%days.length];
+   const act=activityNames[i%activityNames.length];
+   const image=item.image||heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85';
+   return '<article class="expedition-day-card"><img loading="lazy" src="'+esc(image)+'" alt="'+esc(item.title)+' landscape"><div class="expedition-day-copy"><small>Day '+(i+1)+' · '+esc(act)+'</small><h4>'+esc(item.title)+'</h4><p>'+esc(item.text)+'</p></div></article>';
+  }).join('');
+  const image=heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85';
+  const hero=document.getElementById('expedition-destination-image');
+  hero.src=image;hero.alt=title+' outdoor landscape';
+  document.getElementById('expedition-destination-kicker').textContent='Your '+durationNumber+'-day USA adventure';
+  document.getElementById('expedition-destination-title').textContent=title;
+  document.getElementById('expedition-destination-description').textContent=description+' · A suggested starting itinerary shaped around '+activityNames.join(', ').toLowerCase()+'.';
+  document.getElementById('expedition-trip-chips').innerHTML=[stateName,activityNames.join(' · '),durationNumber+' days',group+' people'].map(v=>'<span>'+esc(v)+'</span>').join('');
+  document.getElementById('expedition-destination-actions').innerHTML='<a href="'+esc(guide)+'">Explore destination ↗</a><a class="secondary" href="'+esc(official)+'" target="_blank" rel="noopener">Official visitor info ↗</a>';
+  document.getElementById('expedition-day-grid').innerHTML=cards;
+ }
+ function renderQuickWeather(days){
+  const target=document.getElementById('expedition-quick-weather');
+  if(!days?.length){target.innerHTML='<span>🌤 Forecast unavailable for these dates</span><span>Use the trip checklist and confirm local conditions before departure.</span>';return;}
+  const max=Math.max(...days.map(d=>Number(d.tempmax)||0));
+  const min=Math.min(...days.map(d=>Number(d.tempmin)||0));
+  const rain=Math.max(...days.map(d=>Number(d.precipprob)||0));
+  const wind=Math.max(...days.map(d=>Number(d.windspeed)||0));
+  target.innerHTML='<span>🌡 '+Math.round(min)+'°–'+Math.round(max)+'°F</span><span>🌧 Rain chance up to '+Math.round(rain)+'%</span><span>💨 Wind up to '+Math.round(wind)+' mph</span>';
+ }
  function gearCard(title,items,label){
   return '<article class="expedition-gear-card"><small>'+esc(label)+'</small><h4>'+esc(title)+'</h4><ul>'+items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></article>';
  }
@@ -1082,6 +1190,7 @@ async function renderExpeditionInventory(plan,activities,terrain){
  }
 }
 
+ document.getElementById('expedition-edit-trip')?.addEventListener('click',()=>form.scrollIntoView({behavior:'smooth',block:'start'}));
  form.addEventListener('submit',async function(event){
   event.preventDefault();
   const place=document.getElementById('exp-destination').value.trim();
@@ -1098,7 +1207,9 @@ async function renderExpeditionInventory(plan,activities,terrain){
   document.getElementById('exp-submit').disabled=true;
   document.getElementById('exp-submit').textContent='Building your expedition…';
   results.classList.add('show');
-  document.getElementById('exp-summary').textContent=place+' · '+daysCount+' day(s) · '+activities.join(', ');
+  document.getElementById('exp-summary').textContent=place+' · '+daysCount+' days · '+activities.join(', ');
+  await renderDestinationExperience(place,start,daysCount,activities,group,terrain);
+  results.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   document.getElementById('exp-weather-advice').innerHTML='<strong>Checking destination conditions…</strong> Retrieving the available daily forecast and adapting the starter kit.';
   document.getElementById('exp-gear-list').innerHTML='';
   forecast.className='forecast-placeholder';
@@ -1108,6 +1219,7 @@ async function renderExpeditionInventory(plan,activities,terrain){
    if(daysUntil>15)throw new Error('Your trip is more than 15 days away. A dependable daily forecast is not available this far out. We can still build your activity-based starter kit, but return closer to departure for a weather-adjusted list. Seasonal patterns are not a day-specific forecast.');
    const data=await getForecast(place,start,end);
    renderForecast(data,place,start,end);
+   renderQuickWeather(data.days);
    const plan=buildGear(activities,terrain,data.days,group);
    await renderExpeditionInventory(plan,activities,terrain);
    const signals=[];
@@ -1123,6 +1235,7 @@ async function renderExpeditionInventory(plan,activities,terrain){
    status.textContent='Forecast unavailable for these dates';
    forecast.className='forecast-placeholder';
    forecast.innerHTML='<strong>We can still start planning.</strong>'+esc(error.message);
+   renderQuickWeather([]);
    const fallback=buildGear(activities,terrain,[],group);
    await renderExpeditionInventory(fallback,activities,terrain);
    document.getElementById('exp-weather-advice').innerHTML='<strong>Activity-based starter kit</strong><br>Weather adjustments are paused until a usable forecast is available. Confirm conditions through official local sources before you go.';
