@@ -33,19 +33,28 @@ function render(query=''){
   matches=featured.map(name=>states.find(state=>state.name===name)).filter(Boolean);
  }else{
   matches=states.map(state=>{
-   const hay=normalize([state.name,state.region,state.tagline,...(state.places||[]),...(state.activities||[])].join(' '));
-   const score=q.split(' ').reduce((n,term)=>n+(hay.includes(term)?1:0),0);
-   return {state,score};
-  }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.state.name.localeCompare(b.state.name)).slice(0,8).map(item=>item.state);
+   const terms=q.split(' ').filter(Boolean);
+   const placeText=normalize((state.places||[]).join(' '));
+   const activityText=normalize((state.activities||[]).join(' '));
+   const stateText=normalize(state.name);
+   const regionText=normalize(state.region);
+   const taglineText=normalize(state.tagline);
+   const score=terms.reduce((n,term)=>n+(placeText.includes(term)?5:activityText.includes(term)?4:stateText.includes(term)?3:taglineText.includes(term)?2:regionText.includes(term)?1:0),0);
+   return {state,score,placeMatch:terms.some(term=>term.length>2&&placeText.includes(term)),activityMatch:terms.some(term=>term.length>2&&activityText.includes(term))};
+  }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.state.name.localeCompare(b.state.name)).slice(0,8);
  }
  if(!matches.length){
   grid.innerHTML='<span class="expedition-recommendation-loading">No close match yet. Try a state, activity, landscape or destination—or browse all 50 states.</span>';
   return;
  }
- grid.innerHTML=matches.map(state=>{
-  const place=(state.places||[])[0]||state.name;
-  const dest=place+', '+state.name+', USA';
-  return '<button class="expedition-recommendation" type="button" data-destination="'+esc(dest)+'" data-state="'+esc(state.name)+'"><strong>'+esc(place)+'</strong><span>'+esc(state.name)+' · '+esc(state.region)+'</span></button>';
+ grid.innerHTML=matches.map(item=>{
+  const state=item.state||item;
+  const specificPlace=item.placeMatch||!q;
+  const place=specificPlace?((state.places||[])[0]||state.name):state.name;
+  const dest=specificPlace?place+', '+state.name+', USA':state.name+', USA';
+  const activity=(state.activities||[]).find(value=>q&&normalize(value).split(' ').some(term=>q.includes(term)))||'';
+  const detail=item.activityMatch&&activity?activity+' · '+state.region:state.region;
+  return '<button class="expedition-recommendation" type="button" data-destination="'+esc(dest)+'" data-state="'+esc(state.name)+'"><strong>'+esc(specificPlace?place:'Explore '+state.name)+'</strong><span>'+esc(detail)+'</span></button>';
  }).join('');
  grid.querySelectorAll('button[data-destination]').forEach(button=>button.addEventListener('click',()=>{
   input.value=button.dataset.destination;
