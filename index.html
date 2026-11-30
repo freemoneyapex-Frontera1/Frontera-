@@ -251,7 +251,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .expedition-destination-copy p{max-width:580px;color:#f0eee8;font-size:14px;line-height:1.65;margin:0}
 .expedition-trip-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .expedition-trip-chips span{background:#ffffffdf;color:#18251d;padding:7px 10px;border-radius:3px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.expedition-destination-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.expedition-photo-credit{font-size:9px;color:#e7e4dc;margin-top:9px;opacity:.88}.expedition-destination-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
 .expedition-destination-actions a{background:#d0784e;color:#fff;padding:11px 14px;text-decoration:none;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:3px}
 .expedition-destination-actions a.secondary{background:#ffffff18;border:1px solid #ffffffa8}
 .expedition-itinerary{margin:20px 0 24px}
@@ -702,7 +702,7 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
    <div class="expedition-results-toolbar"><span id="exp-summary"></span><button class="expedition-edit-trip" type="button" id="expedition-edit-trip">Edit trip ↑</button></div>
    <section class="expedition-destination-hero" id="expedition-destination-hero" aria-label="Your destination">
     <img id="expedition-destination-image" src="https://www.nps.gov/common/uploads/structured_data/05383E91-AA28-2DDC-AB517507594F9FA6.jpg?maxHeight=800&maxWidth=1200&quality=90" alt="Yosemite Valley, waterfalls and granite cliffs">
-    <div class="expedition-destination-copy"><div class="expedition-destination-kicker" id="expedition-destination-kicker">Your USA adventure</div><h3 id="expedition-destination-title">Your destination</h3><p id="expedition-destination-description">A trip shaped around the place and activities you selected.</p><div class="expedition-trip-chips" id="expedition-trip-chips"></div><div class="expedition-destination-actions" id="expedition-destination-actions"></div></div>
+    <div class="expedition-destination-copy"><div class="expedition-destination-kicker" id="expedition-destination-kicker">Your USA adventure</div><h3 id="expedition-destination-title">Your destination</h3><p id="expedition-destination-description">A trip shaped around the place and activities you selected.</p><div class="expedition-trip-chips" id="expedition-trip-chips"></div><div class="expedition-photo-credit" id="expedition-photo-credit">Photo: National Park Service</div><div class="expedition-destination-actions" id="expedition-destination-actions"></div></div>
    </section>
    <div class="expedition-quick-weather" id="expedition-quick-weather"><span>🌤 Weather summary will appear here</span></div>
    <section class="expedition-itinerary" aria-labelledby="expedition-itinerary-title"><div class="expedition-itinerary-head"><h3 id="expedition-itinerary-title">Your trip, day by day</h3><p>Three days. A real place. Room to explore.</p></div><div class="expedition-day-grid" id="expedition-day-grid"></div></section>
@@ -1067,7 +1067,7 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   if(!state)state=guides.find(x=>(x.places||[]).some(p=>nrm(p).split(' ').some(w=>w.length>4&&q.includes(w))));
   const stateName=state?.name||place;
   const profile=destinationImages[nrm(stateName)]||null;
-  let heroImage=profile?.hero||'';
+  let heroImage=profile?.hero||'',photoCredit=profile?.credit||'Photo: FRONTERA destination guide';
   if(!heroImage&&state){
    try{
     const response=await fetch('./destinations/'+slug(state.name)+'.html',{cache:'force-cache'});
@@ -1085,7 +1085,7 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   ];
   const activityNames=activities.length?activities:['Explore'];
   const durationNumber=Math.max(1,Number(duration)||3);
-  const cards=Array.from({length:durationNumber},(_,i)=>{
+  const cards=Array.from({length:Math.min(durationNumber,3)},(_,i)=>{
    const item=days[i%days.length];
    const act=activityNames[i%activityNames.length];
    const image=item.image||heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85';
@@ -1097,7 +1097,8 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   document.getElementById('expedition-destination-kicker').textContent='Your '+durationNumber+'-day USA adventure';
   document.getElementById('expedition-destination-title').textContent=title;
   document.getElementById('expedition-destination-description').textContent=description+' · A suggested starting itinerary shaped around '+activityNames.join(', ').toLowerCase()+'.';
-  document.getElementById('expedition-trip-chips').innerHTML=[stateName,activityNames.join(' · '),durationNumber+' days',group+' people'].map(v=>'<span>'+esc(v)+'</span>').join('');
+  document.getElementById('expedition-trip-chips').innerHTML=[stateName,activityNames.join(' · '),durationNumber+' days',dateLabel(start),group+' people'].map(v=>'<span>'+esc(v)+'</span>').join('');
+  document.getElementById('expedition-photo-credit').textContent=photoCredit;
   document.getElementById('expedition-destination-actions').innerHTML='<a href="'+esc(guide)+'">Explore destination ↗</a><a class="secondary" href="'+esc(official)+'" target="_blank" rel="noopener">Official visitor info ↗</a>';
   document.getElementById('expedition-day-grid').innerHTML=cards;
  }
@@ -1171,7 +1172,8 @@ async function renderExpeditionInventory(plan,activities,terrain,duration=1){
   }).slice(0,24);
   let optionalBasecamp=false;
   if(!ranked.length&&duration>1){
-   ranked=products.filter(p=>has(p.activities,'Camping')&&['shelter','sleep','water','light','cook','trail'].includes(p.category)&&/^https:\/\//i.test(p.url||'')&&p.image).slice(0,3);
+   const optionalCategories=['shelter','light','trail','cook'];
+   ranked=optionalCategories.map(category=>products.find(p=>p.category===category&&has(p.activities,'Camping')&&/^https:\/\//i.test(p.url||'')&&p.image)).filter(Boolean);
    optionalBasecamp=ranked.length>0;
   }
   if(!ranked.length){
