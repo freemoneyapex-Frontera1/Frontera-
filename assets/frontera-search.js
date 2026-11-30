@@ -141,7 +141,7 @@ function loadStateRoutes(){
     const anchor=anchors[index];
     const routeUrl=url+anchor;
     if(routes.some(r=>r.url===routeUrl))return;
-    routes.push({title:s.name+' '+entry[0],desc:s.name+': '+entry[2],url:routeUrl,keys:s.name+' '+s.abbr+' '+s.region+' '+entry[1]+' '+s.activities.join(' ')});
+    routes.push({title:s.name+' '+entry[0],desc:s.name+': '+entry[2],url:routeUrl,keys:s.name+' '+s.abbr+' '+s.region+' '+entry[1]});
    });
   });
   if(layer.classList.contains('open')&&input.value.trim())render(input.value);
