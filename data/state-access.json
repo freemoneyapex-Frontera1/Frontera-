@@ -1,0 +1,255 @@
+{
+  "lastReviewed": "2026-11-30",
+  "states": [
+    {
+      "name": "Alabama",
+      "slug": "al",
+      "agencyUrl": "https://www.alapark.com/"
+    },
+    {
+      "name": "Alaska",
+      "slug": "ak",
+      "agencyUrl": "https://dnr.alaska.gov/parks/"
+    },
+    {
+      "name": "Arizona",
+      "slug": "az",
+      "agencyUrl": "https://azstateparks.com/"
+    },
+    {
+      "name": "Arkansas",
+      "slug": "ar",
+      "agencyUrl": "https://www.arkansasstateparks.com/"
+    },
+    {
+      "name": "California",
+      "slug": "ca",
+      "agencyUrl": "https://www.parks.ca.gov/"
+    },
+    {
+      "name": "Colorado",
+      "slug": "co",
+      "agencyUrl": "https://cpw.state.co.us/"
+    },
+    {
+      "name": "Connecticut",
+      "slug": "ct",
+      "agencyUrl": "https://portal.ct.gov/deep"
+    },
+    {
+      "name": "Delaware",
+      "slug": "de",
+      "agencyUrl": "https://destateparks.com/"
+    },
+    {
+      "name": "Florida",
+      "slug": "fl",
+      "agencyUrl": "https://www.floridastateparks.org/"
+    },
+    {
+      "name": "Georgia",
+      "slug": "ga",
+      "agencyUrl": "https://gastateparks.org/"
+    },
+    {
+      "name": "Hawaii",
+      "slug": "hi",
+      "agencyUrl": "https://dlnr.hawaii.gov/dsp/"
+    },
+    {
+      "name": "Idaho",
+      "slug": "id",
+      "agencyUrl": "https://parksandrecreation.idaho.gov/"
+    },
+    {
+      "name": "Illinois",
+      "slug": "il",
+      "agencyUrl": "https://dnr.illinois.gov/"
+    },
+    {
+      "name": "Indiana",
+      "slug": "in",
+      "agencyUrl": "https://www.in.gov/dnr/state-parks/"
+    },
+    {
+      "name": "Iowa",
+      "slug": "ia",
+      "agencyUrl": "https://www.iowadnr.gov/"
+    },
+    {
+      "name": "Kansas",
+      "slug": "ks",
+      "agencyUrl": "https://ksoutdoors.com/"
+    },
+    {
+      "name": "Kentucky",
+      "slug": "ky",
+      "agencyUrl": "https://parks.ky.gov/"
+    },
+    {
+      "name": "Louisiana",
+      "slug": "la",
+      "agencyUrl": "https://www.lastateparks.com/"
+    },
+    {
+      "name": "Maine",
+      "slug": "me",
+      "agencyUrl": "https://www.maine.gov/dacf/parks/"
+    },
+    {
+      "name": "Maryland",
+      "slug": "md",
+      "agencyUrl": "https://dnr.maryland.gov/publiclands/Pages/default.aspx"
+    },
+    {
+      "name": "Massachusetts",
+      "slug": "ma",
+      "agencyUrl": "https://www.mass.gov/orgs/department-of-conservation-recreation"
+    },
+    {
+      "name": "Michigan",
+      "slug": "mi",
+      "agencyUrl": "https://www.michigan.gov/dnr"
+    },
+    {
+      "name": "Minnesota",
+      "slug": "mn",
+      "agencyUrl": "https://www.dnr.state.mn.us/state_parks/index.html"
+    },
+    {
+      "name": "Mississippi",
+      "slug": "ms",
+      "agencyUrl": "https://www.mdwfp.com/parks-destinations/state-parks"
+    },
+    {
+      "name": "Missouri",
+      "slug": "mo",
+      "agencyUrl": "https://mostateparks.com/"
+    },
+    {
+      "name": "Montana",
+      "slug": "mt",
+      "agencyUrl": "https://fwp.mt.gov/stateparks"
+    },
+    {
+      "name": "Nebraska",
+      "slug": "ne",
+      "agencyUrl": "https://outdoornebraska.gov/parks/"
+    },
+    {
+      "name": "Nevada",
+      "slug": "nv",
+      "agencyUrl": "https://parks.nv.gov/"
+    },
+    {
+      "name": "New Hampshire",
+      "slug": "nh",
+      "agencyUrl": "https://www.nhstateparks.org/"
+    },
+    {
+      "name": "New Jersey",
+      "slug": "nj",
+      "agencyUrl": "https://www.nj.gov/dep/parksandforests/"
+    },
+    {
+      "name": "New Mexico",
+      "slug": "nm",
+      "agencyUrl": "https://www.emnrd.nm.gov/spd/"
+    },
+    {
+      "name": "New York",
+      "slug": "ny",
+      "agencyUrl": "https://parks.ny.gov/"
+    },
+    {
+      "name": "North Carolina",
+      "slug": "nc",
+      "agencyUrl": "https://www.ncparks.gov/"
+    },
+    {
+      "name": "North Dakota",
+      "slug": "nd",
+      "agencyUrl": "https://www.parkrec.nd.gov/"
+    },
+    {
+      "name": "Ohio",
+      "slug": "oh",
+      "agencyUrl": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property"
+    },
+    {
+      "name": "Oklahoma",
+      "slug": "ok",
+      "agencyUrl": "https://www.travelok.com/state-parks"
+    },
+    {
+      "name": "Oregon",
+      "slug": "or",
+      "agencyUrl": "https://stateparks.oregon.gov/"
+    },
+    {
+      "name": "Pennsylvania",
+      "slug": "pa",
+      "agencyUrl": "https://www.dcnr.pa.gov/StateParks/Pages/default.aspx"
+    },
+    {
+      "name": "Rhode Island",
+      "slug": "ri",
+      "agencyUrl": "https://riparks.ri.gov/"
+    },
+    {
+      "name": "South Carolina",
+      "slug": "sc",
+      "agencyUrl": "https://southcarolinaparks.com/"
+    },
+    {
+      "name": "South Dakota",
+      "slug": "sd",
+      "agencyUrl": "https://gfp.sd.gov/parks/"
+    },
+    {
+      "name": "Tennessee",
+      "slug": "tn",
+      "agencyUrl": "https://tnstateparks.com/"
+    },
+    {
+      "name": "Texas",
+      "slug": "tx",
+      "agencyUrl": "https://tpwd.texas.gov/state-parks/"
+    },
+    {
+      "name": "Utah",
+      "slug": "ut",
+      "agencyUrl": "https://stateparks.utah.gov/"
+    },
+    {
+      "name": "Vermont",
+      "slug": "vt",
+      "agencyUrl": "https://vtstateparks.com/"
+    },
+    {
+      "name": "Virginia",
+      "slug": "va",
+      "agencyUrl": "https://www.dcr.virginia.gov/state-parks/"
+    },
+    {
+      "name": "Washington",
+      "slug": "wa",
+      "agencyUrl": "https://parks.wa.gov/"
+    },
+    {
+      "name": "West Virginia",
+      "slug": "wv",
+      "agencyUrl": "https://wvstateparks.com/"
+    },
+    {
+      "name": "Wisconsin",
+      "slug": "wi",
+      "agencyUrl": "https://dnr.wisconsin.gov/topic/parks"
+    },
+    {
+      "name": "Wyoming",
+      "slug": "wy",
+      "agencyUrl": "https://wyoparks.wyo.gov/"
+    }
+  ]
+}
