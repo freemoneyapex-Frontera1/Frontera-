@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18251d">
+<title>Off-Road & Powersports | FRONTERA</title>
+<meta name="description" content="Discover ATVs, UTVs, side-by-sides, dirt bikes, electric off-road motorcycles, go-karts, vehicle listings, rentals and trail adventures with FRONTERA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#18251d;--forest:#243c2d;--moss:#657a4d;--rust:#b85e3c;--sand:#eee8da;--cream:#faf7ef;--gold:#d5ad69;--muted:#77796d;--line:#ded8ca}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 'DM Sans',sans-serif}a{color:inherit}
+.site-header{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid var(--line);padding:13px max(calc((100% - 1160px)/2),22px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font:700 28px/1 Oswald,sans-serif;letter-spacing:.05em;text-decoration:none}.brand span{color:var(--rust)}
+.site-header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:9px 15px}.site-header nav a{font:800 9px/1.4 'DM Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;white-space:nowrap}.site-header nav a:hover,.site-header nav a:focus-visible{color:var(--rust)}
+.menu-toggle{display:none;align-items:center;gap:9px;border:1px solid var(--line);background:var(--cream);padding:10px 13px;font:800 10px 'DM Sans';letter-spacing:.1em;text-transform:uppercase}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:var(--ink);color:white;padding:12px 16px}.skip-link:focus{top:12px}:target{scroll-margin-top:110px}
+.hero{min-height:510px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(12,25,19,.9),rgba(12,25,19,.18)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=88') center 52%/cover;padding:80px 22px}
+.inner{width:min(1160px,100%);margin:auto}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase}h1{font-size:clamp(54px,8vw,94px);line-height:.94;margin:14px 0;max-width:850px}h2{font-size:clamp(32px,4vw,48px);line-height:1.02;margin:0 0 10px}h3{font-size:23px;line-height:1.05;margin:0 0 8px}
+.hero p{max-width:640px;color:#f0eee6;font-size:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--rust);color:white;text-decoration:none;padding:13px 18px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--rust)}.btn.ghost{background:transparent;border-color:#ffffff9c}.btn.dark{background:var(--forest);border-color:var(--forest)}.btn:hover{filter:brightness(1.1)}
+.quickbar{background:var(--forest);color:white;padding:15px 22px}.quickbar .inner{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.quickbar strong{font:600 16px Oswald;text-transform:uppercase;margin-right:8px}.quickbar a{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid #ffffff55;border-radius:30px;padding:8px 12px}.quickbar a:hover{background:#ffffff1c}
+main{max-width:1160px;margin:auto;padding:48px 22px 76px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin:50px 0 20px}.section-head:first-child{margin-top:0}.section-head p{max-width:430px;margin:0;color:var(--muted);font-size:12px}.lead{max-width:800px;color:#596357;font-size:15px;margin:0 0 28px}
+.adventure-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.adventure{min-height:235px;position:relative;overflow:hidden;color:white;text-decoration:none;background:#243c2d;isolation:isolate}.adventure:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,15,.9),rgba(10,20,15,.03) 75%),var(--photo) center/cover;z-index:-1;transition:transform .35s}.adventure:hover:before{transform:scale(1.05)}.adventure .copy{position:absolute;left:17px;right:14px;bottom:17px}.adventure .tag{font-size:9px;letter-spacing:.16em;font-weight:800;color:#f0c984;text-transform:uppercase}.adventure h3{font-size:25px;margin:5px 0}.adventure span:last-child{font-size:11px;color:#eee}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.product{background:white;border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}.product-photo{height:190px;background-position:center;background-size:cover;position:relative}.product-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101a1430,transparent)}.product-body{padding:17px;display:flex;flex-direction:column;flex:1}.product .label{font-size:9px;font-weight:800;letter-spacing:.14em;color:var(--rust);text-transform:uppercase;margin-bottom:7px}.product h3{font-size:21px}.product p{font-size:11px;color:var(--muted);margin:0 0 15px;flex:1}.product .btn{width:100%;margin-top:12px;padding:11px 8px;font-size:9px}.mini-note{font-size:10px;color:var(--muted);margin-top:12px}
+.ride-strip{background:var(--ink);color:white;padding:30px;margin-top:50px;display:grid;grid-template-columns:1.1fr 2fr;gap:25px;align-items:center}.ride-strip h2{color:#f0c984}.ride-strip p{font-size:12px;color:#d4dbd1;margin:0}.ride-links{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.ride-links a{padding:13px;background:#ffffff12;border:1px solid #ffffff38;text-decoration:none;font-size:11px;font-weight:800}.ride-links a span{display:block;color:#d6bd91;font-size:9px;font-weight:500;margin-top:4px}
+.experience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.experience{background:var(--sand);padding:22px;display:flex;flex-direction:column;min-height:190px}.experience .icon{font-size:25px;margin-bottom:13px}.experience h3{font-size:23px}.experience p{font-size:12px;color:#62695f;margin:0 0 16px;flex:1}.experience a{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);text-decoration:none}
+.brand-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.brand-card{background:white;border:1px solid var(--line);padding:16px;text-decoration:none;min-height:88px;display:flex;flex-direction:column;justify-content:center}.brand-card b{font:600 20px Oswald;text-transform:uppercase}.brand-card span{font-size:10px;color:var(--muted)}
+.safety{margin-top:45px;padding:23px;background:#eee8da;border-left:4px solid var(--rust);display:flex;justify-content:space-between;gap:20px;align-items:center}.safety p{font-size:11px;color:#62695f;margin:4px 0 0;max-width:750px}.safety a{white-space:nowrap;color:var(--rust);font-size:10px;font-weight:800;text-transform:uppercase;text-decoration:none}
+footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-size:10px}footer a{color:#e3bd7c}
+@media(max-width:900px){.adventure-grid{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.ride-strip{grid-template-columns:1fr}.experience-grid{grid-template-columns:repeat(2,1fr)}.brand-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:980px){.site-header{padding:12px 18px}.menu-toggle{display:inline-flex;margin-left:auto;min-height:42px}.site-header nav{display:none;order:5;width:100%;padding:12px 0 5px;border-top:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.site-header nav.is-open{display:flex}.site-header nav a{display:flex;align-items:center;min-height:45px;padding:10px 12px;border-bottom:1px solid #18251d12;font-size:11px}}
+@media(max-width:600px){.hero{min-height:440px;padding:60px 18px}.hero p{font-size:14px}.quickbar .inner{gap:7px}.quickbar strong{width:100%}main{padding:34px 16px 55px}.section-head{display:block;margin:39px 0 17px}.section-head p{margin-top:8px}.adventure-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.adventure{min-height:190px}.adventure .copy{left:12px;bottom:12px}.adventure h3{font-size:20px}.adventure span:last-child{font-size:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-photo{height:125px}.product-body{padding:12px}.product h3{font-size:18px}.product p{font-size:10px}.experience-grid{grid-template-columns:1fr}.experience{min-height:0}.ride-strip{padding:22px 18px}.ride-links{grid-template-columns:1fr 1fr}.brand-grid{grid-template-columns:1fr 1fr}.safety{display:block}.safety a{display:inline-block;margin-top:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.adventure:before{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+<a class="brand" href="../index.html" aria-label="FRONTERA home">FRONTERA<span>.</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">Explore menu</span></button>
+<nav id="site-navigation" aria-label="Main navigation">
+<a href="../index.html">Home</a><a href="../explore/">Explore USA</a><a href="../index.html#product-finder">Gear finder</a><a href="../experiences/">Experiences</a><a href="../index.html#welcome-outdoors">Community</a><a href="../index.html#field-notes">Field Notes</a><a href="../index.html#expedition">Plan an adventure</a><a href="../categories/fishing-marine.html">Fishing &amp; Marine</a><a href="../categories/off-road.html" aria-current="page">Off-Road &amp; Powersports</a><a href="../services/trail-rescue.html">Trail Rescue</a>
+</nav></header>
+<section class="hero"><div class="inner">
+<div class="eyebrow">FRONTERA / Beyond the pavement</div>
+<h1>Pick your machine.<br>Find your terrain.</h1>
+<p>ATVs, side-by-sides, dirt bikes, electric off-road rides and more. Start with the kind of machine you want—or jump straight into real dealer listings.</p>
+<div class="actions"><a class="btn" href="#choose-ride">Choose your ride ↓</a><a class="btn ghost" href="#real-machines">See actual machines ↗</a></div>
+</div></section>
+<div class="quickbar"><div class="inner"><strong>Jump right in</strong><a href="#choose-ride">Choose a machine</a><a href="#real-machines">Browse vehicles</a><a href="#marketplace">Dealer inventory</a><a href="#brands">Explore brands</a><a href="#ride-out">Ride &amp; explore</a></div></div>
+<main id="main-content">
+<p class="lead">The vehicle comes first here. Browse complete machines, compare manufacturer lineups, and find dealer inventory. Then build the ride with the right tires, protection, recovery gear and upgrades.</p>
+<div class="section-head" id="choose-ride"><div><div class="eyebrow">What do you want to ride?</div><h2>Choose your kind of machine</h2></div><p>Pick a lane. We'll take you to vehicles and places to keep exploring.</p></div>
+<div class="adventure-grid">
+<a class="adventure" href="#real-machines" style="--photo:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Four wheels / all terrain</span><h3>ATVs &amp; quads</h3><span>Sport, utility &amp; recreation ↗</span></div></a>
+<a class="adventure" href="#real-machines" style="--photo:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Side-by-side</span><h3>UTVs &amp; SxS</h3><span>Trail, desert, work &amp; play ↗</span></div></a>
+<a class="adventure" href="#brands" style="--photo:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Two wheels / dirt</span><h3>Dirt bikes</h3><span>Trail, enduro &amp; motocross ↗</span></div></a>
+<a class="adventure" href="#electric" style="--photo:url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Electric power</span><h3>Electric off-road</h3><span>Electric dirt bikes &amp; more ↗</span></div></a>
+<a class="adventure" href="#brands" style="--photo:url('https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Small but mighty</span><h3>Go-karts</h3><span>Recreation &amp; off-road karts ↗</span></div></a>
+<a class="adventure" href="#marketplace" style="--photo:url('https://images.unsplash.com/photo-1500534623283-312a3f2c8b7?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">New / pre-owned</span><h3>Used &amp; dealer rides</h3><span>Browse listings nationwide ↗</span></div></a>
+<a class="adventure" href="#ride-out" style="--photo:url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Get out there</span><h3>Trails &amp; destinations</h3><span>Find places to ride ↗</span></div></a>
+<a class="adventure" href="#ride-out" style="--photo:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">No machine? No problem.</span><h3>Rentals &amp; tours</h3><span>Discover guided rides ↗</span></div></a>
+</div>
+<div class="section-head" id="real-machines"><div><div class="eyebrow">Complete vehicles / model spotlights</div><h2>Meet the machines</h2></div><p>Real model families from established manufacturers. Open the official lineup for photos, trims, specs and current pricing.</p></div>
+<div class="product-grid">
+<article class="product"><div class="product-photo" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=82')"></div><div class="product-body"><div class="label">Sport side-by-side</div><h3>Polaris RZR</h3><p>Trail-focused, multi-terrain and wide-open performance models, with two- and four-seat options.</p><a class="btn dark" href="https://www.polaris.com/en-us/off-road/rzr/2026/models/" target="_blank" rel="noopener">Explore RZR models ↗</a></div></article>
+<article class="product"><div class="product-photo" style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=82')"></div><div class="product-body"><div class="label">Recreation / utility UTV</div><h3>Yamaha Wolverine &amp; Viking</h3><p>Recreation and utility side-by-sides, including multi-passenger configurations.</p><a class="btn dark" href="https://yamahamotorsports.com/models.php?action=lineup&amp;line=side-by-side" target="_blank" rel="noopener">Explore Yamaha SxS ↗</a></div></article>
+<article class="product"><div class="product-photo" style="background-image:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=82')"></div><div class="product-body"><div class="label">Utility side-by-side</div><h3>Kawasaki MULE</h3><p>Work-ready and recreational side-by-sides with different passenger and cargo setups.</p><a class="btn dark" href="https://www.kawasaki.com/en-us/side-x-side/mule" target="_blank" rel="noopener">Explore MULE models ↗</a></div></article>
+</div>
+<p class="mini-note">Manufacturer links are independent discovery links, not confirmed FRONTERA affiliate partnerships. MSRP, model year, dealer pricing, freight, setup and availability vary. Confirm all details with the manufacturer or dealer.</p>
+<section class="ride-strip" id="marketplace"><div><div class="eyebrow">Want to see what's for sale?</div><h2>Browse real dealer inventory</h2><p>Explore new and used machines from dealers and sellers. Listings, prices and availability are controlled by each seller; confirm details directly before traveling or purchasing.</p></div><div class="ride-links">
+<a href="https://www.powersportsclassifieds.com/inventory" target="_blank" rel="noopener">ATVs &amp; four-wheelers<span>Browse dealer and private listings</span></a>
+<a href="https://www.powersportsclassifieds.com/inventory" target="_blank" rel="noopener">UTVs &amp; side-by-sides<span>Find new and used machines</span></a>
+<a href="https://www.powersportsclassifieds.com/inventory" target="_blank" rel="noopener">Motorcycles &amp; dirt bikes<span>Explore motorcycles and off-road bikes</span></a>
+<a href="https://www.powersportsclassifieds.com/inventory" target="_blank" rel="noopener">PWCs &amp; snowmobiles<span>Browse more powersports categories</span></a>
+<a href="https://www.boattrader.com/" target="_blank" rel="noopener">Boats &amp; personal watercraft<span>Explore the Boat Trader marketplace</span></a>
+<a href="https://www.ridelot.com/" target="_blank" rel="noopener">More powersports listings<span>Visit RideLot marketplace</span></a>
+</div></section>
+<div class="section-head" id="electric"><div><div class="eyebrow">Quiet power / instant torque</div><h2>Explore electric off-road</h2></div><p>Electric dirt bikes and lightweight off-road machines are their own growing corner of the ride world.</p></div>
+<div class="experience-grid">
+<article class="experience"><div class="icon" aria-hidden="true">⚡</div><h3>Sur-Ron</h3><p>Explore electric off-road motorcycle models and find authorized dealers.</p><a href="https://sur-ronusa.com/" target="_blank" rel="noopener">Explore Sur-Ron ↗</a></article>
+<article class="experience"><div class="icon" aria-hidden="true">🔋</div><h3>Talaria</h3><p>Discover lightweight electric dirt-bike options and model information.</p><a href="https://talariaebikes.com/" target="_blank" rel="noopener">Explore Talaria ↗</a></article>
+<article class="experience"><div class="icon" aria-hidden="true">🏁</div><h3>RFN / electric dirt bikes</h3><p>Compare electric off-road bike models and look for dealer availability.</p><a href="https://www.rfnracing.com/" target="_blank" rel="noopener">Explore RFN ↗</a></article>
+</div>
+<div class="section-head" id="brands"><div><div class="eyebrow">Go straight to the source</div><h2>Explore more vehicle brands</h2></div><p>Official manufacturer lineups are the best place to verify current models, specifications and dealer networks.</p></div>
+<div class="brand-grid">
+<a class="brand-card" href="https://can-am.brp.com/off-road/us/en/" target="_blank" rel="noopener"><b>Can-Am</b><span>ATVs / side-by-sides</span></a>
+<a class="brand-card" href="https://www.polaris.com/en-us/off-road/" target="_blank" rel="noopener"><b>Polaris</b><span>ATVs / RZR / Ranger</span></a>
+<a class="brand-card" href="https://powersports.honda.com/" target="_blank" rel="noopener"><b>Honda</b><span>ATVs / dirt bikes / SxS</span></a>
+<a class="brand-card" href="https://yamahamotorsports.com/" target="_blank" rel="noopener"><b>Yamaha</b><span>ATVs / dirt bikes / SxS</span></a>
+<a class="brand-card" href="https://www.kawasaki.com/en-us/" target="_blank" rel="noopener"><b>Kawasaki</b><span>ATVs / MULE / Teryx</span></a>
+<a class="brand-card" href="https://www.cfmotousa.com/" target="_blank" rel="noopener"><b>CFMOTO</b><span>ATVs / UTVs</span></a>
+<a class="brand-card" href="https://suzukicycles.com/" target="_blank" rel="noopener"><b>Suzuki</b><span>ATVs / motorcycles</span></a>
+<a class="brand-card" href="https://www.ktm.com/en-us.html" target="_blank" rel="noopener"><b>KTM</b><span>Off-road motorcycles</span></a>
+</div>
+<div class="section-head" id="ride-out"><div><div class="eyebrow">The machine is only the beginning</div><h2>Find somewhere to ride</h2></div><p>Connect the vehicle to the next part of the adventure—routes, public lands, rentals, guides and places to stay.</p></div>
+<div class="experience-grid">
+<article class="experience"><div class="icon" aria-hidden="true">🗺️</div><h3>Explore trails &amp; destinations</h3><p>Browse outdoor places and state-by-state destinations. Check land-manager rules before riding.</p><a href="../explore/">Explore the USA ↗</a></article>
+<article class="experience"><div class="icon" aria-hidden="true">🧭</div><h3>Rentals &amp; guided rides</h3><p>Look for local outfitters, guided tours and rental operators near your destination.</p><a href="../experiences/">Find experiences ↗</a></article>
+<article class="experience"><div class="icon" aria-hidden="true">🛠️</div><h3>Build out your ride</h3><p>Discover tires, suspension, recovery equipment, protection, racks and vehicle-specific upgrades.</p><a href="../index.html#product-finder">Explore outdoor gear ↗</a></article>
+</div>
+<div class="actions" style="margin-top:18px"><a class="btn dark" href="../explore/">Explore all 50 states ↗</a><a class="btn" href="../experiences/">Find outdoor experiences ↗</a><a class="btn dark" href="../services/trail-rescue.html">Trail rescue resources ↗</a></div>
+<div class="safety"><div><strong>Ride smart. Know before you go.</strong><p>Check land access, designated routes, vehicle width and sound limits, registration, required safety equipment, weather and fire restrictions. Wear appropriate protective gear, never ride impaired, and stay on authorized routes. Age, licensing and equipment rules vary by location.</p></div><a href="https://www.fs.usda.gov/visit/know-before-you-go/off-highway-vehicles" target="_blank" rel="noopener">OHV guidance ↗</a></div>
+</main>
+<footer>© 2026 FRONTERA · <a href="../explore/">Explore the United States</a> · Everything Outdoors. One Destination.</footer>
+<script>
+(function(){const header=document.querySelector('.site-header');if(!header)return;const toggle=header.querySelector('.menu-toggle');const nav=header.querySelector('#site-navigation');if(!toggle||!nav)return;
+function closeMenu(){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open');toggle.querySelector('.menu-icon').textContent='☰';toggle.querySelector('.menu-label').textContent='Explore menu';}
+toggle.addEventListener('click',function(){const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);toggle.querySelector('.menu-icon').textContent=open?'×':'☰';toggle.querySelector('.menu-label').textContent=open?'Close menu':'Explore menu';});
+nav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus();}});window.addEventListener('resize',function(){if(window.innerWidth>980)closeMenu();});
+})();
+</script>
+<script src="../assets/frontera-search.js" defer></script>
+</body></html>
