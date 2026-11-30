@@ -95,6 +95,12 @@
 <script>
 (function(){
  const states=document.getElementById('state'),activity=document.getElementById('activity'),area=document.getElementById('area'),button=document.getElementById('searchExperiences'),status=document.getElementById('searchStatus');
+ const params=new URLSearchParams(window.location.search);
+ const requestedState=params.get('state'),requestedActivity=params.get('activity'),requestedArea=params.get('area');
+ if(requestedState&&Array.from(states.options).some(o=>o.text.toLowerCase()===requestedState.toLowerCase()))states.value=Array.from(states.options).find(o=>o.text.toLowerCase()===requestedState.toLowerCase()).value;
+ if(requestedActivity&&Array.from(activity.options).some(o=>o.text.toLowerCase()===requestedActivity.toLowerCase()))activity.value=Array.from(activity.options).find(o=>o.text.toLowerCase()===requestedActivity.toLowerCase()).value;
+ if(requestedArea)area.value=requestedArea;
+ if(requestedState){status.textContent='Your state is selected. Choose an experience or search with the preselected activity.';}
  button.addEventListener('click',function(){
   if(!states.value){status.textContent='Choose a state to focus your search.';states.focus();return;}
   const query=[activity.value,states.value,area.value,'outdoor experience rentals guides tours'].filter(Boolean).join(' ');
