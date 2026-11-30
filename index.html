@@ -273,7 +273,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .expedition-quick-weather{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
 .expedition-quick-weather span{background:#2c4434;border:1px solid #ffffff1c;color:#f6f1e7;padding:9px 12px;border-radius:5px;font-size:10px}
 .expedition-details{background:#f8f5ed;color:#18251d;border-radius:10px;margin:18px 0;padding:0 17px}
-.expedition-details summary{cursor:pointer;list-style:none;padding:16px 0;font:600 17px Oswald;text-transform:uppercase}
+.expedition-details summary{cursor:pointer;list-style:none;padding:16px 0;font:600 17px Oswald;text-transform:uppercase}.expedition-details .forecast-panel{display:block;background:transparent;box-shadow:none;border-top:0;padding:0 0 14px}.expedition-details .forecast-panel h3{font-size:18px;margin:0 0 8px}.expedition-details .forecast-panel .forecast-attribution{margin-bottom:8px}
 .expedition-details summary::-webkit-details-marker{display:none}
 .expedition-details summary:after{content:"＋";float:right;color:#a65335}
 .expedition-details[open] summary:after{content:"−"}
@@ -1007,6 +1007,9 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
  startInput.value=defaultDate.toISOString().slice(0,10);
  const status=document.getElementById('forecast-status'),forecast=document.getElementById('forecast-content');
  const attribution=document.getElementById('forecast-attribution'),results=document.getElementById('expedition-results');
+ const forecastPanel=form.parentElement.querySelector('.forecast-panel');
+ const detailsPanel=results.querySelector('.expedition-details');
+ if(forecastPanel&&detailsPanel)detailsPanel.insertBefore(forecastPanel,detailsPanel.firstChild);
  const adventureChoices=[...document.querySelectorAll('.adventure-choice')];
  adventureChoices.forEach(choice=>choice.addEventListener('click',()=>{
   const terrain=document.getElementById('exp-terrain');
@@ -1189,7 +1192,7 @@ async function renderExpeditionInventory(plan,activities,terrain,duration=1){
    const safe=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:'';}catch{return '';}};
    const url=safe(p.url),img=safe(p.image);
    const price=p.price===null||p.price===undefined||p.price===''?'See retailer for price':(Number.isFinite(Number(p.price))?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(p.price)):'See retailer for price');
-   return '<article class="expedition-product">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="'+esc(p.name||'Outdoor product')+'">':'<div class="expedition-product-art">FRONTERA / FIELD GEAR</div>')+'<div class="expedition-product-body"><span class="expedition-product-brand">'+esc(p.brand||'Outdoor brand')+'</span><h4>'+esc(p.name||'Product')+'</h4><p>'+esc(p.description||'Product details provided by the participating retailer.')+'</p><div class="expedition-product-price">'+esc(price)+'</div><div class="expedition-product-actions"><a href="'+esc(url)+'" target="_blank" rel="sponsored nofollow noopener">View product ↗</a><label><input type="checkbox" aria-label="Already own '+esc(p.name||'this item')+'"> I own this</label></div></div></article>';
+   return '<article class="expedition-product">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="'+esc(p.name||'Outdoor product')+'">':'<div class="expedition-product-art">FRONTERA / FIELD GEAR</div>')+'<div class="expedition-product-body"><span class="expedition-product-brand">'+esc(p.brand||'Outdoor brand')+'</span><h4>'+esc(p.name||'Product')+'</h4><div class="expedition-product-price">'+esc(price)+'</div><div class="expedition-product-actions"><a href="'+esc(url)+'" target="_blank" rel="sponsored nofollow noopener">View product ↗</a></div></div></article>';
   }).join('');
  }catch(error){
   count.textContent='Inventory temporarily unavailable';
