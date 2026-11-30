@@ -1,36 +1,57 @@
 # FRONTERA Partnership Outreach Tracker
-Last updated: November 26, 2026
+Last updated: November 30, 2026
 
-This is an internal operating record. "Contacted" means an inquiry was sent; it does not mean a partnership, approval, or commercial relationship exists.
+This is an internal operating record. "Contacted" means an inquiry was sent; it does not mean a partnership, approval, or commercial relationship exists. Distinguish brand approval, network registration, and permission to publish products.
 
-## Network application
+## Affiliate network status
 
-| Partner | Status | Next action |
+| Network / program | Status | Next action |
 |---|---|---|
-| AvantLink US | Application 1689141. Website ownership verification confirmed November 25; publisher application remains under review. | Monitor the FRONTERA partnerships inbox for the decision. Do not submit a duplicate application. |
+| Awin publisher setup | Owner reports publisher setup completed November 30. Known publisher IDs: FRONTERA 3168539; ALEJOS 3168625. Awin advertiser invitations received for SimpleProject and MeoWant link to PID 3168625, not 3168539. | Before applying to outdoor advertisers or creating links, verify that the application is being made under FRONTERA publisher ID 3168539. |
+| TOPOAK Overland on Awin | Lee at TOPOAK invited FRONTERA to apply through Awin on Nov 26 and confirmed on Nov 27 that the application was approved. | Verify the TOPOAK advertiser relationship appears under FRONTERA PID 3168539; then review commission, cookie, payment, feed, image, and deep-link terms before publishing. |
+| AvantLink US | Application 1689141; website ownership verification was completed Nov 25. Rejected Nov 30 because the website or affiliate model did not appear to fit AvantLink's network. This is a network application rejection, not a brand-specific rejection. | Do not submit a duplicate application. Reconsider only after a material change to the site/model or a carefully supported appeal. |
+| Awin — SilverAnt Outdoors | FRONTERA program application (PID 3168539, advertiser ID 45577) rejected Nov 27 with reason "Site not live." | Do not reapply until the site has been reviewed and the current live status can be demonstrated. |
+| Awin — unrelated invitations | Nov 30 invitations received for SimpleProject (bathroom remodeling) and MeoWant (pet technology / litter boxes), both linked to PID 3168625. | Not aligned with FRONTERA's outdoor editorial focus; neither invitation was accepted. |
 
 ## Brand and supplier outreach
 
 | Brand / organization | First contact | Current status | Next action |
 |---|---:|---|---|
-| NEMO Equipment | Nov 23 | Affiliate partnership inquiry sent; no reply located as of Nov 26. | Follow-up draft saved; review/send Nov 30 if no response arrives. |
-| Paria Outdoor Products | Nov 23 | Affiliate partnership inquiry sent; no reply located as of Nov 26. | Follow-up draft saved; review/send Nov 30 if no response arrives. |
-| RBM Outdoors | Nov 23 | Affiliate and creator partnership inquiry sent; no reply located as of Nov 26. | Follow-up draft saved; review/send Nov 30 if no response arrives. |
-| Coody | Nov 22 | Affiliate and creator partnership inquiry sent; no reply located as of Nov 26. | Follow-up draft saved; review/send Nov 30 if no response arrives. |
-| TOAKS | Nov 22 | Authorized retail / alternative partnership inquiry sent; no reply located as of Nov 26. | Follow-up draft saved; review/send Nov 30 if no response arrives. |
-| KingCamp | Nov 22 | Wholesale / affiliate / referral inquiry sent; awaiting response. | Follow up after the first follow-up batch if no reply. |
-| CAMEL Outdoor | Nov 22 | U.S. retail / distribution / affiliate inquiry sent; awaiting response. | Follow up after the first follow-up batch if no reply. |
-| UniGear | Nov 22 | Wholesale dealer inquiry sent; awaiting response. | Assess response for inventory requirements before pursuing. |
-| Minimal Gear | Nov 22 | Affiliate publisher eligibility / product-feed inquiry sent; awaiting response. | Follow up if no reply after first follow-up batch. |
-| Trees & Sun Outdoor | Nov 22 | Outdoor gear dealer inquiry sent; awaiting response. | Confirm online-only eligibility and any purchase minimums before proceeding. |
-| AMPEX | Nov 22 | Partnership inquiry sent; awaiting response. | Review any reply before further contact. |
-| GSI Outdoors | Nov 22 | Declined new Amazon and e-commerce-only sellers. FRONTERA clarified that it is online-only. | No wholesale application planned. Revisit only if an appropriate publisher/affiliate route becomes available. |
-| Liberty Mountain | Nov 22 | Confirmed online-only retailers may apply and there is no MOQ; also confirmed it has no affiliate or referral program. | Low priority for current zero-inventory affiliate model. Reconsider only when working capital and a wholesale plan make sense. |
+| NEMO Equipment | Nov 23 | Affiliate partnership inquiry sent. No reply found in either connected mailbox by Nov 30. Follow-up sent Nov 30 in the original email thread. | Await response; do not send another follow-up yet. |
+| Paria Outdoor Products | Nov 23 | Affiliate partnership inquiry sent. No reply found in either connected mailbox by Nov 30. Follow-up sent Nov 30 in the original email thread. | Await response; do not send another follow-up yet. |
+| RBM Outdoors | Nov 23 | Affiliate / creator partnership inquiry sent. No reply found in either connected mailbox by Nov 30. Follow-up sent Nov 30 in the original email thread. | Await response; do not send another follow-up yet. |
+| Coody | Nov 22 | Initial affiliate / creator inquiry sent. A newer, more specific affiliate and product-catalog inquiry was sent Nov 28. No reply located by Nov 30. | Nov 26 follow-up drafts were held because the Nov 28 inquiry is more recent; await response. |
+| TOAKS | Nov 22 | Authorized retail / alternative partnership inquiry sent. No reply found in either connected mailbox by Nov 30. Follow-up sent Nov 30 in the original thread. | Await response. TOAKS is a separate company from TOPOAK Overland. |
+| TOPOAK Overland | Nov 22 | Lee invited FRONTERA to its Awin affiliate program Nov 26 and confirmed application approval Nov 27. | Verify which Awin publisher ID received the approval, then retrieve current program terms and approved product resources. |
+| BLUETTI | Nov 28 | BLUETTI replied Nov 30 that it could not access the FRONTERA website. FRONTERA replied with the clean homepage URL and said the site is live. | Await confirmation that the site is accessible to their reviewer. |
+| Prospectors Dream | Nov 29 | Replied Nov 29 and sent a Shopify Collective invitation. The invitation describes dropshipping with verified tracking and a 17–20% margin on selected gold-prospecting products. | Invitation not accepted. Review Shopify Collective eligibility, the actual agreement, fees/returns responsibilities, and compatibility with FRONTERA's current website before accepting. |
+| Zenbivy | Nov 22 | Asked for more detail about FRONTERA, then recommended its affiliate program through AvantLink on Nov 25. AvantLink rejected FRONTERA's network application Nov 30. | Ask Zenbivy whether another affiliate, direct-referral, or creator route is available; do not reapply to AvantLink yet. |
+| Tropics Lifestyle Coffee | Nov 22 | Founder Lisa engaged directly and recommended Everyday Tropics Cowboy Blend for camp coffee, with coarse grind for cowboy-style brewing and standard grind for drip. Introductory call scheduled for Nov 30 at 10:00 a.m. Arizona time / 11:00 a.m. Central. Lisa asked FRONTERA to call 210-683-1947. | Hold the call, discuss suitable products and any affiliate/content terms; no partnership agreement is confirmed. |
+| KingCamp | Nov 22 | Wholesale / affiliate / referral inquiry sent; awaiting substantive response. | Follow up after the current follow-up batch if no reply. |
+| CAMEL Outdoor | Nov 22 | U.S. retail / distribution / affiliate inquiry sent; awaiting substantive response. | Follow up after the current follow-up batch if no reply. |
+| UniGear | Nov 22 | Wholesale dealer inquiry sent; awaiting substantive response. | Assess inventory requirements before pursuing. |
+| Minimal Gear | Nov 22 | Affiliate publisher eligibility / product-feed inquiry sent; awaiting substantive response. | Follow up if no reply after the current batch. |
+| Trees & Sun Outdoor | Nov 22 | Outdoor gear dealer inquiry sent; awaiting substantive response. | Confirm online-only eligibility and purchase minimums before proceeding. |
+| AMPEX | Nov 22 | Partnership inquiry sent; acknowledgment received; no substantive partnership terms yet. | Review any substantive reply before further contact. |
+| GSI Outdoors | Nov 22 | Declined new Amazon and e-commerce-only sellers. FRONTERA clarified that it is online-only. | No wholesale application planned. Revisit only if an appropriate publisher / affiliate route becomes available. |
+| Liberty Mountain | Nov 22 | Confirmed online-only retailers may apply with no MOQ, but also confirmed it has no affiliate or referral program. | Low priority for the current zero-inventory model. Reconsider only with working capital and a wholesale plan. |
+
+## Non-commercial resource collaborations
+
+| Organization | First contact | Current status | Next action |
+|---|---:|---|---|
+| Offroad Portal | Nov 29 | Founder Al Fontan approved FRONTERA listing Offroad Portal as an independent volunteer off-road recovery resource and supplied coverage, vehicle, safety, and request-process details. He reviewed the proposed wording as generally good, supplied a logo and volunteer map, and asked for a prominent listing alongside other recovery resources in relevant state searches with a visible "Request Recovery" button. FRONTERA replied Nov 30 agreeing to improve placement. | Implement the revised placement and state-search visibility, preserve the availability / no-guarantee / emergency-service disclaimers, and send Al a revised preview before publication. |
+
+## Follow-up actions completed November 30
+
+- Sent one follow-up each to NEMO Equipment, Paria Outdoor Products, RBM Outdoors, and TOAKS, using the existing email threads.
+- Did not send the Coody follow-up because a newer, more detailed inquiry had already been sent Nov 28.
+- Older duplicate copies of some follow-up drafts remain unsent in Gmail. Do not send them; one follow-up per brand has already gone out.
 
 ## Follow-up operating rule
 
-- Do not send repeated messages within a few days of the first inquiry.
-- Review saved drafts on November 30, 2026, and send only if the partner has not replied in the meantime.
+- Do not send repeated messages within a few days of a recent inquiry.
+- Preserve existing email threads and send only one follow-up per partner per cycle.
 - Personalize each follow-up; do not mass-send identical messages.
 - Pause outreach when a brand says it is not accepting the relevant business model.
 - Record the date, recipient, response, program route, requirements, and next action after every meaningful exchange.
@@ -40,4 +61,5 @@ This is an internal operating record. "Contacted" means an inquiry was sent; it 
 - Do not describe an inquiry as an approval or partnership.
 - Do not publish a product until the merchant relationship, authorized tracking link, product data, image rights, and destination have been verified.
 - Do not represent traffic, revenue, conversion, inventory, or product testing that FRONTERA cannot substantiate.
-- Prioritize affiliate/referral and approved dropship routes that do not require FRONTERA to buy and hold stock.
+- Prioritize affiliate / referral and approved dropship routes that do not require FRONTERA to buy and hold stock.
+- Do not accept a merchant invitation or program terms until the account identity, requirements, fees, returns responsibilities, and technical compatibility are understood.
