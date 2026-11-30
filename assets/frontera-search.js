@@ -125,7 +125,7 @@ function loadStateRoutes(){
    if(!routes.some(r=>r.url===url)){
     routes.push({title:'Explore '+s.name+' outdoor guide',desc:s.tagline+' Discover '+s.places.slice(0,3).join(', ')+'.',url,keys:[s.name,s.abbr,s.region,...s.places,...s.activities].join(' ')});
    }
-   if(s.name==='Utah')return;
+
    const anchors=s.name==='Arizona'
     ? ['#arizona-parks','#arizona-fishing','#arizona-wildlife','#arizona-ohv','#arizona-trails','#arizona-water']
     : ['#state-activity-1','#state-activity-2','#state-activity-3','#state-activity-4','#state-activity-5','#state-activity-6'];
