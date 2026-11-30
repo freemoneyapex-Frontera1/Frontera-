@@ -108,6 +108,19 @@ button.addEventListener('click',openSearch);close.addEventListener('click',close
 layer.querySelectorAll('.fr-search-chip').forEach(chip=>chip.addEventListener('click',()=>{input.value=chip.textContent;render(input.value);input.focus()}));
 layer.addEventListener('click',e=>{if(e.target===layer)closeSearch()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.classList.contains('open'))closeSearch();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}});
+function loadStateRoutes(){
+ fetch(basePath+'data/state-guides.json').then(r=>r.ok?r.json():null).then(data=>{
+  if(!data||!Array.isArray(data.states))return;
+  data.states.forEach(s=>{
+   const slug=String(s.name).toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+   const url='/destinations/'+slug+'.html';
+   if(routes.some(r=>r.url===url))return;
+   routes.push({title:'Explore '+s.name+' outdoor guide',desc:s.tagline+' Discover '+s.places.slice(0,3).join(', ')+'.',url,keys:[s.name,s.abbr,s.region,...s.places,...s.activities].join(' ')});
+  });
+  if(layer.classList.contains('open')&&input.value.trim())render(input.value);
+ }).catch(()=>{});
+}
+loadStateRoutes();
 loadProducts();
 function applySearchToPlanner(){
  const params=new URLSearchParams(window.location.search),query=params.get('fr-search');
