@@ -1071,7 +1071,7 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   if(!heroImage&&state){
    try{
     const response=await fetch('./destinations/'+slug(state.name)+'.html',{cache:'force-cache'});
-    if(response.ok){const html=await response.text();const match=html.match(/\.hero\{[^}]*?url\(['"]([^'"]+)['"]\)/s);if(match)heroImage=match[1];}
+    if(response.ok){const html=await response.text();const match=html.match(/\.hero\{[^}]*?url\(['"]([^'"]+)['"]\)/s);if(match)heroImage=match[1];const credit=html.match(/<div class="landscape-credit">([^<]+)/i);if(credit)photoCredit=credit[1].trim();}
    }catch{}
   }
   const title=profile?.name||(state?.places?.[0]||place);
