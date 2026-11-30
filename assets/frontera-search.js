@@ -93,11 +93,40 @@ function render(value){
   results.innerHTML+='<div class="fr-search-label">Gear & products</div>'+matchedProducts.map(x=>{const p=x.p;const price=Number(p.price);return '<a class="fr-search-result fr-search-product" href="'+esc(p.url||routeHref('/#product-finder'))+'" target="_blank" rel="noopener noreferrer">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+'<div><strong>'+esc(p.name||'Outdoor product')+'</strong><span>'+esc(p.brand||'FRONTERA listing')+' · '+esc(p.availability||'Check retailer for availability')+'</span></div><div class="fr-search-price">'+(Number.isFinite(price)&&price>0?'$'+price.toLocaleString('en-US',{maximumFractionDigits:2}):'View item')+'</div></a>'}).join('');
  }
  if(!matchedRoutes.length&&!matchedProducts.length){results.innerHTML='<div class="fr-search-result"><strong>Let’s keep exploring.</strong><span>No exact match yet. Try a broader term, or browse destinations and experiences.</span></div><a class="fr-search-result" href="'+esc(routeHref('/explore/'))+'"><strong>Browse Explore USA</strong><span>Start with places and regions.</span></a><a class="fr-search-result" href="'+esc(routeHref('/experiences/'))+'"><strong>Browse outdoor experiences</strong><span>Find guides, rentals and adventures.</span></a>'}
- else if(!catalogReady){results.innerHTML+='<div id="frontera-search-hint">Loading the latest product catalog…</div>'}
+ const activityWords=['fishing','fish','hiking','camping','camp','kayak','paddling','rafting','hunting','atv','utv','offroad','birdwatching','climbing','boating'];
+ const locationWords=['arizona','phoenix','tucson','sedona','flagstaff','utah','moab','zion','california','colorado','florida','texas','alaska','maine','montana'];
+ const hasActivity=terms.some(t=>activityWords.includes(t));
+ const hasPlace=terms.some(t=>locationWords.includes(t));
+ const hasTripContext=terms.some(t=>['weekend','family','kids','trip','stay','lodging','hotel','cabin','rental','guide','charter'].includes(t));
+ if((hasActivity&&hasPlace)||(hasActivity&&hasTripContext)||terms.length>=4){
+  const planUrl=routeHref('/')+'?fr-search='+encodeURIComponent(q)+'#expedition';
+  results.innerHTML+='<div class="fr-search-label">Make it an adventure</div><a class="fr-search-result" href="'+esc(planUrl)+'"><strong>Build this adventure ↗</strong><span>Carry your search into the FRONTERA expedition planner and start shaping your trip.</span></a>';
+ }
+ if(!catalogReady){results.innerHTML+='<div id="frontera-search-hint">Loading the latest product catalog…</div>'}
 }
 button.addEventListener('click',openSearch);close.addEventListener('click',closeSearch);input.addEventListener('input',()=>render(input.value));
 layer.querySelectorAll('.fr-search-chip').forEach(chip=>chip.addEventListener('click',()=>{input.value=chip.textContent;render(input.value);input.focus()}));
 layer.addEventListener('click',e=>{if(e.target===layer)closeSearch()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.classList.contains('open'))closeSearch();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}});
 loadProducts();
+function applySearchToPlanner(){
+ const params=new URLSearchParams(window.location.search),query=params.get('fr-search');
+ if(!query)return;
+ const destination=document.getElementById('exp-destination');
+ if(!destination)return;
+ const lower=query.toLowerCase();
+ const place=(lower.match(/(?:near|around|in|at)\\s+([a-z][a-z .'-]{1,35})/i)||[])[1];
+ if(place)destination.value=place.trim().replace(/[.,!?]+$/,'');
+ else if(/arizona|phoenix|tucson|sedona|flagstaff/i.test(query))destination.value=(query.match(/arizona|phoenix|tucson|sedona|flagstaff/i)||[])[0];
+ const duration=document.getElementById('exp-duration');
+ if(duration&&/weekend|two days|2 days/i.test(lower))duration.value='2';
+ const group=document.getElementById('exp-group');
+ if(group&&/family|kids|children/i.test(lower))group.value='4';
+ const terrain=document.getElementById('exp-terrain');
+ if(terrain&&/fish|fishing|lake|river|kayak|paddl|boat/i.test(lower))terrain.value='River / lake';
+ const boxes=document.querySelectorAll('#expedition-form input[name="activity"]');
+ boxes.forEach(box=>{if(box.value==='Hiking')box.checked=false;if(/fish|fishing/.test(lower)&&box.value==='Fishing')box.checked=true;if(/camp|weekend/.test(lower)&&box.value==='Camping')box.checked=true;if(/kayak|paddl|raft|boat/.test(lower)&&/Packrafting|Water sports/.test(box.value))box.checked=true;});
+ window.history.replaceState({},'',window.location.pathname+window.location.hash);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applySearchToPlanner);else applySearchToPlanner();
 })();
