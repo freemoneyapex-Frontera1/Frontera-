@@ -14,7 +14,7 @@ const routes=[
 {title:'Field Notes & nature guides',desc:'Read outdoor stories, wildlife knowledge and practical field guidance.',url:'/field-notes/desert-country.html',keys:'field notes stories article articles desert wildlife birds birdwatching birding animals nature guide safety heat water flash flood'},
 {title:'Trail Rescue',desc:'Find independent off-road recovery resources and important limitations.',url:'/services/trail-rescue.html',keys:'rescue recovery stuck mud sand snow offroad off-road 4x4 winch emergency vehicle'},
 {title:'Gear finder',desc:'Search outdoor products and compare available listings.',url:'/#product-finder',keys:'gear product products equipment tent tents sleeping bag backpack boots apparel clothing power battery solar water filter light lantern knife camping'}
-;
+];
 routes.push(
 {title:'Arizona state parks & camping',desc:'Find Arizona parks, campgrounds, cabins and reservation resources.',url:'/destinations/arizona.html#arizona-parks',keys:'arizona state parks campground campgrounds camping cabins reserve campsite park hiking swimming'},
 {title:'Arizona fishing & lake map',desc:'Explore fishing waters, community lakes, stocking information and fishing rules.',url:'/destinations/arizona.html#arizona-fishing',keys:'arizona fishing fish lake lakes community fishing trout bass catfish stocking fish boat map angler'},
