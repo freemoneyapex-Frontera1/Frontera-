@@ -6,6 +6,7 @@ scriptPath.pop();scriptPath.pop();
 const basePath=scriptPath.join('/')+'/';
 const routes=[
 {title:'Explore destinations across the USA',desc:'Find states, regions, parks, trails and places to explore.',url:'/explore/',keys:'explore destination destinations state states national park parks trail trails hiking nature wildlife bird birds outdoors camping road trip travel family'},
+{title:'Passes & Entry — official park access links',desc:'Find federal recreation passes and state-by-state official park pass, fee, permit and reservation resources.',url:'/passes/',keys:'passes pass entrance entry admission fees fee permit permits reservation reservations timed entry annual discover pass america beautiful national parks state parks camping day use vehicle off highway ohv fishing license hunting license access'},
 {title:'Arizona outdoor guide',desc:'Explore Arizona destinations, desert country, lakes and outdoor inspiration.',url:'/destinations/arizona.html',keys:'arizona phoenix tucson sedona flagstaff desert saguaro sonoran lake family near phoenix'},
 {title:'Utah outdoor guide',desc:'Explore Utah destinations, red-rock country, parks and outdoor inspiration.',url:'/destinations/utah.html',keys:'utah moab zion arches canyon salt lake'},
 {title:'Fishing & Marine',desc:'Discover fishing, boating, paddling and marine resources.',url:'/categories/fishing-marine.html',keys:'fish fishing angler anglers tackle rods reels boat boats boating marine kayak kayaking canoe paddle paddleboard sup water'},
