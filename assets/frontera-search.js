@@ -122,8 +122,27 @@ function loadStateRoutes(){
   data.states.forEach(s=>{
    const slug=String(s.name).toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
    const url='/destinations/'+slug+'.html';
-   if(routes.some(r=>r.url===url))return;
-   routes.push({title:'Explore '+s.name+' outdoor guide',desc:s.tagline+' Discover '+s.places.slice(0,3).join(', ')+'.',url,keys:[s.name,s.abbr,s.region,...s.places,...s.activities].join(' ')});
+   if(!routes.some(r=>r.url===url)){
+    routes.push({title:'Explore '+s.name+' outdoor guide',desc:s.tagline+' Discover '+s.places.slice(0,3).join(', ')+'.',url,keys:[s.name,s.abbr,s.region,...s.places,...s.activities].join(' ')});
+   }
+   if(s.name==='Utah')return;
+   const anchors=s.name==='Arizona'
+    ? ['#arizona-parks','#arizona-fishing','#arizona-wildlife','#arizona-ohv','#arizona-trails','#arizona-water']
+    : ['#state-activity-1','#state-activity-2','#state-activity-3','#state-activity-4','#state-activity-5','#state-activity-6'];
+   const entries=[
+    ['parks & camping','parks camping campground campgrounds cabins reservations public lands','Find parks, public lands, campgrounds and reservation resources.'],
+    ['fishing & water adventures','fishing fish boating boat lakes rivers kayak paddling rafting marine water','Find fishing, boating, paddling and water-adventure resources.'],
+    ['wildlife & nature','wildlife birds birding birdwatching nature viewing tours animals','Find wildlife, birding and nature-viewing resources.'],
+    ['off-road & OHV','atv utv ohv off-road offroad 4x4 powersports riding trails rentals','Find off-road, ATV, UTV and OHV resources.'],
+    ['trails & guided travel','hiking backpacking climbing cycling trails guided walks','Find hiking, backpacking, climbing and guided trail resources.'],
+    ['campgrounds & outdoor stays','campgrounds cabins rv rentals lodging stays outdoor hotels basecamp','Find campgrounds, cabins, RV rentals and outdoor stays.']
+   ];
+   entries.forEach((entry,index)=>{
+    const anchor=anchors[index];
+    const routeUrl=url+anchor;
+    if(routes.some(r=>r.url===routeUrl))return;
+    routes.push({title:s.name+' '+entry[0],desc:s.name+': '+entry[2],url:routeUrl,keys:s.name+' '+s.abbr+' '+s.region+' '+entry[1]+' '+s.activities.join(' ')});
+   });
   });
   if(layer.classList.contains('open')&&input.value.trim())render(input.value);
  }).catch(()=>{});
