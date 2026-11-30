@@ -216,6 +216,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .expedition-form,.forecast-panel{background:#f8f5ed;color:#18251d;padding:25px;border:1px solid rgba(213,173,105,.45)}
 .expedition-form h3,.forecast-panel h3{font:600 25px Oswald;text-transform:uppercase;margin:0 0 16px}
 .expedition-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.expedition-recommendations{margin-top:10px;background:#eee8da;padding:14px;border:1px solid #ded8ca}.expedition-recommendations-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}.expedition-recommendations-head strong{font:600 17px Oswald;text-transform:uppercase}.expedition-recommendations-head a{font-size:9px;font-weight:800;color:#9b4e32;text-decoration:underline}.expedition-recommendation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.expedition-recommendation{display:block;text-align:left;border:1px solid #d8d1c3;background:#faf7ef;padding:10px;cursor:pointer;min-width:0;color:#18251d}.expedition-recommendation:hover,.expedition-recommendation:focus{border-color:#b85e3c;outline:2px solid #d5ad69;outline-offset:1px}.expedition-recommendation strong{display:block;font:600 14px/1.1 Oswald;text-transform:uppercase}.expedition-recommendation span{display:block;color:#687064;font-size:9px;margin-top:5px}.expedition-recommendation-loading{font-size:10px;color:#687064}@media(max-width:560px){.expedition-recommendation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.expedition-recommendations-head{align-items:flex-start;flex-direction:column}}
 .expedition-field{display:flex;flex-direction:column;gap:6px}
 .expedition-field.full{grid-column:1/-1}
 .expedition-field label,.expedition-label{font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#65705f}
@@ -624,7 +625,7 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
    <form class="expedition-form" id="expedition-form">
     <h3>01 / Tell us about the trip</h3>
     <div class="expedition-fields">
-     <div class="expedition-field full"><label for="exp-destination">Where are you going?</label><input id="exp-destination" name="destination" type="text" placeholder="e.g. La Fortuna, Costa Rica" required maxlength="100"></div>
+     <div class="expedition-field full"><label for="exp-destination">Where in the USA would you like to explore?</label><input id="exp-destination" name="destination" type="search" list="expedition-us-destinations" placeholder="Search a state, national park, lake, coast or town…" required maxlength="100" autocomplete="off" aria-describedby="expedition-destination-help"><datalist id="expedition-us-destinations"></datalist><p class="expedition-hint" id="expedition-destination-help">Search all 50 states and hundreds of destination ideas. Try a place name, or choose an idea below.</p><div class="expedition-recommendations" id="expedition-recommendations" aria-label="USA destination recommendations"><div class="expedition-recommendations-head"><strong>Find your kind of wild</strong><a href="./explore/">Explore all 50 states ↗</a></div><div class="expedition-recommendation-grid" id="expedition-recommendation-grid"><span class="expedition-recommendation-loading">Loading USA destination ideas…</span></div></div></div>
      <div class="expedition-field"><label for="exp-start">Departure date</label><input id="exp-start" name="start" type="date" required></div>
      <div class="expedition-field"><label for="exp-duration">Trip length</label><select id="exp-duration" name="duration"><option value="1">Day trip</option><option value="2">2 days</option><option value="3" selected>3 days</option><option value="5">5 days</option><option value="7">7 days</option><option value="10">10 days</option><option value="14">14 days</option></select></div>
      <div class="expedition-field"><label for="exp-terrain">Primary environment</label><select id="exp-terrain" name="terrain"><option>Forest / rainforest</option><option>Mountain / alpine</option><option>Desert</option><option>Snow / ice</option><option>River / lake</option><option>Coastal / ocean</option><option>Jungle / tropical</option><option>Mixed terrain</option></select></div>
@@ -1158,5 +1159,6 @@ loadFronteraProducts();
 })();
 </script>
 
+<script src="./assets/frontera-expedition-recommendations.js" defer></script>
 <script src="./assets/frontera-search.js" defer></script>
 </body></html>
