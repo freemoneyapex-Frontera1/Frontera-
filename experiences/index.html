@@ -89,15 +89,11 @@
 <div><label for="activity">Experience</label><select id="activity"><option>Fishing charters and guided fishing</option><option>Hunting guides and guided hunts</option><option>Whitewater rafting</option><option>Kayak and paddleboard rentals</option><option>Boat and watercraft rentals</option><option>ATV and UTV rentals</option><option>Guided off-road tours</option><option>Guided hiking and backpacking</option><option>Horseback riding</option><option>Paragliding and scenic flights</option><option>Ziplining and adventure parks</option><option>Campgrounds and outdoor lodging</option><option>RV rentals</option><option>Wildlife and nature tours</option></select></div>
 <div class="full"><label for="area">City, park, lake or general area (optional)</label><input id="area" type="text" placeholder="Example: Lake Powell, Big Bear, Outer Banks"></div>
 <div class="full"><button class="btn" type="button" id="searchExperiences">Search outdoor experiences ↗</button></div>
-<div class="full"><p class="muted" id="searchStatus" aria-live="polite">Choose a state and experience to begin. Search results open in a new tab.</p></div>
+<div class="full"><p class="muted" id="searchStatus" aria-live="polite">Choose a state and experience. FRONTERA will show verified, commission-tracked providers when available.</p></div>
 </div>
 <div class="notice"><strong>Clear information. Real expectations.</strong><p>Search results may include independent third-party businesses and platforms. They are not automatically verified, endorsed or partnered with FRONTERA. Confirm availability, qualifications, permits, insurance, age and skill requirements, safety procedures, cancellation terms and total pricing directly with the provider before booking. FRONTERA does not operate or guarantee these experiences.</p></div>
 </div></section>
-<section class="section"><div class="wrap"><div class="intro"><div class="eyebrow">Explore established outdoor platforms</div><h2>Start with these discovery resources.</h2><p>These independent platforms publish outdoor trips or rentals. They are provided as starting points for exploration—not as FRONTERA partners or endorsements.</p></div><div class="grid">
-<article class="platform"><h3>Captain Experiences</h3><p>Search fishing and hunting trips with guides in many destinations.</p><a href="https://captainexperiences.com/" target="_blank" rel="noopener">Explore trips ↗</a></article>
-<article class="platform"><h3>OARS</h3><p>Guided rafting trips and active outdoor travel in the American West and beyond.</p><a href="https://www.oars.com/" target="_blank" rel="noopener">Explore adventures ↗</a></article>
-<article class="platform"><h3>Outdoorsy</h3><p>Explore peer-to-peer RV rentals and adventure vehicles.</p><a href="https://www.outdoorsy.com/" target="_blank" rel="noopener">Explore RV rentals ↗</a></article>
-</div></div></section>
+<section class="section"><div class="wrap"><div class="intro"><div class="eyebrow">Verified booking partners</div><h2>Commission-tracked experiences are coming.</h2><p>FRONTERA is connecting with booking platforms, outfitters and rental operators. Provider cards and booking links will appear only after the commercial relationship is approved and the referral tracking is verified.</p></div><div class="notice"><strong>No untracked provider listings.</strong><p>We are not publishing direct links to rental companies, tour operators, guides or lodging providers as if they were FRONTERA listings. Until a commission-ready provider is available for your selected area and activity, we will say so rather than send you away without a trackable referral.</p></div></div></section>
 <section class="section alt"><div class="wrap platform"><div class="eyebrow">For guides, outfitters & experience providers</div><h2>Bring your adventure to FRONTERA.</h2><p>Are you a fishing guide, outfitter, rental operator, tour company, campground or outdoor hospitality business? We're building a nationwide discovery network and welcome inquiries from businesses that help people get outside.</p><p><a href="mailto:frontera.partnerships@gmail.com?subject=FRONTERA%20Outdoor%20Experience%20Provider%20Inquiry">Introduce your business to FRONTERA ↗</a></p></div></section>
 </main><footer class="foot">FRONTERA · EVERYTHING OUTDOORS. ONE DESTINATION. · Nationwide discovery, built region by region.</footer>
 <script>
@@ -120,10 +116,7 @@
  });
  button.addEventListener('click',function(){
   if(!states.value){status.textContent='Choose a state to focus your search.';states.focus();return;}
-  const query=[activity.value,states.value,area.value,'outdoor experience rentals guides tours'].filter(Boolean).join(' ');
-  const url='https://www.google.com/search?q='+encodeURIComponent(query);
-  status.textContent='Opening third-party results for '+activity.value+' in '+states.value+'. Review providers carefully and confirm details directly.';
-  window.open(url,'_blank','noopener');
+  status.textContent='We do not have a verified, commission-tracked provider listing for '+activity.value+' in '+states.value+(area.value?' ('+area.value+')':'')+' yet. We are sourcing an approved partner before publishing booking links.';
  });
 })();
 </script>
