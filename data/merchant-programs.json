@@ -1,0 +1,65 @@
+{
+  "updated_at": "2026-11-30",
+  "purpose": "Internal FRONTERA merchant and commission-control registry. Commission rates and commercial terms are private business information. A supplier approval alone does not authorize product listings: product-level tracking and feed or deep-link permission must also be verified.",
+  "merchants": [
+    {
+      "id": "topoak-overland",
+      "name": "TopOak Overland",
+      "status": "approved",
+      "network": "Awin",
+      "advertiser_id": "108374",
+      "publisher_id": "3168539",
+      "product_tracking_ready": true,
+      "feed": {
+        "status": "active-imported",
+        "format": "Awin JSONL",
+        "catalog_path": "data/topoak-products.json",
+        "last_known_snapshot": "2026-11-26"
+      },
+      "tracking": {
+        "domain": "www.awin1.com",
+        "path": "/cread.php",
+        "publisher_parameter": "awinaffid=3168539",
+        "advertiser_parameter": "awinmid=108374"
+      },
+      "notes": "Approved affiliate advertiser. Current product catalog links use FRONTERA's Awin publisher tracking. Feed contains overlanding-focused products; does not represent complete TopOak inventory."
+    },
+    {
+      "id": "utvforge",
+      "name": "UTVForge",
+      "status": "approved",
+      "network": "Direct affiliate",
+      "affiliate_id": "112",
+      "product_tracking_ready": false,
+      "feed": {
+        "status": "requested-not-received",
+        "format": null,
+        "catalog_path": null
+      },
+      "tracking": {
+        "url": "https://utvforge.com/?ref=112",
+        "scope": "sitewide affiliate landing link; product-level deep links not yet verified"
+      },
+      "notes": "Approved affiliate relationship and tracked general landing page. Do not publish individual product cards until approved catalog/feed and product-level tracking are received and tested."
+    },
+    {
+      "id": "boat-trader",
+      "name": "Boat Trader",
+      "status": "approved",
+      "network": "Awin",
+      "advertiser_id": "124170",
+      "publisher_id": "3168539",
+      "product_tracking_ready": false,
+      "feed": {
+        "status": "not-confirmed",
+        "format": null,
+        "catalog_path": null
+      },
+      "tracking": {
+        "status": "deep-link-not-yet-verified"
+      },
+      "notes": "Awin approval received. Obtain and test tracking/deep-link access and confirm permission to use listing data/images before adding individual boats."
+    }
+  ],
+  "publishing_rule": "A product may appear in the shopping catalog only when its merchant is approved, product_tracking_ready is true, its unique tracked destination is present and validated, and any required feed/content-use permission is confirmed. Do not publish unmonetized shopping listings. Independent and official discovery resources are separate from the shopping catalog."
+}
