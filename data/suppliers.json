@@ -426,8 +426,21 @@
         "imported": false
       },
       "program_url": "https://utvforge.com/affiliate-program/",
-      "contact_status": "approved-feed-pending",
-      "notes": "Affiliate approval confirmed and affiliate ID 112 issued. Approved tracking landing page is available, but individual product feed/deep-link access and assigned rates remain unconfirmed. Do not treat UTVForge as a complete-vehicle seller."
+      "contact_status": "approved-rates-and-catalog-received; merchant-issued-product-link",
+      "notes": "Approved direct affiliate partner. UTVForge confirmed assigned starting rates: 12% on eligible KRX intake kits including filter bundles; 10% on other eligible UTVForge products; 8% on 10 selected lighting products. Merchant supplied a personal product deep link for the KRX High-Flow Intake Kit and an approved 34-listing CSV/JSON catalog with preview-image URLs. Catalog attachment has not yet been imported into FRONTERA. Product link is merchant-issued; independent click/cookie test is still pending. Referral cookie is 30 days; weekly PayPal payouts start at US$50 after a 30-day hold. Own purchases, cancelled orders and fully refunded orders are excluded. Current catalog prices, availability and fitment are dated snapshots and must be checked on merchant product pages. Potential higher rates after US$4,000 qualifying referred sales over four consecutive weeks are subject to review and confirmation, not guaranteed. Do not treat UTVForge as a complete-vehicle seller.",
+      "catalog": {
+        "available": true,
+        "format": "approved CSV/JSON catalog supplied by email attachment",
+        "eligible_listings": 34,
+        "imported": false,
+        "last_snapshot": "2026-12-01"
+      },
+      "tracking": {
+        "affiliate_id": "112",
+        "personal_landing_link": "https://utvforge.com/?ref=112",
+        "merchant_issued_product_deep_link": "https://utvforge.com/kawasaki-krx-1000-high-flow-intake-kit/?ref=112",
+        "link_tested_by_frONTERA": false
+      }
     },
     {
       "id": "trader-interactive",
