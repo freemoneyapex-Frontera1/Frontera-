@@ -56,6 +56,7 @@ style.textContent=`
 .fr-search-product{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center}
 .fr-search-product img{width:64px;height:64px;object-fit:contain;background:#f5f1e8}
 .fr-search-price{font-weight:800;white-space:nowrap;font-size:14px}
+.fr-search-affiliate-note{grid-column:2/-1;font-size:10px!important;color:#77796d}
 #frontera-search-close{float:right;border:1px solid #ded8ca;background:transparent;padding:8px 12px;cursor:pointer;color:#18251d}
 #frontera-search-hint{font-size:11px;color:#77796d;margin-top:14px}
 .fr-search-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
@@ -131,7 +132,175 @@ function render(value){
  const matchedProducts=products.map(p=>({p,score:productScore(p,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6);
  if(matchedRoutes.length){results.innerHTML+='<div class="fr-search-label">Places, activities & helpful sections</div>'+matchedRoutes.map(x=>'<a class="fr-search-result" href="'+esc(routeHref(x.r.url))+'"><strong>'+esc(x.r.title)+'</strong><span>'+esc(x.r.desc)+'</span></a>').join('')}
  if(matchedProducts.length){
-  results.innerHTML+='<div class="fr-search-label">Gear & products</div>'+matchedProducts.map(x=>{const p=x.p;const price=Number(p.price);return '<a class="fr-search-result fr-search-product product-buy" data-product-name="'+esc(p.name||'Outdoor product')+'" data-merchant-name="'+esc(p.brand||'FRONTERA listing')+'" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener noreferrer">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+'<div><strong>'+esc(p.name||'Outdoor product')+'</strong><span>'+esc(p.brand||'FRONTERA listing')+' · '+esc(p.availability||'Check retailer for availability')+'</span></div><div class="fr-search-price">'+(Number.isFinite(price)&&price>0?'}).join('');
+  results.innerHTML+='<div class="fr-search-label">Gear & products</div>'+matchedProducts.map(x=>{const p=x.p;const price=Number(p.price);return '<a class="fr-search-result fr-search-product product-buy" data-product-name="'+esc(p.name||'Outdoor product')+'" data-merchant-name="'+esc(p.brand||'FRONTERA listing')+'" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener noreferrer">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+'<div><strong>'+esc(p.name||'Outdoor product')+'</strong><span>'+esc(p.brand||'FRONTERA listing')+' · '+esc(p.availability||'Check retailer for availability')+'</span></div><div class="fr-search-price">'+(Number.isFinite(price)&&price>0?'
+ }
+ if(!matchedRoutes.length&&!matchedProducts.length){results.innerHTML='<div class="fr-search-result"><strong>Let’s keep exploring.</strong><span>No exact match yet. Try a broader term, or browse destinations and experiences.</span></div><a class="fr-search-result" href="'+esc(routeHref('/explore/'))+'"><strong>Browse Explore USA</strong><span>Start with places and regions.</span></a><a class="fr-search-result" href="'+esc(routeHref('/experiences/'))+'"><strong>Browse outdoor experiences</strong><span>Find guides, rentals and adventures.</span></a>'}
+ const activityWords=['fishing','fish','hiking','camping','camp','kayak','paddling','rafting','hunting','atv','utv','offroad','birdwatching','climbing','boating','zipline','ziplining'];
+ const locationWords=['arizona','phoenix','tucson','sedona','flagstaff','utah','moab','zion','california','colorado','florida','texas','alaska','maine','montana','arkansas'];
+ const hasActivity=terms.some(t=>activityWords.includes(t));
+ const hasPlace=terms.some(t=>locationWords.includes(t));
+ const hasTripContext=terms.some(t=>['weekend','family','kids','trip','stay','lodging','hotel','cabin','rental','guide','charter'].includes(t));
+ if((hasActivity&&hasPlace)||(hasActivity&&hasTripContext)||terms.length>=4){
+  const planUrl=routeHref('/')+'?fr-search='+encodeURIComponent(q)+'#expedition';
+  results.innerHTML+='<div class="fr-search-label">Make it an adventure</div><a class="fr-search-result" href="'+esc(planUrl)+'"><strong>Build this adventure ↗</strong><span>Carry your search into the FRONTERA expedition planner and start shaping your trip.</span></a>';
+ }
+ if(!catalogReady){results.innerHTML+='<div id="frontera-search-hint">Loading the latest product catalog…</div>'}
+}
+const searchForm=layer.querySelector('#frontera-search-form');
+function goToBestMatch(){
+ const q=input.value.trim();if(!q){input.focus();return;}
+ const terms=expandedTerms(q);
+ const bestRoute=routes.map(r=>({item:r,score:routeScore(r,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)[0];
+ const bestProduct=products.map(p=>({item:p,score:productScore(p,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)[0];
+ if(bestProduct&&(!bestRoute||bestProduct.score>bestRoute.score)){
+  const target=bestProduct.item.url||routeHref('/#product-finder');window.open(target,'_blank','noopener');return;
+ }
+ if(bestRoute){window.location.href=routeHref(bestRoute.item.url);return;}
+ window.location.href=routeHref('/explore/');
+}
+searchForm.addEventListener('submit',e=>{e.preventDefault();goToBestMatch()});
+button.addEventListener('click',openSearch);close.addEventListener('click',closeSearch);input.addEventListener('input',()=>render(input.value));
+layer.querySelectorAll('.fr-search-chip').forEach(chip=>chip.addEventListener('click',()=>{input.value=chip.textContent;render(input.value);input.focus()}));
+layer.addEventListener('click',e=>{if(e.target===layer)closeSearch()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.classList.contains('open'))closeSearch();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}});
+function loadStateRoutes(){
+ fetch(basePath+'data/state-guides.json').then(r=>r.ok?r.json():null).then(data=>{
+  if(!data||!Array.isArray(data.states))return;
+  data.states.forEach(s=>{
+   const slug=String(s.name).toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+   const url='/destinations/'+slug+'.html';
+   if(!routes.some(r=>r.url===url)){
+    routes.push({title:'Explore '+s.name+' outdoor guide',desc:s.tagline+' Discover '+s.places.slice(0,3).join(', ')+'.',url,keys:[s.name,s.abbr,s.region,...s.places,...s.activities].join(' ')});
+   }
+
+   const anchors=s.name==='Arizona'
+    ? ['#arizona-parks','#arizona-fishing','#arizona-wildlife','#arizona-ohv','#arizona-trails','#arizona-water']
+    : ['#state-activity-1','#state-activity-2','#state-activity-3','#state-activity-4','#state-activity-5','#state-activity-6'];
+   const entries=[
+    ['parks & camping','parks camping campground campgrounds cabins reservations public lands','Find parks, public lands, campgrounds and reservation resources.'],
+    ['fishing & water adventures','fishing fish boating boat lakes rivers kayak paddling rafting marine water','Find fishing, boating, paddling and water-adventure resources.'],
+    ['wildlife & nature','wildlife birds birding birdwatching nature viewing tours animals','Find wildlife, birding and nature-viewing resources.'],
+    ['off-road & OHV','atv utv ohv off-road offroad 4x4 powersports riding trails rentals','Find off-road, ATV, UTV and OHV resources.'],
+    ['trails & guided travel','hiking backpacking climbing cycling trails guided walks','Find hiking, backpacking, climbing and guided trail resources.'],
+    ['campgrounds & outdoor stays','campgrounds cabins rv rentals lodging stays outdoor hotels basecamp','Find campgrounds, cabins, RV rentals and outdoor stays.']
+   ];
+   entries.forEach((entry,index)=>{
+    const anchor=anchors[index];
+    const routeUrl=url+anchor;
+    if(routes.some(r=>r.url===routeUrl))return;
+    routes.push({title:s.name+' '+entry[0],desc:s.name+': '+entry[2],url:routeUrl,keys:s.name+' '+s.abbr+' '+s.region+' '+entry[1]});
+   });
+  });
+  if(layer.classList.contains('open')&&input.value.trim())render(input.value);
+ }).catch(()=>{});
+}
+loadStateRoutes();
+loadProducts();
+function applySearchToPlanner(){
+ const params=new URLSearchParams(window.location.search),query=params.get('fr-search');
+ if(!query)return;
+ const destination=document.getElementById('exp-destination');
+ if(!destination)return;
+ const lower=query.toLowerCase();
+ const place=(lower.match(/(?:near|around|in|at)\\s+([a-z][a-z .'-]{1,35})/i)||[])[1];
+ if(place)destination.value=place.trim().replace(/[.,!?]+$/,'');
+ else if(/arizona|phoenix|tucson|sedona|flagstaff/i.test(query))destination.value=(query.match(/arizona|phoenix|tucson|sedona|flagstaff/i)||[])[0];
+ const duration=document.getElementById('exp-duration');
+ if(duration&&/weekend|two days|2 days/i.test(lower))duration.value='2';
+ const group=document.getElementById('exp-group');
+ if(group&&/family|kids|children/i.test(lower))group.value='4';
+ const terrain=document.getElementById('exp-terrain');
+ if(terrain&&/fish|fishing|lake|river|kayak|paddl|boat/i.test(lower))terrain.value='River / lake';
+ const boxes=document.querySelectorAll('#expedition-form input[name="activity"]');
+ boxes.forEach(box=>{if(box.value==='Hiking')box.checked=false;if(/fish|fishing/.test(lower)&&box.value==='Fishing')box.checked=true;if(/camping|campground|camp\\s+out/i.test(lower)&&box.value==='Camping')box.checked=true;if(/kayak|paddl|raft|boat/.test(lower)&&/Packrafting|Water sports/.test(box.value))box.checked=true;});
+ window.history.replaceState({},'',window.location.pathname+window.location.hash);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applySearchToPlanner);else applySearchToPlanner();
+})();+price.toLocaleString('en-US',{maximumFractionDigits:2}):'View item')+'</div></a>'}).join('');
+ }
+ if(!matchedRoutes.length&&!matchedProducts.length){results.innerHTML='<div class="fr-search-result"><strong>Let’s keep exploring.</strong><span>No exact match yet. Try a broader term, or browse destinations and experiences.</span></div><a class="fr-search-result" href="'+esc(routeHref('/explore/'))+'"><strong>Browse Explore USA</strong><span>Start with places and regions.</span></a><a class="fr-search-result" href="'+esc(routeHref('/experiences/'))+'"><strong>Browse outdoor experiences</strong><span>Find guides, rentals and adventures.</span></a>'}
+ const activityWords=['fishing','fish','hiking','camping','camp','kayak','paddling','rafting','hunting','atv','utv','offroad','birdwatching','climbing','boating','zipline','ziplining'];
+ const locationWords=['arizona','phoenix','tucson','sedona','flagstaff','utah','moab','zion','california','colorado','florida','texas','alaska','maine','montana','arkansas'];
+ const hasActivity=terms.some(t=>activityWords.includes(t));
+ const hasPlace=terms.some(t=>locationWords.includes(t));
+ const hasTripContext=terms.some(t=>['weekend','family','kids','trip','stay','lodging','hotel','cabin','rental','guide','charter'].includes(t));
+ if((hasActivity&&hasPlace)||(hasActivity&&hasTripContext)||terms.length>=4){
+  const planUrl=routeHref('/')+'?fr-search='+encodeURIComponent(q)+'#expedition';
+  results.innerHTML+='<div class="fr-search-label">Make it an adventure</div><a class="fr-search-result" href="'+esc(planUrl)+'"><strong>Build this adventure ↗</strong><span>Carry your search into the FRONTERA expedition planner and start shaping your trip.</span></a>';
+ }
+ if(!catalogReady){results.innerHTML+='<div id="frontera-search-hint">Loading the latest product catalog…</div>'}
+}
+const searchForm=layer.querySelector('#frontera-search-form');
+function goToBestMatch(){
+ const q=input.value.trim();if(!q){input.focus();return;}
+ const terms=expandedTerms(q);
+ const bestRoute=routes.map(r=>({item:r,score:routeScore(r,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)[0];
+ const bestProduct=products.map(p=>({item:p,score:productScore(p,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)[0];
+ if(bestProduct&&(!bestRoute||bestProduct.score>bestRoute.score)){
+  const target=bestProduct.item.url||routeHref('/#product-finder');window.open(target,'_blank','noopener');return;
+ }
+ if(bestRoute){window.location.href=routeHref(bestRoute.item.url);return;}
+ window.location.href=routeHref('/explore/');
+}
+searchForm.addEventListener('submit',e=>{e.preventDefault();goToBestMatch()});
+button.addEventListener('click',openSearch);close.addEventListener('click',closeSearch);input.addEventListener('input',()=>render(input.value));
+layer.querySelectorAll('.fr-search-chip').forEach(chip=>chip.addEventListener('click',()=>{input.value=chip.textContent;render(input.value);input.focus()}));
+layer.addEventListener('click',e=>{if(e.target===layer)closeSearch()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.classList.contains('open'))closeSearch();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}});
+function loadStateRoutes(){
+ fetch(basePath+'data/state-guides.json').then(r=>r.ok?r.json():null).then(data=>{
+  if(!data||!Array.isArray(data.states))return;
+  data.states.forEach(s=>{
+   const slug=String(s.name).toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+   const url='/destinations/'+slug+'.html';
+   if(!routes.some(r=>r.url===url)){
+    routes.push({title:'Explore '+s.name+' outdoor guide',desc:s.tagline+' Discover '+s.places.slice(0,3).join(', ')+'.',url,keys:[s.name,s.abbr,s.region,...s.places,...s.activities].join(' ')});
+   }
+
+   const anchors=s.name==='Arizona'
+    ? ['#arizona-parks','#arizona-fishing','#arizona-wildlife','#arizona-ohv','#arizona-trails','#arizona-water']
+    : ['#state-activity-1','#state-activity-2','#state-activity-3','#state-activity-4','#state-activity-5','#state-activity-6'];
+   const entries=[
+    ['parks & camping','parks camping campground campgrounds cabins reservations public lands','Find parks, public lands, campgrounds and reservation resources.'],
+    ['fishing & water adventures','fishing fish boating boat lakes rivers kayak paddling rafting marine water','Find fishing, boating, paddling and water-adventure resources.'],
+    ['wildlife & nature','wildlife birds birding birdwatching nature viewing tours animals','Find wildlife, birding and nature-viewing resources.'],
+    ['off-road & OHV','atv utv ohv off-road offroad 4x4 powersports riding trails rentals','Find off-road, ATV, UTV and OHV resources.'],
+    ['trails & guided travel','hiking backpacking climbing cycling trails guided walks','Find hiking, backpacking, climbing and guided trail resources.'],
+    ['campgrounds & outdoor stays','campgrounds cabins rv rentals lodging stays outdoor hotels basecamp','Find campgrounds, cabins, RV rentals and outdoor stays.']
+   ];
+   entries.forEach((entry,index)=>{
+    const anchor=anchors[index];
+    const routeUrl=url+anchor;
+    if(routes.some(r=>r.url===routeUrl))return;
+    routes.push({title:s.name+' '+entry[0],desc:s.name+': '+entry[2],url:routeUrl,keys:s.name+' '+s.abbr+' '+s.region+' '+entry[1]});
+   });
+  });
+  if(layer.classList.contains('open')&&input.value.trim())render(input.value);
+ }).catch(()=>{});
+}
+loadStateRoutes();
+loadProducts();
+function applySearchToPlanner(){
+ const params=new URLSearchParams(window.location.search),query=params.get('fr-search');
+ if(!query)return;
+ const destination=document.getElementById('exp-destination');
+ if(!destination)return;
+ const lower=query.toLowerCase();
+ const place=(lower.match(/(?:near|around|in|at)\\s+([a-z][a-z .'-]{1,35})/i)||[])[1];
+ if(place)destination.value=place.trim().replace(/[.,!?]+$/,'');
+ else if(/arizona|phoenix|tucson|sedona|flagstaff/i.test(query))destination.value=(query.match(/arizona|phoenix|tucson|sedona|flagstaff/i)||[])[0];
+ const duration=document.getElementById('exp-duration');
+ if(duration&&/weekend|two days|2 days/i.test(lower))duration.value='2';
+ const group=document.getElementById('exp-group');
+ if(group&&/family|kids|children/i.test(lower))group.value='4';
+ const terrain=document.getElementById('exp-terrain');
+ if(terrain&&/fish|fishing|lake|river|kayak|paddl|boat/i.test(lower))terrain.value='River / lake';
+ const boxes=document.querySelectorAll('#expedition-form input[name="activity"]');
+ boxes.forEach(box=>{if(box.value==='Hiking')box.checked=false;if(/fish|fishing/.test(lower)&&box.value==='Fishing')box.checked=true;if(/camping|campground|camp\\s+out/i.test(lower)&&box.value==='Camping')box.checked=true;if(/kayak|paddl|raft|boat/.test(lower)&&/Packrafting|Water sports/.test(box.value))box.checked=true;});
+ window.history.replaceState({},'',window.location.pathname+window.location.hash);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applySearchToPlanner);else applySearchToPlanner();
+})();+price.toLocaleString('en-US',{maximumFractionDigits:2}):'View item')+'</div><span class="fr-search-affiliate-note">FRONTERA may earn a commission on qualifying purchases.</span></a>'}).join('');
  }
  if(!matchedRoutes.length&&!matchedProducts.length){results.innerHTML='<div class="fr-search-result"><strong>Let’s keep exploring.</strong><span>No exact match yet. Try a broader term, or browse destinations and experiences.</span></div><a class="fr-search-result" href="'+esc(routeHref('/explore/'))+'"><strong>Browse Explore USA</strong><span>Start with places and regions.</span></a><a class="fr-search-result" href="'+esc(routeHref('/experiences/'))+'"><strong>Browse outdoor experiences</strong><span>Find guides, rentals and adventures.</span></a>'}
  const activityWords=['fishing','fish','hiking','camping','camp','kayak','paddling','rafting','hunting','atv','utv','offroad','birdwatching','climbing','boating','zipline','ziplining'];
