@@ -439,7 +439,7 @@
         "affiliate_id": "112",
         "personal_landing_link": "https://utvforge.com/?ref=112",
         "merchant_issued_product_deep_link": "https://utvforge.com/kawasaki-krx-1000-high-flow-intake-kit/?ref=112",
-        "link_tested_by_frONTERA": false
+        "link_tested_by_frontera": false
       }
     },
     {
@@ -488,6 +488,26 @@
       "program_url": "https://www.westmarine.com/affiliate-partnerships/",
       "contact_status": "publisher-network-review",
       "notes": "Official affiliate page advertises a program through Impact and up to 15% commission. FRONTERA's Impact publisher application is still under review. Apply after publisher access is active; confirm comparison-directory eligibility, feed access, deep links, attribution terms and current rates before importing products."
+    },
+    {
+      "id": "fishingbooker",
+      "name": "FishingBooker",
+      "status": "application-ready",
+      "network": "Direct / Post Affiliate Pro",
+      "coverage": [
+        "guided fishing charters",
+        "fishing guides",
+        "charter bookings"
+      ],
+      "feed": {
+        "available": false,
+        "format": null,
+        "imported": false
+      },
+      "program_url": "https://fishingbooker.postaffiliatepro.com/affiliates/",
+      "contact_status": "free-signup-link-received; terms-clarification-requested; application-not-submitted",
+      "contacted_at": "2026-12-01",
+      "notes": "FishingBooker support directed FRONTERA to its free Post Affiliate Pro signup. Public affiliate page advertises a 90-day referral window and 20%-50% share of FishingBooker's commission. Affiliate Program Terms specify quarterly tiers of 20%, 25%, 40%, and 50% of FishingBooker's commission, monthly payout after a $100 threshold, PayPal payment, and W-9/W-8 tax form before first payout. Signup form requests personal contact/address/phone and PayPal details and requires acceptance of terms. General Terms include binding arbitration and class-action waiver; signup form also showed a two-customer minimum that conflicts with the affiliate agreement. FRONTERA asked support to clarify payout discrepancy, tier schedule, and whether general arbitration terms apply. Do not accept terms or submit application until clarification and user entry/approval of personal and payout details."
     }
   ]
 }
