@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-01",
   "purpose": "FRONTERA supplier acquisition tracker. A program lead is not an approval, and a listed affiliate program does not mean FRONTERA has permission to promote the supplier.",
   "status_definitions": {
     "active-approved": "FRONTERA has confirmed approval and can use the program subject to its terms.",
@@ -327,6 +327,132 @@
       },
       "program_url": "https://www.avantlink.com/programs/18249/",
       "notes": "AvantLink listing describes 10% commission and a 60-day cookie. Verify current program availability and product range before applying."
+    },
+    {
+      "id": "cemoto-electric",
+      "name": "CEMOTO",
+      "status": "application-ready",
+      "network": "GoAffPro",
+      "coverage": [
+        "electric dirt bikes",
+        "electric bikes",
+        "off-road vehicles"
+      ],
+      "feed": {
+        "available": false,
+        "format": null,
+        "imported": false
+      },
+      "program_url": "https://cemotoride.com/pages/affiliate-program",
+      "contact_status": "inquiry-sent",
+      "contacted_at": "2026-11-30",
+      "notes": "Official affiliate page states 5%-10% commission and 30-day cookie. FRONTERA has asked whether comparison/shopping-directory publishers qualify and whether complete electric dirt bikes may be promoted with an approved product feed. Do not publish products until approval and tracking links are verified."
+    },
+    {
+      "id": "tasaca-electric",
+      "name": "TASACA",
+      "status": "application-ready",
+      "network": "GoAffPro / Impact",
+      "network_merchant_id": "GoAffPro 7170969; Impact 60361",
+      "coverage": [
+        "electric dirt bikes",
+        "electric off-road vehicles"
+      ],
+      "feed": {
+        "available": false,
+        "format": null,
+        "imported": false
+      },
+      "program_url": "https://tasacasport.com/pages/affiliate-program",
+      "contact_status": "inquiry-sent",
+      "contacted_at": "2026-11-28",
+      "notes": "Official page advertises 10% commission and affiliate routes through GoAffPro, Impact and AvantLink. FRONTERA has asked for the best publisher route and feed/catalog access. AvantLink is not currently available to FRONTERA; do not duplicate applications across networks."
+    },
+    {
+      "id": "dirtrex-electric",
+      "name": "DIRTREX",
+      "status": "application-ready",
+      "network": "Awin / GoAffPro",
+      "coverage": [
+        "electric dirt bikes",
+        "off-road vehicles"
+      ],
+      "feed": {
+        "available": false,
+        "format": null,
+        "imported": false
+      },
+      "program_url": "https://www.dirtrex.com/pages/affiliate-program",
+      "contact_status": "inquiry-sent",
+      "contacted_at": "2026-11-30",
+      "notes": "Official affiliate page confirms DT10 and DT10 Pro complete electric dirt bikes and affiliate enrollment through Awin or GoAffPro. FRONTERA has asked about comparison-site eligibility, product feed, commission and attribution terms. No approval or feed confirmed."
+    },
+    {
+      "id": "boat-trader",
+      "name": "Boat Trader / Boats Group",
+      "status": "active-approved",
+      "network": "Awin",
+      "network_merchant_id": "124170",
+      "coverage": [
+        "boats",
+        "fishing boats",
+        "pontoons",
+        "personal watercraft",
+        "marine vehicle listings"
+      ],
+      "feed": {
+        "available": false,
+        "format": null,
+        "imported": false
+      },
+      "program_url": "https://ui.awin.com/merchant-profile/124170",
+      "contact_status": "approved-tracking-pending",
+      "notes": "Affiliate approval confirmed. Need to retrieve/test FRONTERA tracking links and confirm permitted listing data, photos, and deep-link use before adding any individual boat listings."
+    },
+    {
+      "id": "utvforge",
+      "name": "UTVForge",
+      "status": "active-approved",
+      "network": "Direct / GoAffPro",
+      "network_merchant_id": "Affiliate ID 112",
+      "coverage": [
+        "UTV accessories",
+        "ATV accessories",
+        "vehicle upgrades"
+      ],
+      "feed": {
+        "available": false,
+        "format": null,
+        "imported": false
+      },
+      "program_url": "https://utvforge.com/affiliate-program/",
+      "contact_status": "approved-feed-pending",
+      "notes": "Affiliate approval confirmed and affiliate ID 112 issued. Approved tracking landing page is available, but individual product feed/deep-link access and assigned rates remain unconfirmed. Do not treat UTVForge as a complete-vehicle seller."
+    },
+    {
+      "id": "trader-interactive",
+      "name": "Trader Interactive",
+      "status": "research-lead",
+      "network": "Direct partnership inquiry",
+      "coverage": [
+        "ATVs",
+        "UTVs",
+        "motorcycles",
+        "personal watercraft",
+        "snowmobiles",
+        "RVs",
+        "boats",
+        "trailers"
+      ],
+      "feed": {
+        "available": false,
+        "format": null,
+        "imported": false
+      },
+      "program_url": "https://www.traderinteractive.com/",
+      "contact_status": "inquiry-sent-one-recipient-bounced",
+      "contacted_at": "2026-11-30",
+      "notes": "Cycle Trader partner page offers embedded listing widgets; Trader Interactive operates ATV Trader, Cycle Trader, PWC Trader, Snowmobile Trader and RV Trader. FRONTERA has asked about publisher/affiliate commissions, listing feeds, API access, and permitted referral attribution. No commission arrangement or data rights confirmed."
     }
   ]
 }
