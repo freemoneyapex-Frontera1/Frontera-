@@ -1110,7 +1110,7 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   // Fishing & Marine, Off-Road and Experiences collections.
   const activityPhotoSets=[
    {terms:['fish','fishing','angler'],images:['https://images.unsplash.com/photo-1571983757398-4bcc2b03ae25?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1656428405664-c8e45ff8e7b4?auto=format&fit=crop&w=1000&q=85']},
-   {terms:['hike','hiking','backpack','trail','trek'],images:['https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['hike','hiking','backpack','trail','trek'],images:['https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85']},
    {terms:['camp','camping','campsite'],images:['https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1000&q=85']},
    {terms:['kayak','canoe','paddle','raft','river'],images:['https://images.unsplash.com/photo-1656428405664-c8e45ff8e7b4?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1000&q=85']},
    {terms:['boat','boating','water','snorkel','dive','surf','jet ski'],images:['https://images.unsplash.com/photo-1721798974342-7b2b859493a0?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85']},
@@ -1128,8 +1128,8 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
    const item=days[i%days.length];
    const act=activityNames[i%activityNames.length];
    const activityImage=photoForActivity(act,i);
-   const image=item.image||activityImage||destinationPhotos[i]?.image||heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85';
-   const imageAlt=item.alt||(activityImage?act+' adventure':destinationPhotos[i]?.alt)||item.title+' at '+stateName;
+   const image=activityImage||item.image||destinationPhotos[i]?.image||heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85';
+   const imageAlt=(activityImage?act+' adventure':item.alt)||destinationPhotos[i]?.alt||item.title+' at '+stateName;
    return '<article class="expedition-day-card"><img loading="lazy" src="'+esc(image)+'" alt="'+esc(imageAlt)+'"><div class="expedition-day-copy"><small>Day '+(i+1)+' · '+esc(act)+'</small><h4>'+esc(item.title)+'</h4><p>'+esc(item.text)+'</p></div></article>';
   }).join('');
   const image=heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85';
