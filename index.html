@@ -1089,12 +1089,12 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
     const response=await fetch('./destinations/'+slug(state.name)+'.html',{cache:'force-cache'});
     if(response.ok){
      const html=await response.text();
-     const gallery=html.match(/<figure class="landscape-tile">[\\s\\S]*?<\\/figure>/gi)||[];
+     const gallery=html.match(/<figure class="landscape-tile">[\s\S]*?<\/figure>/gi)||[];
      destinationPhotos=gallery.map(tile=>{
       const img=tile.match(/<img[^>]+src=["']([^"']+)["'][^>]*>/i);
       const alt=tile.match(/<img[^>]+alt=["']([^"']*)["']/i);
-      const caption=tile.match(/<figcaption>([\\s\\S]*?)<\\/figcaption>/i);
-      const clean=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+      const caption=tile.match(/<figcaption>([\s\S]*?)<\/figcaption>/i);
+      const clean=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
       return img?{image:img[1],alt:clean(alt?.[1])||clean(caption?.[1])||state.name+' landscape'}:null;
      }).filter(Boolean);
     }
