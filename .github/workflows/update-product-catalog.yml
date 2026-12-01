@@ -34,7 +34,20 @@ jobs:
           products = data.get("products") if isinstance(data, dict) else None
           if not isinstance(products, list):
               raise SystemExit("Catalog output is missing its products list.")
-          print(f"Validated catalog: {len(products)} products")
+          required = ("merchant_id", "affiliate_status", "commission_program", "tracking_verified", "url")
+          invalid = []
+          for index, product in enumerate(products):
+              if not isinstance(product, dict):
+                  invalid.append(index)
+                  continue
+              if (product.get("affiliate_status") != "approved"
+                      or product.get("tracking_verified") is not True
+                      or any(not str(product.get(field) or "").strip() for field in required if field != "tracking_verified")
+                      or not str(product.get("url") or "").startswith("https://")):
+                  invalid.append(index)
+          if invalid:
+              raise SystemExit(f"Refusing to publish {len(invalid)} product(s) without approved, verified affiliate tracking metadata.")
+          print(f"Validated commission-ready catalog: {len(products)} products")
           print(f"Feed errors: {len(data.get('feed_errors', []))}")
           PY
       - name: Publish catalog changes
