@@ -1,0 +1,54 @@
+name: Validate FRONTERA affiliate catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check search JavaScript syntax
+        run: node --check assets/frontera-search.js
+      - name: Validate commission-ready product records
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          products_data = json.loads(Path("data/products.json").read_text(encoding="utf-8"))
+          products = products_data.get("products", [])
+          required = ("merchant_id", "affiliate_status", "commission_program", "tracking_verified", "url")
+          invalid = []
+          for i, product in enumerate(products):
+              if not isinstance(product, dict):
+                  invalid.append(i)
+                  continue
+              if (product.get("affiliate_status") != "approved"
+                      or product.get("tracking_verified") is not True
+                      or any(not str(product.get(k) or "").strip() for k in required if k != "tracking_verified")
+                      or not str(product.get("url") or "").startswith("https://")):
+                  invalid.append(i)
+          if invalid:
+              raise SystemExit(f"{len(invalid)} curated products are missing approved affiliate tracking metadata.")
+
+          feed = json.loads(Path("data/topoak-products.json").read_text(encoding="utf-8"))
+          bad_feed = []
+          for i, row in enumerate(feed):
+              url = str(row[2] if len(row) > 2 else "")
+              if not (url.startswith("https://www.awin1.com/cread.php?")
+                      and "awinmid=108374" in url
+                      and "awinaffid=3168539" in url):
+                  bad_feed.append(i)
+          if bad_feed:
+              raise SystemExit(f"{len(bad_feed)} TopOak feed rows do not contain FRONTERA's expected Awin tracking IDs.")
+
+          print(f"Validated {len(products)} curated affiliate products and {len(feed)} tracked TopOak feed rows.")
+          PY
