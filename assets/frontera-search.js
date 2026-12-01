@@ -87,7 +87,8 @@ function loadProducts(){
   if(layer.classList.contains('open')&&input.value.trim())render(input.value);
  }).catch(()=>{catalogReady=true});
 }
-function openSearch(){layer.classList.add('open');input.value='';render('');setTimeout(()=>input.focus(),30)}
+function openSearch(query=''){layer.classList.add('open');input.value=String(query||'');render(input.value);setTimeout(()=>input.focus(),30)}
+window.FRONTERA_OPEN_SEARCH=openSearch;
 function closeSearch(){layer.classList.remove('open');button.focus()}
 function render(value){
  const q=value.trim();const terms=expandedTerms(q);
