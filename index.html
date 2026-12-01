@@ -1081,18 +1081,38 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   const description=profile?.sub||(state?.tagline||'A destination worth discovering across the United States.');
   const official=profile?.official||('https://www.nps.gov/state/'+(state?.abbr||'us')+'/index.htm');
   const guide=profile?.guide||('./destinations/'+slug(stateName)+'.html');
+  // Pull unique photos from the selected state's own landscape gallery.
+  // Previously every fallback itinerary day reused the same destination hero.
+  let destinationPhotos=[];
+  if(state){
+   try{
+    const response=await fetch('./destinations/'+slug(state.name)+'.html',{cache:'force-cache'});
+    if(response.ok){
+     const html=await response.text();
+     const gallery=html.match(/<figure class="landscape-tile">[\\s\\S]*?<\\/figure>/gi)||[];
+     destinationPhotos=gallery.map(tile=>{
+      const img=tile.match(/<img[^>]+src=["']([^"']+)["'][^>]*>/i);
+      const alt=tile.match(/<img[^>]+alt=["']([^"']*)["']/i);
+      const caption=tile.match(/<figcaption>([\\s\\S]*?)<\\/figcaption>/i);
+      const clean=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+      return img?{image:img[1],alt:clean(alt?.[1])||clean(caption?.[1])||state.name+' landscape'}:null;
+     }).filter(Boolean);
+    }
+   }catch{}
+  }
   const days=profile?.days||[
-   {title:title,text:'Arrive, get oriented and explore the signature landscape. Check access and current conditions before setting out.',image:heroImage},
-   {title:'Trails & open spaces',text:'Choose a route that matches your group, daylight and conditions. Keep a flexible turnaround plan.',image:heroImage},
-   {title:'One more outdoor moment',text:'Explore a nearby nature area, waterway or scenic viewpoint before heading home.',image:heroImage}
+   {title:title,text:'Arrive, get oriented and explore the signature landscape. Check access and current conditions before setting out.',image:destinationPhotos[0]?.image||heroImage,alt:destinationPhotos[0]?.alt},
+   {title:'Trails & open spaces',text:'Choose a route that matches your group, daylight and conditions. Keep a flexible turnaround plan.',image:destinationPhotos[1]?.image||heroImage,alt:destinationPhotos[1]?.alt},
+   {title:'One more outdoor moment',text:'Explore a nearby nature area, waterway or scenic viewpoint before heading home.',image:destinationPhotos[2]?.image||heroImage,alt:destinationPhotos[2]?.alt}
   ];
   const activityNames=activities.length?activities:['Explore'];
   const durationNumber=Math.max(1,Number(duration)||3);
   const cards=Array.from({length:Math.min(durationNumber,3)},(_,i)=>{
    const item=days[i%days.length];
    const act=activityNames[i%activityNames.length];
-   const image=item.image||heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85';
-   return '<article class="expedition-day-card"><img loading="lazy" src="'+esc(image)+'" alt="'+esc(item.title)+' landscape"><div class="expedition-day-copy"><small>Day '+(i+1)+' · '+esc(act)+'</small><h4>'+esc(item.title)+'</h4><p>'+esc(item.text)+'</p></div></article>';
+   const image=item.image||destinationPhotos[i]?.image||heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85';
+   const imageAlt=item.alt||destinationPhotos[i]?.alt||item.title+' at '+stateName;
+   return '<article class="expedition-day-card"><img loading="lazy" src="'+esc(image)+'" alt="'+esc(imageAlt)+'"><div class="expedition-day-copy"><small>Day '+(i+1)+' · '+esc(act)+'</small><h4>'+esc(item.title)+'</h4><p>'+esc(item.text)+'</p></div></article>';
   }).join('');
   const image=heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85';
   const hero=document.getElementById('expedition-destination-image');
