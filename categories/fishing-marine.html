@@ -51,6 +51,13 @@ footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-s
 @media(max-width:600px){.hero{min-height:440px;padding:60px 18px}.hero p{font-size:14px}.quickbar .inner{gap:7px}.quickbar strong{width:100%}main{padding:34px 16px 55px}.section-head{display:block;margin:39px 0 17px}.section-head p{margin-top:8px}.adventure-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.adventure{min-height:190px}.adventure .copy{left:12px;bottom:12px}.adventure h3{font-size:20px}.adventure span:last-child{font-size:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-photo{height:120px}.product-body{padding:12px}.product h3{font-size:18px}.product p{font-size:10px}.experience-grid,.region-grid{grid-template-columns:1fr}.experience{min-height:0}.ride-strip{padding:22px 18px}.ride-links{grid-template-columns:1fr 1fr}.safety{display:block}.safety a{display:inline-block;margin-top:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.adventure:before{transition:none}}
 </style>
+<style id="fishing-discovery-journey">
+.discovery-start-grid .adventure{min-height:220px}
+.journey-bridge{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;margin:17px 0 42px;padding:15px 18px;background:#f0ebdf;border:1px solid var(--line);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.journey-bridge i{font-style:normal;color:var(--rust);font-size:16px}
+.discovery-start-grid .adventure:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:560px){.discovery-start-grid .adventure{min-height:170px}.journey-bridge{justify-content:flex-start;gap:8px;font-size:9px}.journey-bridge i{font-size:13px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -70,21 +77,17 @@ footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-s
 <div class="quickbar"><div class="inner"><strong>Jump right in</strong><a href="#choose-adventure">Choose an adventure</a><a href="#gear">Shop gear</a><a href="#rentals">Rentals &amp; charters</a><a href="#watercraft">Boats &amp; watercraft</a></div></div>
 
 <main id="main-content">
-<p class="lead">You don't have to be an expert—or even own a boat—to enjoy the water. Browse a few directions, compare gear, find a rental or discover a new place to launch. FRONTERA is building this as a water-adventure hub, not just a list of fishing rules.</p>
+<p class="lead">You do not need a boat or years of experience to get started. Choose the kind of day you want, then find the gear, watercraft, local guide or place that helps make it happen.</p>
 
 <div class="section-head" id="choose-adventure"><div><div class="eyebrow">First, what sounds fun?</div><h2>Choose your water adventure</h2></div><p>Tap a card and follow the kind of day you want. No long reading required.</p></div>
-<div class="adventure-grid">
-<a class="adventure" href="#gear" style="--photo:url('https://images.unsplash.com/photo-1571983757398-4bcc2b03ae25?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Freshwater / saltwater</span><h3>Fishing</h3><span>Rods, reels, tackle &amp; fish finders ↗</span></div></a>
-<a class="adventure" href="https://www.getmyboat.com/" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1782520788827-157061c88d39?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Cruise / fish / explore</span><h3>Boats &amp; pontoons</h3><span>Discover boat rentals ↗</span></div></a>
-<a class="adventure" href="https://www.getmyboat.com/" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1721798974342-7b2b859493a0?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Personal watercraft</span><h3>Jet skis</h3><span>Find a PWC rental ↗</span></div></a>
-<a class="adventure" href="https://www.confluenceoutdoor.com/pages/catch-fishing" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1734491083596-ead67e6c82bd?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Fish / paddle / pedal</span><h3>Fishing kayaks</h3><span>Explore kayak styles ↗</span></div></a>
-<a class="adventure" href="https://www.getmyboat.com/" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1656428405664-c8e45ff8e7b4?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Paddle / float / tour</span><h3>Kayaks &amp; SUP</h3><span>Find watercraft and rentals ↗</span></div></a>
-<a class="adventure" href="https://www.boatsetter.com/fishing" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1708961571391-29a62c082300?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Inshore / offshore</span><h3>Fishing charters</h3><span>Go with a local captain ↗</span></div></a>
-<a class="adventure" href="https://www.padi.com/" target="_blank" rel="noopener" style="--photo:url('https://images.unsplash.com/photo-1708961571391-29a62c082300?auto=format&fit=crop&w=900&q=82')"><div class="copy"><span class="tag">Under the surface</span><h3>Diving &amp; snorkeling</h3><span>Discover underwater adventures ↗</span></div></a>
-<a class="adventure" href="../experiences/"><div class="copy"><span class="tag">Find your next stop</span><h3>Water experiences</h3><span>Browse by state and activity ↗</span></div></a>
+<div class="adventure-grid discovery-start-grid" aria-label="Choose a water adventure">
+<a class="adventure" href="#gear" style="--photo:url('https://images.unsplash.com/photo-1762655210992-e2dd74cf3118?auto=format&fit=crop&w=1000&q=85')"><div class="copy"><span class="tag">Freshwater / saltwater</span><h3>Go fishing</h3><span>Find fishing gear, kayaks &amp; electronics ↗</span></div></a>
+<a class="adventure" href="#watercraft" style="--photo:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85')"><div class="copy"><span class="tag">Powered / paddle</span><h3>Get on the water</h3><span>Boats, pontoons, PWCs &amp; kayaks ↗</span></div></a>
+<a class="adventure" href="#rentals" style="--photo:url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=85')"><div class="copy"><span class="tag">Go with a local</span><h3>Book an experience</h3><span>Charters, rentals &amp; guided trips ↗</span></div></a>
+<a class="adventure" href="#water-destinations" style="--photo:url('https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1000&q=85')"><div class="copy"><span class="tag">Find your next launch</span><h3>Discover places</h3><span>Lakes, rivers, coastlines &amp; access ↗</span></div></a>
 </div>
-
-<div class="section-head" id="gear"><div><div class="eyebrow">Actual products to explore</div><h2>Gear up for the water</h2></div><p>Real examples—not just categories. Check the retailer for current price, fit, stock and delivery.</p></div>
+<div class="journey-bridge" aria-label="Your water adventure in four steps"><span>Choose your water</span><i aria-hidden="true">→</i><span>Find your gear or ride</span><i aria-hidden="true">→</i><span>Choose a place or guide</span><i aria-hidden="true">→</i><span>Launch your day</span></div>
+<div class="section-head" id="gear"><div><div class="eyebrow">Actual products to explore</div><h2>Find gear for your day on the water</h2></div><p>Real examples—not just categories. Check the retailer for current price, fit, stock and delivery.</p></div>
 <div class="product-grid">
 <article class="product"><div class="product-photo" style="background-image:url('https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=700&q=82')"></div><div class="product-body"><div class="label">Fishing kayak</div><h3>Old Town Sportsman PDL 106</h3><p>Pedal-drive fishing kayak with hands-free forward and reverse propulsion.</p><a class="btn dark" href="https://www.basspro.com/p/old-town-sportsman-pdl-106-pedal-sit-on-top-kayak" target="_blank" rel="noopener">View at Bass Pro ↗</a></div></article>
 <article class="product"><div class="product-photo" style="background-image:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=700&q=82')"></div><div class="product-body"><div class="label">Entry-level fishing boat</div><h3>Ascend 10Si Fishing Kayak</h3><p>A sit-in fishing kayak package for anglers looking for a compact setup.</p><a class="btn dark" href="https://www.basspro.com/p/ascend-10si-sit-in-kayak-fishing-package" target="_blank" rel="noopener">View at Bass Pro ↗</a></div></article>
@@ -93,7 +96,7 @@ footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-s
 </div>
 <p class="mini-note">These are independent discovery links to retailer/manufacturer pages, not confirmed FRONTERA affiliate partners. Product prices and availability can change. FRONTERA will add tracked partner listings as approvals and authorized product feeds become available.</p>
 
-<section class="ride-strip" id="watercraft"><div><div class="eyebrow">Want something with a motor?</div><h2>Find your ride on the water</h2><p>Explore complete watercraft and boating options—not only accessories. Always verify vessel condition, licensing, registration, safety equipment and local operating rules with the seller or rental operator.</p></div><div class="ride-links">
+<section class="ride-strip" id="watercraft"><div><div class="eyebrow">Want something with a motor?</div><h2>Explore complete boats &amp; watercraft</h2><p>Explore complete watercraft and boating options—not only accessories. Always verify vessel condition, licensing, registration, safety equipment and local operating rules with the seller or rental operator.</p></div><div class="ride-links">
 <a href="https://www.boattrader.com/" target="_blank" rel="noopener">Powerboats &amp; fishing boats<span>Browse boats for sale</span></a>
 <a href="https://www.getmyboat.com/" target="_blank" rel="noopener">Boat &amp; pontoon rentals<span>Rent by destination</span></a>
 <a href="https://www.sea-doo.com/" target="_blank" rel="noopener">Personal watercraft<span>Explore Sea-Doo models</span></a>
@@ -102,7 +105,7 @@ footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-s
 <a href="https://nativewatercraft.com/pages/our-kayaks" target="_blank" rel="noopener">Pedal &amp; motor-ready kayaks<span>Explore Native Watercraft</span></a>
 </div></section>
 
-<div class="section-head" id="rentals"><div><div class="eyebrow">Don't own a boat? No problem.</div><h2>Book a day on the water</h2></div><p>Find local captains, boat owners and water experiences. Availability, prices and operator requirements are set by each provider.</p></div>
+<div class="section-head" id="rentals"><div><div class="eyebrow">Don't own a boat? No problem.</div><h2>Find a captain, rental or guided trip</h2></div><p>Find local captains, boat owners and water experiences. Availability, prices and operator requirements are set by each provider.</p></div>
 <div class="experience-grid">
 <article class="experience"><div class="icon" aria-hidden="true">🎣</div><h3>Fishing charters</h3><p>Compare guided trips, target species, boat details, trip lengths and customer reviews.</p><a href="https://fishingbooker.com/" target="_blank" rel="noopener">Explore FishingBooker ↗</a></article>
 <article class="experience"><div class="icon" aria-hidden="true">🛥️</div><h3>Boat rentals</h3><p>Search powerboats, pontoons, sailboats, yachts and captained outings by location.</p><a href="https://www.getmyboat.com/" target="_blank" rel="noopener">Explore Getmyboat ↗</a></article>
@@ -110,7 +113,7 @@ footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-s
 </div>
 
 <div class="section-head"><div><div class="eyebrow">Explore by region</div><h2>Where will the water take you?</h2></div><p>Start with a region, then narrow down to lakes, rivers, coastlines and local access points.</p></div>
-<div class="region-grid">
+<div class="region-grid" id="water-destinations">
 <div class="region"><b>Pacific &amp; Alaska</b><span>Salmon rivers, rugged coastlines, cold-water lakes and offshore fishing.</span></div>
 <div class="region"><b>Southwest &amp; Desert</b><span>Reservoirs, warm-water lakes, desert rivers and high-country escapes.</span></div>
 <div class="region"><b>Rocky Mountains</b><span>Trout streams, alpine lakes, reservoirs and scenic paddling.</span></div>
