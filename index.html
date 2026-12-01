@@ -629,6 +629,26 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
 }
 @media(prefers-reduced-motion:reduce){.site-header nav a{transition:none!important}}
 
+
+/* Photo-led adventure starter cards */
+.adventure-picker{background:linear-gradient(145deg,#eee8da,#e7e0d1);border-radius:18px}
+.adventure-picker-grid{gap:14px}
+.adventure-choice{position:relative;isolation:isolate;overflow:hidden;min-height:265px;padding:21px;justify-content:flex-end;gap:9px;text-align:left;color:#fff;background:#26392c;border:1px solid rgba(255,255,255,.24);box-shadow:0 8px 22px rgba(24,37,29,.10)}
+.adventure-choice-photo{position:absolute;inset:0;z-index:-2;background-image:var(--adventure-photo);background-position:center;background-size:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.adventure-choice:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(9,20,13,.91) 0%,rgba(9,20,13,.48) 48%,rgba(9,20,13,.08) 100%);pointer-events:none}
+.adventure-choice:hover .adventure-choice-photo,.adventure-choice:focus-visible .adventure-choice-photo{transform:scale(1.06)}
+.adventure-choice .adventure-choice-index{color:#f0cb8f;font-size:10px}
+.adventure-choice strong{font-size:clamp(22px,2.2vw,29px);color:#fff}
+.adventure-choice>span:not(.adventure-choice-index):not(.adventure-choice-photo){color:#f3f0e8;font-size:12px;line-height:1.5}
+.adventure-choice b{color:#fff;font-size:10px;letter-spacing:.09em;text-transform:uppercase;margin-top:5px}
+.adventure-choice[aria-pressed="true"]{border:3px solid #e4bd7b;background:#26392c;box-shadow:0 0 0 4px rgba(213,173,105,.35),0 14px 30px rgba(24,37,29,.24)}
+.adventure-choice[aria-pressed="true"] b:after{content:" ✓";color:#f0cb8f}
+.adventure-picker-note{border-radius:4px}
+@media(max-width:900px){.adventure-choice{min-height:235px}}
+@media(max-width:520px){.adventure-picker-grid{grid-template-columns:1fr 1fr}.adventure-choice{min-height:210px;padding:15px}.adventure-choice strong{font-size:21px}.adventure-choice>span:not(.adventure-choice-index):not(.adventure-choice-photo){font-size:11px}}
+@media(max-width:380px){.adventure-picker-grid{grid-template-columns:1fr}.adventure-choice{min-height:190px}}
+@media(prefers-reduced-motion:reduce){.adventure-choice-photo{transition:none}}
+
 </style>
 </head>
 <body>
@@ -662,10 +682,22 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
   <section class="adventure-picker" aria-labelledby="adventure-picker-title">
    <div class="adventure-picker-heading"><span class="eyebrow">Start with the experience</span><h3 id="adventure-picker-title">What kind of adventure is calling?</h3><p>Choose a starting point. We'll shape your trip planner around it—you can change every detail.</p></div>
    <div class="adventure-picker-grid">
-    <button class="adventure-choice" type="button" data-terrain="Desert" data-activities="Hiking,Camping"><span class="adventure-choice-index">01 / OPEN COUNTRY</span><strong>Desert nights</strong><span>Wide skies, dry terrain and camp under the stars.</span><b aria-hidden="true">Choose this adventure ↗</b></button>
-    <button class="adventure-choice" type="button" data-terrain="Mountain / alpine" data-activities="Hiking,Camping"><span class="adventure-choice-index">02 / HIGH COUNTRY</span><strong>Mountain escape</strong><span>Trail miles, changing weather and a night outdoors.</span><b aria-hidden="true">Choose this adventure ↗</b></button>
-    <button class="adventure-choice" type="button" data-terrain="Forest / rainforest" data-activities="Hiking,Camping"><span class="adventure-choice-index">03 / UNDER THE CANOPY</span><strong>Forest retreat</strong><span>Woodland trails, sheltered camps and quiet mornings.</span><b aria-hidden="true">Choose this adventure ↗</b></button>
-    <button class="adventure-choice" type="button" data-terrain="River / lake" data-activities="Packrafting,Fishing"><span class="adventure-choice-index">04 / BY THE WATER</span><strong>Water's edge</strong><span>Explore a river or lake with the right preparation.</span><b aria-hidden="true">Choose this adventure ↗</b></button>
+    <button class="adventure-choice" type="button" data-terrain="Desert" data-activities="Hiking,Camping" aria-pressed="false">
+     <span class="adventure-choice-photo" aria-hidden="true" style="--adventure-photo:url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=85')"></span>
+     <span class="adventure-choice-index">01 / OPEN COUNTRY</span><strong>Desert nights</strong><span>Wide skies, warm evenings and a camp beneath the stars.</span><b aria-hidden="true">Choose this adventure ↗</b>
+    </button>
+    <button class="adventure-choice" type="button" data-terrain="Mountain / alpine" data-activities="Hiking,Camping" aria-pressed="false">
+     <span class="adventure-choice-photo" aria-hidden="true" style="--adventure-photo:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85')"></span>
+     <span class="adventure-choice-index">02 / HIGH COUNTRY</span><strong>Mountain escape</strong><span>Big views, alpine trails and a night in the high country.</span><b aria-hidden="true">Choose this adventure ↗</b>
+    </button>
+    <button class="adventure-choice" type="button" data-terrain="Forest / rainforest" data-activities="Hiking,Camping" aria-pressed="false">
+     <span class="adventure-choice-photo" aria-hidden="true" style="--adventure-photo:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85')"></span>
+     <span class="adventure-choice-index">03 / UNDER THE CANOPY</span><strong>Forest retreat</strong><span>Woodland trails, sheltered camps and quiet mornings.</span><b aria-hidden="true">Choose this adventure ↗</b>
+    </button>
+    <button class="adventure-choice" type="button" data-terrain="River / lake" data-activities="Packrafting,Fishing" aria-pressed="false">
+     <span class="adventure-choice-photo" aria-hidden="true" style="--adventure-photo:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85')"></span>
+     <span class="adventure-choice-index">04 / BY THE WATER</span><strong>Water's edge</strong><span>Clear water, easy paddles and a day by the shore.</span><b aria-hidden="true">Choose this adventure ↗</b>
+    </button>
    </div>
    <p class="adventure-picker-note" id="adventure-picker-status" role="status" aria-live="polite">Your selection is only a starting point. Always verify local conditions, regulations and specialist safety requirements.</p>
   </section>
