@@ -70,6 +70,20 @@ const input=layer.querySelector('input'),results=layer.querySelector('#frontera-
 let products=[],catalogReady=false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const routeHref=url=>basePath+(url.charAt(0)==='/'?url.slice(1):url);
+// Keep the primary navigation identical across every page that loads the FRONTERA discovery script.
+const siteNav=document.getElementById('site-navigation');
+if(siteNav){
+ const primaryLinks=[
+  ['Discover','/#product-finder'],
+  ['Explore USA','/explore/'],
+  ['Experiences','/experiences/'],
+  ['Plan a trip','/#expedition'],
+  ['Connect','/#connect']
+ ];
+ siteNav.innerHTML=primaryLinks.map(([label,url])=>'<a href="'+esc(routeHref(url))+'">'+label+'</a>').join('');
+ const navCta=document.querySelector('.site-header .nav-cta, header .nav-cta');
+ if(navCta){navCta.href=routeHref('/#product-finder');navCta.textContent='Start discovering ↗';}
+}
 function tokenize(q){return q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(t=>t.length>1)}
 function expandedTerms(q){const terms=tokenize(q);return [...new Set(terms.concat(terms.flatMap(t=>synonyms[t]?tokenize(synonyms[t]):[])))];}
 function routeScore(route,terms){const hay=(route.title+' '+route.desc+' '+route.keys).toLowerCase();return terms.reduce((n,t)=>n+(hay.includes(t)?(route.title.toLowerCase().includes(t)?4:route.keys.includes(t)?2:1):0),0)}
