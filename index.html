@@ -1106,12 +1106,30 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
    {title:'One more outdoor moment',text:'Explore a nearby nature area, waterway or scenic viewpoint before heading home.',image:destinationPhotos[2]?.image||heroImage,alt:destinationPhotos[2]?.alt}
   ];
   const activityNames=activities.length?activities:['Explore'];
+  // Activity-led photography: use recognizable photos already curated in FRONTERA's
+  // Fishing & Marine, Off-Road and Experiences collections.
+  const activityPhotoSets=[
+   {terms:['fish','fishing','angler'],images:['https://images.unsplash.com/photo-1571983757398-4bcc2b03ae25?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1656428405664-c8e45ff8e7b4?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['hike','hiking','backpack','trail','trek'],images:['https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['camp','camping','campsite'],images:['https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['kayak','canoe','paddle','raft','river'],images:['https://images.unsplash.com/photo-1656428405664-c8e45ff8e7b4?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['boat','boating','water','snorkel','dive','surf','jet ski'],images:['https://images.unsplash.com/photo-1721798974342-7b2b859493a0?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['off road','offroad','atv','utv','overland','4x4','dirt bike'],images:['https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['bike','cycling','bicycle','mountain bike'],images:['https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['wildlife','bird','nature','animal'],images:['https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=85']}
+  ];
+  const photoForActivity=(activity,index)=>{
+   const value=nrm(activity);
+   const match=activityPhotoSets.find(set=>set.terms.some(term=>value.includes(term)||term.includes(value)));
+   return match?.images[index%match.images.length]||'';
+  };
   const durationNumber=Math.max(1,Number(duration)||3);
   const cards=Array.from({length:Math.min(durationNumber,3)},(_,i)=>{
    const item=days[i%days.length];
    const act=activityNames[i%activityNames.length];
-   const image=item.image||destinationPhotos[i]?.image||heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85';
-   const imageAlt=item.alt||destinationPhotos[i]?.alt||item.title+' at '+stateName;
+   const activityImage=photoForActivity(act,i);
+   const image=item.image||activityImage||destinationPhotos[i]?.image||heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85';
+   const imageAlt=item.alt||(activityImage?act+' adventure':destinationPhotos[i]?.alt)||item.title+' at '+stateName;
    return '<article class="expedition-day-card"><img loading="lazy" src="'+esc(image)+'" alt="'+esc(imageAlt)+'"><div class="expedition-day-copy"><small>Day '+(i+1)+' · '+esc(act)+'</small><h4>'+esc(item.title)+'</h4><p>'+esc(item.text)+'</p></div></article>';
   }).join('');
   const image=heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85';
