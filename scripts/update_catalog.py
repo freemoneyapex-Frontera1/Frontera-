@@ -103,11 +103,25 @@ def map_record(record, feed):
     result["availability"] = str(result.get("availability") or "Not provided by merchant")
     result["supplier"] = str(feed.get("brand") or feed.get("name") or result["brand"])
     result["source_feed"] = str(feed.get("name") or "approved_partner_feed")
+    result["merchant_id"] = str(feed["merchant_id"]).strip()
+    result["affiliate_status"] = "approved"
+    result["commission_program"] = str(feed["commission_program"]).strip()
+    result["tracking_verified"] = True
     result["updated_at"] = NOW
     return result
 
 
 def fetch_feed(feed):
+    # A product feed is not publishable merely because it has HTTPS links.
+    # Require a documented, approved commission relationship before ingestion.
+    if str(feed.get("affiliate_status") or "").lower() != "approved":
+        raise ValueError("Feed is not marked affiliate_status=approved.")
+    if feed.get("tracking_verified") is not True:
+        raise ValueError("Feed tracking has not been verified.")
+    if not str(feed.get("merchant_id") or "").strip():
+        raise ValueError("Feed is missing merchant_id.")
+    if not str(feed.get("commission_program") or "").strip():
+        raise ValueError("Feed is missing commission_program.")
     url = str(feed.get("url") or "").strip()
     if not url.startswith("https://"):
         raise ValueError("Feed URL must use HTTPS.")
