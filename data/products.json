@@ -46,7 +46,11 @@
         "crossbar_spacing": "63 in: 25–45 in; 75 in: 30–56 in",
         "weights": "63 in: 172 lb; 75 in: 176 lb",
         "sleep_capacity": "63 in: 3 adults; 75 in: 3 adults + 1 child"
-      }
+      },
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "270-degree Awning - 83\" (Wide Shade) / Left / Driver Side",
@@ -66,7 +70,11 @@
         "Camping",
         "Overlanding"
       ],
-      "featured": true
+      "featured": true,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Stellar (Galaxy 2.0) | Rooftop Tent RTT",
@@ -115,7 +123,11 @@
         "net_weight_lb": 165,
         "sleep_capacity": "2 adults + 1 child",
         "crossbar_spacing_in": "30–60"
-      }
+      },
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Galaxy Pro | Rooftop Tent RTT",
@@ -164,7 +176,11 @@
         "net_weight_lb": 165,
         "sleep_capacity": "2 adults + 1 child",
         "crossbar_spacing_in": "30–60"
-      }
+      },
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Car Shower Tent - Car Shower Tent",
@@ -184,7 +200,11 @@
         "Camping",
         "Overlanding"
       ],
-      "featured": true
+      "featured": true,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "180-degree Awning",
@@ -232,7 +252,11 @@
         "frame": "Reinforced 4-arm structure; four retractable aluminum support poles",
         "features": "Integrated LED lighting; manufacturer-stated UV and heat protection",
         "warranty": "2-year limited warranty"
-      }
+      },
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "5 in 1 ultimate overlanding bundle - Galaxy Pro / Driver Side (With Mat) / Galaxy Pro",
@@ -254,7 +278,11 @@
         "Overlanding"
       ],
       "featured": true,
-      "subcategory": "shelter accessories"
+      "subcategory": "shelter accessories",
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Vision | Rooftop Tent RTT - 75\"(Extra Spacious)",
@@ -301,7 +329,11 @@
         "crossbar_spacing": "63 in: 25–45 in; 75 in: 30–56 in",
         "weights": "63 in: 172 lb; 75 in: 176 lb",
         "sleep_capacity": "63 in: 3 adults; 75 in: 3 adults + 1 child"
-      }
+      },
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "270-degree Awning - 98\" (Extra-Wide Shade) / Left / Driver Side",
@@ -321,7 +353,11 @@
         "Camping",
         "Overlanding"
       ],
-      "featured": false
+      "featured": false,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Roof Bars For Tents Top (1 pair) - Stellar/ Galaxy/ Galaxy Pro",
@@ -343,7 +379,11 @@
         "Overlanding"
       ],
       "featured": false,
-      "subcategory": "roof racks"
+      "subcategory": "roof racks",
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Thermal Insulation Liner - Stellar",
@@ -363,7 +403,11 @@
         "Camping",
         "Overlanding"
       ],
-      "featured": false
+      "featured": false,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Quick-Release Awning Brackets (1 Pair) - Galaxy / Galaxy Pro / Stellar",
@@ -385,7 +429,11 @@
         "Overlanding"
       ],
       "featured": false,
-      "subcategory": "installation hardware"
+      "subcategory": "installation hardware",
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Nebula | Rooftop Tent RTT",
@@ -434,7 +482,11 @@
         "net_weight_lb": 187,
         "sleep_capacity": "2 adults + 1 child",
         "crossbar_spacing_in": "30–60"
-      }
+      },
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Roof Rack Water Tank",
@@ -454,7 +506,11 @@
         "Camping",
         "Overlanding"
       ],
-      "featured": false
+      "featured": false,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Rooftop Tent Cover - Stellar",
@@ -474,7 +530,11 @@
         "Camping",
         "Overlanding"
       ],
-      "featured": false
+      "featured": false,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Galaxy Light | Rooftop Tent RTT - 51''(Ultra-Light)",
@@ -523,7 +583,11 @@
         "net_weight_lb": "51 in: 110; 56 in: 136",
         "sleep_capacity": "2 adults",
         "crossbar_spacing_in": "30–60"
-      }
+      },
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Galaxy Light | Rooftop Tent RTT - 56''(Lightweight)",
@@ -572,7 +636,11 @@
         "net_weight_lb": "51 in: 110; 56 in: 136",
         "sleep_capacity": "2 adults",
         "crossbar_spacing_in": "30–60"
-      }
+      },
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Air & Foam Camping Mattress - 79''×53''（Fits 56'' RTT） / Mattress & High-Power Air Blower",
@@ -592,7 +660,11 @@
         "Camping",
         "Overlanding"
       ],
-      "featured": false
+      "featured": false,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Air & Foam Camping Mattress - 79''×60''（Fits Vision 63''） / Mattress & High-Power Air Blower",
@@ -612,7 +684,11 @@
         "Camping",
         "Overlanding"
       ],
-      "featured": false
+      "featured": false,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Air & Foam Camping Mattress - 80''×73''（Fits Vision 75''） / Mattress & High-Power Air Blower",
@@ -632,7 +708,11 @@
         "Camping",
         "Overlanding"
       ],
-      "featured": false
+      "featured": false,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Rainfly Support Kit - Galaxy Pro / 270-degree Awning",
@@ -652,7 +732,11 @@
         "Camping",
         "Overlanding"
       ],
-      "featured": false
+      "featured": false,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Heavy-Duty Padded Camping Chair",
@@ -671,7 +755,11 @@
       "activities": [
         "Camping"
       ],
-      "featured": false
+      "featured": false,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Foldable Camping Table",
@@ -690,7 +778,11 @@
       "activities": [
         "Camping"
       ],
-      "featured": false
+      "featured": false,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Magnetic Rechargeable LED Light",
@@ -710,7 +802,11 @@
         "Camping",
         "Overlanding"
       ],
-      "featured": false
+      "featured": false,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "Ultralight Camping Chair",
@@ -729,7 +825,11 @@
       "activities": [
         "Camping"
       ],
-      "featured": false
+      "featured": false,
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     },
     {
       "name": "180-degree Awning Room - Awning + Walls / With Floor Mat",
@@ -775,7 +875,11 @@
         "material": "420D ripstop Oxford fabric",
         "configuration": "Awning plus full wall enclosure; floor mat is a selectable option",
         "warranty": "1-year limited warranty"
-      }
+      },
+      "merchant_id": "topoak-overland",
+      "affiliate_status": "approved",
+      "commission_program": "Awin 108374",
+      "tracking_verified": true
     }
   ]
 }
