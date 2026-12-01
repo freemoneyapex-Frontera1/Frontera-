@@ -101,6 +101,9 @@ jobs:
           print(f"Prepared {len(products)} in-stock TopOak products from {len(lines)} feed records.")
           PY
 
+      - name: Validate every published shopping listing has approved affiliate tracking
+        run: python scripts/validate-affiliate-catalog.py
+
       - name: Commit refreshed public product feed
         run: |
           git config user.name "github-actions[bot]"
