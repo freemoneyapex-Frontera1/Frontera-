@@ -453,6 +453,28 @@
       "contact_status": "inquiry-sent-one-recipient-bounced",
       "contacted_at": "2026-11-30",
       "notes": "Cycle Trader partner page offers embedded listing widgets; Trader Interactive operates ATV Trader, Cycle Trader, PWC Trader, Snowmobile Trader and RV Trader. FRONTERA has asked about publisher/affiliate commissions, listing feeds, API access, and permitted referral attribution. No commission arrangement or data rights confirmed."
+    },
+    {
+      "id": "west-marine",
+      "name": "West Marine",
+      "status": "network-review",
+      "network": "Impact",
+      "coverage": [
+        "marine gear",
+        "boating",
+        "fishing",
+        "marine electronics",
+        "safety",
+        "water sports"
+      ],
+      "feed": {
+        "available": false,
+        "format": null,
+        "imported": false
+      },
+      "program_url": "https://www.westmarine.com/affiliate-partnerships/",
+      "contact_status": "publisher-network-review",
+      "notes": "Official affiliate page advertises a program through Impact and up to 15% commission. FRONTERA's Impact publisher application is still under review. Apply after publisher access is active; confirm comparison-directory eligibility, feed access, deep links, attribution terms and current rates before importing products."
     }
   ]
 }
