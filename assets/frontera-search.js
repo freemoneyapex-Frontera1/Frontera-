@@ -10,6 +10,7 @@ const routes=[
 {title:'Arizona outdoor guide',desc:'Explore Arizona destinations, desert country, lakes and outdoor inspiration.',url:'/destinations/arizona.html',keys:'arizona phoenix tucson sedona flagstaff desert saguaro sonoran lake family near phoenix'},
 {title:'Utah outdoor guide',desc:'Explore Utah destinations, red-rock country, parks and outdoor inspiration.',url:'/destinations/utah.html',keys:'utah moab zion arches canyon salt lake'},
 {title:'Fishing & Marine',desc:'Discover fishing, boating, paddling and marine resources.',url:'/categories/fishing-marine.html',keys:'fish fishing angler anglers tackle rods reels boat boats boating marine kayak kayaking canoe paddle paddleboard sup water'},
+{title:'Off-Road & Powersports',desc:'Discover ATVs, UTVs, off-road vehicles, upgrades, fitment and places to ride.',url:'/categories/off-road.html',keys:'offroad off-road atv utv side by side sxs rzr ranger can am polaris dirt bike motocross electric dirt bike go kart go-kart powersports vehicles vehicle riding rentals'},
 {title:'Outdoor experiences',desc:'Find guides, rentals, tours and adventures by state and activity.',url:'/experiences/',keys:'experience experiences guide guides rental rentals tours excursions charter charters fishing hunting rafting atv utv offroad off-road horseback climbing paragliding zipline lodging stay hotel cabin campground rv family'},
 {title:'Camp cooking & food',desc:'Find outdoor cooking inspiration, camp-kitchen ideas and field food.',url:'/#camp-kitchen',keys:'food cooking cook recipe recipes spices seasoning camp kitchen stove grill grilling coffee meals provisions barbecue bbq'},
 {title:'Field Notes & nature guides',desc:'Read outdoor stories, wildlife knowledge and practical field guidance.',url:'/field-notes/desert-country.html',keys:'field notes stories article articles desert wildlife birds birdwatching birding animals nature guide safety heat water flash flood'},
@@ -33,7 +34,8 @@ food:'cooking cook recipes spices camp kitchen meals',cook:'cooking food kitchen
 camping:'camp tent shelter sleep sleeping bag campsite',tent:'tents shelter camping',
 atv:'utv offroad off-road rentals tours',utv:'atv offroad off-road rentals',
 phoenix:'arizona',family:'kids beginner accessible easy',
-boat:'boating marine water kayak canoe paddle'
+boat:'boating marine water kayak canoe paddle',
+powersports:'atv utv off-road dirt bike side-by-side vehicles',sidebyside:'utv atv sxs side by side',dirtbike:'dirt bike electric dirt bike motocross'
 };
 const style=document.createElement('style');
 style.textContent=`
