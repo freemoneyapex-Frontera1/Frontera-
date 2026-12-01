@@ -60,21 +60,29 @@
 @media(prefers-reduced-motion:reduce){.site-header nav a{transition:none!important}}
 
 </style>
+<style id="experience-discovery-ux">
+.experience-choice-grid .experience-choice{display:flex;flex-direction:column;align-items:flex-start;min-height:215px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.experience-choice-grid .experience-choice:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(30,40,30,.12);border-color:var(--rust)}
+.choice-kicker{display:block;color:var(--rust);font-size:9px;font-weight:800;letter-spacing:.17em;margin:0 0 12px}
+.experience-choice .choice-action{display:inline-block;margin-top:auto;padding-top:16px;color:var(--rust);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.experience-choice:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+@media(max-width:720px){.experience-choice-grid .experience-choice{min-height:185px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="top">FRONTERA · Every adventure has a starting point.</div>
 <header class="site-header"><a class="logo" href="../index.html" aria-label="FRONTERA home">FRONTERA<span>.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">Explore menu</span></button><nav id="site-navigation" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../explore/">Explore USA</a><a href="../index.html#product-finder">Gear finder</a><a href="#find-adventure" aria-current="page">Experiences</a><a href="../index.html#welcome-outdoors">Community</a><a href="../index.html#field-notes">Field Notes</a><a href="../index.html#expedition">Plan an adventure</a><a href="../categories/fishing-marine.html">Fishing & Marine</a><a href="../services/trail-rescue.html">Trail Rescue</a></nav></header>
 <main id="main-content">
-<section class="hero"><div class="inner"><div class="eyebrow">The nationwide outdoor experience network</div><h1>DON'T JUST FIND THE GEAR. <em>FIND THE ADVENTURE.</em></h1><p>Some adventures start with a trail. Others start with a fishing guide, a kayak rental, a rafting trip, an off-road excursion or a place to stay. FRONTERA is bringing outdoor experiences and the people who make them possible into one place—across all 50 states.</p><a class="btn" href="#find-adventure">Find an experience ↓</a></div></section>
-<section class="experience-welcome"><div class="experience-welcome-inner"><div class="eyebrow">Make the day a story</div><h2>Go beyond the usual.<br>Find an experience.</h2><p>Cast a line. Paddle a quiet stretch of water. Ride a new trail. Take the long way into the wild.</p><a class="btn" href="#find-adventure">Start exploring ↓</a></div></section>
-<section class="section"><div class="wrap"><div class="intro"><div class="eyebrow">A place for every kind of explorer</div><h2>Choose your kind of outside.</h2><p>Whether you're planning your first outdoor outing or looking for your next big adventure, start with the activity. Search by state and area to discover providers and options.</p></div><div class="grid">
-<article class="card"><h3>Fishing & hunting guides</h3><p>Fishing charters, freshwater and saltwater trips, hunting guides and guided outdoor excursions.</p></article>
-<article class="card"><h3>River & water adventures</h3><p>Whitewater rafting, kayaking, paddleboarding, canoe trips, snorkeling and water-based tours.</p></article>
-<article class="card"><h3>Off-road & powersports</h3><p>ATV and UTV rentals, guided trail rides, 4×4 tours, overland experiences and vehicle adventures.</p></article>
-<article class="card"><h3>Trails & guided travel</h3><p>Guided hikes, backpacking trips, climbing experiences, horseback riding and wildlife tours.</p></article>
-<article class="card"><h3>Air & high-adrenaline</h3><p>Paragliding, scenic flights, ziplining and other outdoor aerial experiences where offered.</p></article>
-<article class="card"><h3>Stays & basecamps</h3><p>Campgrounds, cabins, outdoor lodges, RV rentals and places to stay near the next destination.</p></article>
+<section class="hero"><div class="inner"><div class="eyebrow">The nationwide outdoor experience network</div><h1>DON'T JUST FIND THE GEAR. <em>FIND THE ADVENTURE.</em></h1><p>Find guides, rentals, tours, campgrounds and places to stay across all 50 states. Choose an activity and a location, then follow the path to the people who make it possible.</p><a class="btn" href="#find-adventure">Find a guide, rental or adventure ↓</a></div></section>
+
+<section class="section"><div class="wrap"><div class="intro"><div class="eyebrow">A place for every kind of explorer</div><h2>Choose your kind of outside.</h2><p>Whether you're planning your first outdoor outing or looking for your next big adventure, start with the activity. Search by state and area to discover providers and options.</p></div><div class="grid experience-choice-grid">
+<a class="card experience-choice" href="#find-adventure" data-experience="Fishing charters and guided fishing"><span class="choice-kicker">ON THE WATER</span><h3>Fishing &amp; hunting guides</h3><p>Charters, guided fishing, hunting trips and local outdoor experts.</p><span class="choice-action">Find a guide ↗</span></a>
+<a class="card experience-choice" href="#find-adventure" data-experience="Whitewater rafting"><span class="choice-kicker">RIVERS &amp; COASTS</span><h3>River &amp; water adventures</h3><p>Rafting, kayaking, paddling, snorkeling and water-based tours.</p><span class="choice-action">Find a water adventure ↗</span></a>
+<a class="card experience-choice" href="#find-adventure" data-experience="ATV and UTV rentals"><span class="choice-kicker">BEYOND THE PAVEMENT</span><h3>Off-road &amp; powersports</h3><p>ATV and UTV rentals, guided trail rides and 4×4 excursions.</p><span class="choice-action">Find a ride ↗</span></a>
+<a class="card experience-choice" href="#find-adventure" data-experience="Guided hiking and backpacking"><span class="choice-kicker">TRAILS &amp; OPEN COUNTRY</span><h3>Trails &amp; guided travel</h3><p>Guided hikes, backpacking, climbing, horseback riding and wildlife tours.</p><span class="choice-action">Find a trail guide ↗</span></a>
+<a class="card experience-choice" href="#find-adventure" data-experience="Paragliding and scenic flights"><span class="choice-kicker">ABOVE THE LAND</span><h3>Air &amp; high-adrenaline</h3><p>Paragliding, scenic flights, ziplining and aerial adventures where available.</p><span class="choice-action">Find an adventure ↗</span></a>
+<a class="card experience-choice" href="#find-adventure" data-experience="Campgrounds and outdoor lodging"><span class="choice-kicker">STAY A LITTLE LONGER</span><h3>Stays &amp; basecamps</h3><p>Campgrounds, cabins, outdoor lodges, RV rentals and nearby stays.</p><span class="choice-action">Find a place to stay ↗</span></a>
 </div></div></section>
 <section class="section alt" id="find-adventure"><div class="wrap"><div class="intro"><div class="eyebrow">Search across the United States</div><h2>Where do you want to explore?</h2><p>Choose a state, an activity and an optional city, park or region. FRONTERA will open a focused discovery search to help you find relevant providers.</p></div>
 <div class="finder"><div><label for="state">State</label><select id="state"><option value="">Choose a state</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select></div>
@@ -101,6 +109,15 @@
  if(requestedActivity&&Array.from(activity.options).some(o=>o.text.toLowerCase()===requestedActivity.toLowerCase()))activity.value=Array.from(activity.options).find(o=>o.text.toLowerCase()===requestedActivity.toLowerCase()).value;
  if(requestedArea)area.value=requestedArea;
  if(requestedState){status.textContent='Your state is selected. Choose an experience or search with the preselected activity.';}
+ document.querySelectorAll('.experience-choice').forEach(function(card){
+  card.addEventListener('click',function(){
+   const selected=card.getAttribute('data-experience');
+   if(selected&&Array.from(activity.options).some(function(option){return option.text===selected;})){
+    activity.value=selected;
+    status.textContent='Selected: '+selected+'. Choose a state below to focus your search.';
+   }
+  });
+ });
  button.addEventListener('click',function(){
   if(!states.value){status.textContent='Choose a state to focus your search.';states.focus();return;}
   const query=[activity.value,states.value,area.value,'outdoor experience rentals guides tours'].filter(Boolean).join(' ');
