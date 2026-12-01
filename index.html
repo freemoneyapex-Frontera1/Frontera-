@@ -960,11 +960,17 @@ async function loadFronteraCatalog(){
   if(category==='shelter'&&/tent/.test(name))return 'rooftop tents';
   return undefined;
  };
- extras=rows.map(row=>{
+ extras=rows.filter(row=>{
+  const trackingUrl=String(row[2]||'');
+  return /^https:\/\/www\.awin1\.com\/cread\.php\?/i.test(trackingUrl)
+   && /(?:\?|&)awinmid=108374(?:&|$)/.test(trackingUrl)
+   && /(?:\?|&)awinaffid=3168539(?:&|$)/.test(trackingUrl);
+ }).map(row=>{
   const category=classifyTopOak(row);
   return {
   name:row[0],category,subcategory:topOakSubcategory(row,category),url:row[2],price:row[3],image:row[4],
-  brand:'TopOak',
+  brand:'TopOak',merchant_id:'topoak-overland',affiliate_status:'approved',
+  commission_program:'Awin 108374',tracking_verified:true,
   description:row[5]||'Product details and compatibility information are provided by TopOak Overland. Review the retailer listing for full specifications, vehicle fitment, installation requirements, and current availability.',
   availability:'In stock',updated_at:'2026-11-26',
   tags:['overlanding gear','camping gear'],
