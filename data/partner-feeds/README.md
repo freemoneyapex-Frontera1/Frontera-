@@ -24,7 +24,11 @@ This folder contains normalized product feeds from approved merchant partners.
       "price": 123.45,
       "image": "https://merchant-image-url",
       "availability": "In stock",
-      "updated_at": "YYYY-MM-DD"
+      "updated_at": "YYYY-MM-DD",
+      "merchant_id": "approved-merchant-id",
+      "affiliate_status": "approved",
+      "commission_program": "network merchant/program ID",
+      "tracking_verified": true
     }
   ]
 }
@@ -32,6 +36,6 @@ This folder contains normalized product feeds from approved merchant partners.
 
 Allowed categories: `shelter`, `sleep`, `apparel`, `footwear`, `cook`, `water`, `trail`, `light`, `power`, `navigation`, `safety`, `offroad`, `vehicles`, `storage`, `marine`, `fishing`, `food`, `other`.
 
-The storefront requires a product name and an HTTPS purchase URL. Invalid records are skipped. A failed or unavailable partner feed is isolated: it must not prevent TopOak or other partner feeds from loading.
+The storefront publishes a product only when it has a product name, HTTPS affiliate tracking URL, approved affiliate status, verified tracking, merchant ID, and commission-program identifier. Records missing any of these fields are rejected. The automated catalog refresh enforces the same requirements before publishing. A failed or unavailable partner feed is isolated: it must not prevent TopOak or other partner feeds from loading.
 
 Do not add a merchant until its affiliate relationship and tracking links are approved. Do not invent prices, availability, product specifications, or images. Refresh prices and availability according to the merchant/network feed terms.
