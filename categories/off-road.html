@@ -48,6 +48,19 @@ footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-s
 .partner-callout .btn{white-space:nowrap}
 @media(max-width:600px){.partner-callout{align-items:flex-start;flex-direction:column;padding:22px 18px}.partner-callout .btn{width:100%;text-align:center}}
 </style>
+<style id="utvforge-catalog-styles">
+.catalog-tools{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 16px;padding:15px;background:#eee8da;border:1px solid var(--line)}
+.catalog-tools label{display:grid;gap:5px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;flex:1;max-width:420px}
+.catalog-tools input{width:100%;padding:11px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:14px 'DM Sans',sans-serif}
+.catalog-tools span{font-size:10px;color:var(--muted)}
+.product-photo{display:flex;align-items:center;justify-content:center;background:#fff;padding:12px}
+.product-photo img{width:100%;height:100%;object-fit:contain}
+.product .price{font-size:15px;font-weight:800;color:var(--forest);margin:4px 0 8px}
+.product .commission-tag{display:inline-block;font-size:9px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.product .fit-link{display:block;margin-top:9px;font-size:10px;color:var(--rust);font-weight:800;text-decoration:none}
+.product[hidden]{display:none}
+@media(max-width:600px){.catalog-tools{display:block}.catalog-tools label{max-width:none}.catalog-tools span{display:block;margin-top:8px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -84,24 +97,35 @@ footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-s
 <article class="experience"><div class="icon" aria-hidden="true">🧭</div><h3>Rentals &amp; guided rides</h3><p>Look for local outfitters, guided tours and rental operators near your destination.</p><a href="../experiences/">Find experiences ↗</a></article>
 <article class="experience"><div class="icon" aria-hidden="true">🛠️</div><h3>Build out your ride</h3><p>Discover tires, suspension, recovery equipment, protection, racks and vehicle-specific upgrades.</p><a href="../index.html#product-finder">Explore outdoor gear ↗</a></article>
 </div>
-<div class="section-head" id="utvforge-products"><div><div class="eyebrow">Approved partner / tracked product</div><h2>UTV upgrades with verified referrals</h2></div><p>Our first UTVForge product listing is live with a merchant-issued personal product link. Check the current options, price and exact fitment with the seller before ordering.</p></div>
-<div class="product-grid">
-<article class="product">
-<div class="product-photo" role="img" aria-label="UTV Forge KRX High-Flow Intake Kit product image" style="background-image:url('https://utvforge.com/wp-content/uploads/2026/10/utv-forge-krx-high-flow-intake-hero.webp')"></div>
-<div class="product-body">
-<div class="label">UTVForge · Affiliate product</div>
-<h3>KRX High-Flow Intake Kit — Engine &amp; CVT</h3>
-<p><strong>Current listed price: $193.50–$280.00</strong><br>In stock when checked. Fits Kawasaki Teryx KRX 1000 and KRX4 1000 (2020–2025) using the original engine and CVT intake hoses. Choose kit-only or a bundle with two filters. Not designed for full submersion.</p>
-<a class="btn" href="https://utvforge.com/kawasaki-krx-1000-high-flow-intake-kit/?ref=112" target="_blank" rel="sponsored noopener noreferrer">View product &amp; options ↗</a>
-<div class="mini-note">Prices and availability can change. Confirm model fitment and package contents on the seller's page.</div>
-</div>
-</article>
-</div>
-<p class="mini-note">Affiliate disclosure: FRONTERA may earn a commission from qualifying purchases through this tracked link, at no additional cost to you.</p>
+<div class="section-head" id="utvforge-products"><div><div class="eyebrow">Approved partner / merchant-supplied catalog</div><h2>UTV upgrades &amp; accessories</h2></div><p>Browse model-specific parts and upgrades from UTVForge. Every product card uses the personal referral link supplied for FRONTERA. Confirm fitment, package contents, current price and availability with the seller before ordering.</p></div>
+<div class="catalog-tools"><label for="utvforge-filter">Find a product <input id="utvforge-filter" type="search" placeholder="Search KRX, Talon, RZR, lighting…"></label><span id="utvforge-count" aria-live="polite">Loading approved listings…</span></div>
+<div class="product-grid" id="utvforge-products-grid" aria-live="polite"></div>
+<p class="mini-note">Catalog snapshot supplied by UTVForge: November 30, 2026. Prices and availability can change. FRONTERA may earn a commission from qualifying purchases through these tracked links, at no additional cost to you. Product images and details are presented from the merchant-supplied affiliate catalog.</p>
 <div class="actions" style="margin-top:18px"><a class="btn dark" href="../explore/">Explore all 50 states ↗</a><a class="btn" href="../experiences/">Find outdoor experiences ↗</a><a class="btn dark" href="../services/trail-rescue.html">Trail rescue resources ↗</a></div>
 <div class="safety"><div><strong>Ride smart. Know before you go.</strong><p>Check land access, designated routes, vehicle width and sound limits, registration, required safety equipment, weather and fire restrictions. Wear appropriate protective gear, never ride impaired, and stay on authorized routes. Age, licensing and equipment rules vary by location.</p></div><a href="https://www.fs.usda.gov/visit/know-before-you-go/off-highway-vehicles" target="_blank" rel="noopener">OHV guidance ↗</a></div>
 </main>
 <footer>© 2026 FRONTERA · <a href="../explore/">Explore the United States</a> · Everything Outdoors. One Destination.</footer>
+<script id="utvforge-catalog-loader">
+(async function(){
+ const grid=document.getElementById('utvforge-products-grid'),filter=document.getElementById('utvforge-filter'),count=document.getElementById('utvforge-count');
+ if(!grid)return;
+ const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
+ try{
+  const response=await fetch('../data/utvforge-products.json');if(!response.ok)throw new Error('Catalog unavailable');
+  const data=await response.json();
+  const render=items=>{
+   grid.innerHTML=items.map(p=>{
+    const price=p.price_min===p.price_max?money(p.price_min):money(p.price_min)+'–'+money(p.price_max);
+    const title=p.name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    return '<article class="product"><div class="product-photo"><img src="'+p.image_url+'" alt="'+title+'" loading="lazy"></div><div class="product-body"><div class="label">UTVForge · Approved affiliate listing</div><h3>'+title+'</h3><div class="price">'+price+'</div><p>Merchant catalog status: '+p.availability+'. Confirm exact vehicle fitment and included components with UTVForge before purchase.</p><a class="btn" href="'+p.referral_url+'" target="_blank" rel="sponsored noopener noreferrer">View product &amp; options ↗</a><a class="fit-link" href="'+p.fitment_url+'" target="_blank" rel="noopener noreferrer">Check seller specifications ↗</a></div></article>';
+   }).join('');
+   count.textContent=items.length+' of '+data.products.length+' approved UTV-related listings';
+  };
+  render(data.products);
+  filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();render(data.products.filter(p=>(p.name+' '+p.id).toLowerCase().includes(q)));});
+ }catch(e){count.textContent='Listings could not be loaded. Please try again later.';}
+})();
+</script>
 <script>
 (function(){const header=document.querySelector('.site-header');if(!header)return;const toggle=header.querySelector('.menu-toggle');const nav=header.querySelector('#site-navigation');if(!toggle||!nav)return;
 function closeMenu(){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open');toggle.querySelector('.menu-icon').textContent='☰';toggle.querySelector('.menu-label').textContent='Explore menu';}
