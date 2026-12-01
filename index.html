@@ -21,10 +21,12 @@
     if (destination.protocol !== 'https:') return;
     const card = link.closest('.product-card');
     const dialog = link.closest('.product-dialog-copy');
-    const productName = card?.querySelector('h3')?.textContent?.trim()
+    const productName = link.dataset.productName
+      || card?.querySelector('h3')?.textContent?.trim()
       || dialog?.querySelector('#product-dialog-title')?.textContent?.trim()
       || 'Product';
-    const merchantName = card?.querySelector('.product-brand')?.textContent?.trim()
+    const merchantName = link.dataset.merchantName
+      || card?.querySelector('.product-brand')?.textContent?.trim()
       || dialog?.querySelector('small')?.textContent?.split(' · ')[0]?.trim()
       || destination.hostname;
     if (typeof window.gtag === 'function') {
@@ -990,6 +992,8 @@ async function loadFronteraCatalog(){
     const records=Array.isArray(payload)?payload:(Array.isArray(payload.products)?payload.products:[]);
     return records.filter(product=>{
      if(!product||!String(product.name||'').trim())return false;
+     if(product.affiliate_status!=='approved'||product.tracking_verified!==true)return false;
+     if(!String(product.merchant_id||'').trim()||!String(product.commission_program||'').trim())return false;
      try{if(new URL(product.url).protocol!=='https:')return false;}catch{return false;}
      return true;
     }).map(product=>({
