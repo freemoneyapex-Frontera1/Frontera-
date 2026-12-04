@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-03",
   "purpose": "FRONTERA supplier discovery pipeline. Entries are research leads only; listing a supplier here does not mean FRONTERA has applied, been approved, or has permission to use product feeds or affiliate links. Off-road supplier discovery now prioritizes actual vehicle modification, tire management, recovery, protection, power and trail-support equipment; rooftop tents remain shelter products, not off-road recovery products.",
   "statuses": [
     "research-lead",
@@ -357,6 +357,166 @@
       "feed_status": "not-confirmed",
       "fit_review_status": "not-started",
       "next_action": "Confirm network and product feed terms; apply if available and suitable."
+    },
+    {
+      "id": "thumper-fab",
+      "name": "Thumper Fab",
+      "status": "research-lead",
+      "network": "AvantLink (publisher access unavailable)",
+      "network_merchant_id": "25173",
+      "official_affiliate_url": "https://thumperfab.com/pages/affiliate-program",
+      "application_url": "https://www.avantlink.com/signup/publisher-united-states/?merchant=25173",
+      "catalog_lanes": [
+        "offroad",
+        "vehicles",
+        "protection",
+        "suspension",
+        "lighting"
+      ],
+      "evidence_notes": [
+        "Official affiliate page requires AvantLink and seeks U.S. brand ambassadors with off-road community/social presence.",
+        "Products include UTV/SxS roofs, bumpers, roll cages, doors, suspension and model-specific fitment accessories.",
+        "FRONTERA inquiry already sent to sales@thumperfab.com; no approval or feed access confirmed."
+      ],
+      "feed_status": "not-confirmed",
+      "fit_review_status": "not-started",
+      "next_action": "Wait for reply; ask for Awin/direct option and product feed/image/deep-link permission. Do not reapply through AvantLink while publisher access is declined."
+    },
+    {
+      "id": "humminbird",
+      "name": "Humminbird / Johnson Outdoors",
+      "status": "research-lead",
+      "network": "AvantLink (publisher access unavailable)",
+      "network_merchant_id": "33373",
+      "official_affiliate_url": "https://minnkota.johnsonoutdoors.com/us/humminbird-affiliate-program",
+      "application_url": "https://www.avantlink.com/programs/33373/humminbird-johnson-outdoors-affiliate-program",
+      "catalog_lanes": [
+        "fishing",
+        "marine",
+        "navigation",
+        "electronics"
+      ],
+      "evidence_notes": [
+        "Official affiliate page identifies the program as a referral program for qualified fishing, boating and outdoor adventure publishers.",
+        "Product range includes fish finders, sonar, mapping, GPS and marine electronics.",
+        "Affiliate route is AvantLink; no FRONTERA approval or feed access confirmed."
+      ],
+      "feed_status": "not-confirmed",
+      "fit_review_status": "not-started",
+      "next_action": "Seek direct/Awin alternative and confirm product feed, tracked deep links and image/data rights before applying."
+    },
+    {
+      "id": "magma-products",
+      "name": "Magma Products",
+      "status": "research-lead",
+      "network": "AvantLink (publisher access unavailable)",
+      "network_merchant_id": "22413",
+      "official_affiliate_url": "https://magmaproducts.com/pages/affiliate-program",
+      "application_url": "https://avantlink.com/signup/affiliate/us?merchant=22413",
+      "catalog_lanes": [
+        "cook",
+        "marine",
+        "food-preparation",
+        "camping"
+      ],
+      "evidence_notes": [
+        "Official affiliate page lists marine/outdoor grills, bait tables, cookware and camping grills.",
+        "Official page advertises product partner tools through AvantLink; product feed and data-use terms need confirmation in the network.",
+        "FRONTERA alternative-network inquiry sent to mail@magmaproducts.com on 2026-12-03."
+      ],
+      "feed_status": "not-confirmed",
+      "fit_review_status": "not-started",
+      "next_action": "Await response on Awin/direct alternative and product feed/image/deep-link permission."
+    },
+    {
+      "id": "hitchfire",
+      "name": "HitchFire",
+      "status": "research-lead",
+      "network": "AvantLink (publisher access unavailable)",
+      "network_merchant_id": "21565",
+      "official_affiliate_url": "https://hitchfire.com/pages/affiliate-program",
+      "application_url": "https://www.avantlink.com/programs/21565/",
+      "catalog_lanes": [
+        "cook",
+        "vehicles",
+        "storage",
+        "camping"
+      ],
+      "evidence_notes": [
+        "Official affiliate page advertises hitch-mounted grills, mobile camp kitchens, cargo platforms and a product feed through AvantLink.",
+        "Official page describes 10% commission and 30-day cookie; terms and feed access must be verified in a publisher account.",
+        "FRONTERA alternative-network inquiry sent to sales@hitchfire.com on 2026-12-03."
+      ],
+      "feed_status": "not-confirmed",
+      "fit_review_status": "not-started",
+      "next_action": "Await response on Awin/direct alternative and confirm feed, product tracking and image-use rights."
+    },
+    {
+      "id": "goso-cookware",
+      "name": "GOSO Cookware",
+      "status": "research-lead",
+      "network": "AvantLink (publisher access unavailable)",
+      "network_merchant_id": "37177",
+      "official_affiliate_url": "https://www.gosocookware.com/pages/goso-cookware-affiliate-program",
+      "application_url": "https://www.avantlink.com/programs/37177/",
+      "catalog_lanes": [
+        "cook",
+        "camping",
+        "food-preparation"
+      ],
+      "evidence_notes": [
+        "Official affiliate page promotes outdoor carbon-steel cookware with removable handles and compact storage.",
+        "Official page advertises product partner tools through AvantLink; feed availability must be confirmed.",
+        "FRONTERA alternative-network inquiry sent to hello@gosocookware.com on 2026-12-03."
+      ],
+      "feed_status": "not-confirmed",
+      "fit_review_status": "not-started",
+      "next_action": "Await response on Awin/direct alternative and confirm product feed, tracking links and image-use rights."
+    },
+    {
+      "id": "canfish",
+      "name": "CanFish",
+      "status": "research-lead",
+      "network": "Awin / PartnerBoost",
+      "network_merchant_id": "115429",
+      "official_affiliate_url": "https://canfishcam.com/pages/affiliates",
+      "application_url": "https://ui.awin.com/merchant-profile-terms/115429",
+      "catalog_lanes": [
+        "fishing",
+        "marine",
+        "electronics",
+        "navigation"
+      ],
+      "evidence_notes": [
+        "Official affiliate page invites comparison websites and content publishers and identifies Awin or PartnerBoost signup routes.",
+        "Product range includes underwater fishing cameras and fish-finder systems.",
+        "FRONTERA inquiry sent to newsletter@canfishcam.com on 2026-12-03 requesting U.S. program listing and product feed/image/deep-link permissions."
+      ],
+      "feed_status": "not-confirmed",
+      "fit_review_status": "not-started",
+      "next_action": "Wait for response; once Awin publisher registration is active, apply to the correct U.S. program and verify feed and deep links."
+    },
+    {
+      "id": "lowrance-us",
+      "name": "Lowrance (US)",
+      "status": "research-lead",
+      "network": "Awin",
+      "network_merchant_id": "25878",
+      "official_affiliate_url": "https://www.lowrance.com/",
+      "application_url": "https://ui.awin.com/merchant-profile/25878",
+      "catalog_lanes": [
+        "fishing",
+        "marine",
+        "navigation",
+        "electronics"
+      ],
+      "evidence_notes": [
+        "Awin search result identifies a Lowrance US affiliate program with a product feed and fishing electronics categories including fish finders and marine navigation.",
+        "Awin program terms and current availability must be checked in FRONTERA's publisher account; no application or approval recorded."
+      ],
+      "feed_status": "not-confirmed",
+      "fit_review_status": "not-started",
+      "next_action": "Apply after Awin publisher registration is approved; verify product feed, image-use rights and product-level tracking."
     }
   ],
   "import_rules": [
