@@ -28,6 +28,24 @@ def is_valid_awin(url, merchant):
         and params.get("awinmid", [None])[0] == tracking.get("advertiser_parameter", "").split("=", 1)[-1]
     )
 
+
+def is_valid_direct(url, merchant):
+    if not isinstance(url, str) or not url.startswith("https://"):
+        return False
+    parsed = urlparse(url)
+    params = parse_qs(parsed.query)
+    tracking = merchant.get("tracking", {})
+    domain = tracking.get("domain", "").lower()
+    path_prefix = tracking.get("path_prefix", "/")
+    parameter = tracking.get("publisher_parameter", "")
+    key, _, expected = parameter.partition("=")
+    return (
+        parsed.netloc.lower() == domain
+        and parsed.path.startswith(path_prefix)
+        and params.get(key, [None])[0] == expected
+    )
+
+
 errors = []
 curated_path = ROOT / "data/products.json"
 curated = json.loads(curated_path.read_text(encoding="utf-8")).get("products", [])
@@ -42,8 +60,8 @@ for index, product in enumerate(curated, 1):
         errors.append(f"{label}: missing approved/verified affiliate metadata")
     if merchant.get("network") == "Awin" and not is_valid_awin(product.get("url"), merchant):
         errors.append(f"{label}: Awin tracking URL does not match approved publisher and advertiser IDs")
-    elif merchant.get("network") != "Awin" and not product.get("url"):
-        errors.append(f"{label}: missing tracked destination")
+    elif merchant.get("network") != "Awin" and not is_valid_direct(product.get("url"), merchant):
+        errors.append(f"{label}: direct affiliate URL does not match the merchant's approved tracking format")
 
 feed_path = ROOT / "data/topoak-products.json"
 feed = json.loads(feed_path.read_text(encoding="utf-8"))
@@ -56,6 +74,32 @@ for index, record in enumerate(feed, 1):
         continue
     if not is_valid_awin(record[2], topoak):
         errors.append(f"TopOak feed record #{index} ({record[0]}): unverified Awin tracking URL")
+
+
+
+utvforge_path = ROOT / "data/partner-feeds/utvforge.json"
+if utvforge_path.exists():
+    utvforge_merchant = merchants.get("utvforge", {})
+    if utvforge_merchant.get("status") != "approved" or not utvforge_merchant.get("product_tracking_ready"):
+        errors.append("UTVForge feed: merchant is not approved for product-level listings")
+    try:
+        utvforge_payload = json.loads(utvforge_path.read_text(encoding="utf-8"))
+        utvforge_products = utvforge_payload.get("products", [])
+        if not isinstance(utvforge_products, list) or not utvforge_products:
+            errors.append("UTVForge feed: catalog is empty or malformed")
+        else:
+            for index, product in enumerate(utvforge_products, 1):
+                label = product.get("name", f"UTVForge product #{index}")
+                if (product.get("merchant_id") != "utvforge"
+                        or product.get("affiliate_status") != "approved"
+                        or product.get("tracking_verified") is not True
+                        or product.get("commission_program") != "UTVForge direct affiliate"):
+                    errors.append(f"{label}: invalid UTVForge affiliate metadata")
+                    continue
+                if not is_valid_direct(product.get("url"), utvforge_merchant):
+                    errors.append(f"{label}: UTVForge referral URL does not contain the approved ref=112 parameter")
+    except Exception as exc:
+        errors.append(f"UTVForge feed could not be validated: {exc}")
 
 
 boats_path = ROOT / "data/partner-feeds/boats-group.json.gz"
