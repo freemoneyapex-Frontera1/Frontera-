@@ -1,6 +1,11 @@
 name: Refresh FRONTERA Boats Group catalog
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/import_awin_boats_group.py'
+      - '.github/workflows/awin-boats-group-feed.yml'
   workflow_dispatch:
   schedule:
     - cron: "17 */12 * * *"
