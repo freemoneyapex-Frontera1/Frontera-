@@ -17,6 +17,46 @@ jobs:
         uses: actions/checkout@v4
       - name: Check search JavaScript syntax
         run: node --check assets/frontera-search.js
+      - name: Check every inline storefront script
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+            .map(match => match[1]).filter(script => script.trim());
+          scripts.forEach((script, index) => {
+            try { new Function(script); }
+            catch (error) { throw new Error(`Inline script ${index + 1} failed syntax validation: ${error.message}`); }
+          });
+          console.log(`Validated ${scripts.length} inline storefront scripts.`);
+          NODE
+      - name: Validate partner manifest and published feed files
+        run: |
+          python - <<'PY'
+          import gzip, json
+          from pathlib import Path
+
+          manifest = json.loads(Path("data/partner-feeds/manifest.json").read_text(encoding="utf-8"))
+          partners = manifest.get("partners")
+          if not isinstance(partners, list):
+              raise SystemExit("Partner manifest must contain a partners list.")
+          for partner in partners:
+              path = Path(partner["feed"].removeprefix("./"))
+              if not path.is_file():
+                  raise SystemExit(f"{partner.get('brand')}: feed file is missing: {path}")
+              if path.suffix == ".gz":
+                  with gzip.open(path, "rt", encoding="utf-8") as stream:
+                      payload = json.load(stream)
+              else:
+                  payload = json.loads(path.read_text(encoding="utf-8"))
+              records = payload if isinstance(payload, list) else payload.get("products", [])
+              if not isinstance(records, list) or not records:
+                  raise SystemExit(f"{partner.get('brand')}: feed is empty or malformed.")
+              expected = partner.get("product_count")
+              if expected is not None and len(records) != expected:
+                  raise SystemExit(f"{partner.get('brand')}: manifest says {expected} products, found {len(records)}.")
+              print(f"{partner.get('brand')}: {len(records):,} products verified.")
+          PY
       - name: Validate commission-ready product records
         run: |
           python - <<'PY'
