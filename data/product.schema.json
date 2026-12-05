@@ -253,6 +253,38 @@
               }
             },
             "additionalProperties": false
+          },
+          "id": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "sku": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_price": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "price_min": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "price_max": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
           }
         },
         "allOf": [
