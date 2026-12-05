@@ -1660,7 +1660,7 @@ document.addEventListener('DOMContentLoaded',function(){
    const curatedPicks=curated.filter(p=>p.image&&p.url&&p.category!=='shelter').slice(0,2);
    const tentPick=curated.find(p=>p.featured&&p.image&&p.url);
    const utvPicks=utv.filter(p=>p.image&&p.url).slice(0,2);
-   const boatPicks=boats.filter(p=>p.image&&p.url).slice(0,4);
+   const boatPicks=boats.filter(p=>p.image&&p.url).slice(0,3);
    const picks=[...boatPicks,...utvPicks,...curatedPicks,...(tentPick?[tentPick]:[])];
    const seen=new Set();
    const unique=picks.filter(p=>{const key=p.url;if(!key||seen.has(key))return false;seen.add(key);return true;}).slice(0,8);
@@ -1668,6 +1668,7 @@ document.addEventListener('DOMContentLoaded',function(){
    root.innerHTML=unique.map(card).join('');
   }catch(error){console.warn('FRONTERA featured shelf could not load:',error);root.innerHTML='<div class="featured-loading">Featured products are temporarily unavailable. The full catalog is still below.</div>';}
  }
+ const campSpot=document.querySelector('[data-feature-category]');if(campSpot)campSpot.addEventListener('click',()=>{setTimeout(()=>{const button=document.querySelector('#discovery-shortcuts [data-category="shelter"]');if(button)button.click();},250);});
  load();
 })();
 </script>
