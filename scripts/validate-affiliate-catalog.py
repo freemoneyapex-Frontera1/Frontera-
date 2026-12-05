@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fail closed if a FRONTERA shopping listing lacks an approved tracked destination."""
+import gzip
 import json
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
@@ -14,10 +15,16 @@ def is_valid_awin(url, merchant):
     parsed = urlparse(url)
     params = parse_qs(parsed.query)
     tracking = merchant.get("tracking", {})
+    if parsed.netloc.lower() != tracking.get("domain", "").lower() or parsed.path != tracking.get("path"):
+        return False
+    if parsed.path == "/pclick.php":
+        return (
+            params.get("a", [None])[0] == tracking.get("publisher_parameter", "").split("=", 1)[-1]
+            and params.get("m", [None])[0] == tracking.get("advertiser_parameter", "").split("=", 1)[-1]
+            and bool(params.get("p", [None])[0])
+        )
     return (
-        parsed.netloc.lower() == tracking.get("domain", "").lower()
-        and parsed.path == tracking.get("path")
-        and params.get("awinaffid", [None])[0] == tracking.get("publisher_parameter", "").split("=", 1)[-1]
+        params.get("awinaffid", [None])[0] == tracking.get("publisher_parameter", "").split("=", 1)[-1]
         and params.get("awinmid", [None])[0] == tracking.get("advertiser_parameter", "").split("=", 1)[-1]
     )
 
@@ -49,6 +56,34 @@ for index, record in enumerate(feed, 1):
         continue
     if not is_valid_awin(record[2], topoak):
         errors.append(f"TopOak feed record #{index} ({record[0]}): unverified Awin tracking URL")
+
+
+boats_path = ROOT / "data/partner-feeds/boats-group.json.gz"
+if boats_path.exists():
+    boats_merchant = merchants.get("boats-group", {})
+    if boats_merchant.get("status") != "approved" or not boats_merchant.get("product_tracking_ready"):
+        errors.append("Boats Group feed: merchant is not approved for product-level listings")
+    try:
+        with gzip.open(boats_path, "rt", encoding="utf-8") as handle:
+            boats_payload = json.load(handle)
+        boats_products = boats_payload.get("products", [])
+        if not isinstance(boats_products, list) or not boats_products:
+            errors.append("Boats Group feed: compressed catalog is empty or malformed")
+        else:
+            for index, product in enumerate(boats_products, 1):
+                label = product.get("name", f"Boats Group product #{index}")
+                if (product.get("merchant_id") != "boats-group"
+                        or product.get("affiliate_status") != "approved"
+                        or product.get("tracking_verified") is not True
+                        or product.get("commission_program") != "Awin 124170"
+                        or product.get("category") != "marine"):
+                    errors.append(f"{label}: invalid Boats Group affiliate metadata")
+                    continue
+                if not is_valid_awin(product.get("url"), boats_merchant):
+                    errors.append(f"{label}: Awin pclick URL does not match FRONTERA publisher and advertiser IDs")
+    except Exception as exc:
+        errors.append(f"Boats Group compressed feed could not be validated: {exc}")
+
 
 if errors:
     print("AFFILIATE CATALOG VALIDATION FAILED:")
