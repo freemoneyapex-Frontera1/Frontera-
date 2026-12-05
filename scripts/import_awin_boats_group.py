@@ -142,7 +142,7 @@ def main():
         "feed": "./data/partner-feeds/boats-group.json.gz",
         "lazy": True,
         "categories": ["marine"],
-        "search_terms": ["boat", "boats", "motor boat", "motorboats", "yacht", "yachts", "sailboat", "sailboats", "personal watercraft", "pwc", "jet ski", "watercraft"]
+        "search_terms": ["boat", "boats", "motor boat", "motorboats", "yacht", "yachts", "sailboat", "sailboats", "personal watercraft", "pwc", "jet ski", "waverunner", "fishing boat", "pontoon", "center console", "bass boat", "cruiser", "watercraft"]
     }
     partners[:] = [partner for partner in partners if partner.get("brand") != "Boats Group"]
     partners.append(entry)
