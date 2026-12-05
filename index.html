@@ -95,6 +95,7 @@ footer{background:var(--ink);color:#e7e2d7;padding:48px 25px 25px}.foot-inner{ma
 .product-price{font:600 24px Oswald;margin-top:auto;padding-top:8px}
 .product-availability,.product-updated{font-size:9px;color:var(--muted);margin-top:4px}
 .product-buy{display:block;text-align:center;background:var(--rust);color:white;padding:12px;margin-top:14px;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.product-load-more{grid-column:1/-1;justify-self:center;min-width:min(100%,320px);margin:8px auto 18px;padding:14px 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.product-load-more:hover{background:var(--rust);border-color:var(--rust)}
 .product-empty{grid-column:1/-1;background:var(--sand);padding:35px;border-left:4px solid var(--rust)}
 .product-empty strong{font:600 24px Oswald;text-transform:uppercase}
 .product-empty p{max-width:650px;color:#686b61;font-size:13px;line-height:1.8;margin-bottom:0}
@@ -1020,8 +1021,11 @@ async function loadFronteraCatalog(){
  const key=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const seen=new Set(),merged=[];
  for(const product of [...base,...extras]){
-  const id=key(product.name);
-  if(!id||seen.has(id))continue;
+  const merchant=key(product.merchant_id||product.brand);
+  const sku=key(product.merchant_product_id||product.sku||product.aw_product_id||product.id);
+  const url=String(product.url||'').split('#')[0].trim().toLowerCase();
+  const id=merchant+'|'+(sku?'sku:'+sku:(url?'url:'+url:key(product.name)));
+  if(!merchant||!id||seen.has(id))continue;
   seen.add(id);merged.push(product);
  }
  return merged;
@@ -1051,8 +1055,13 @@ async function loadFronteraProducts(){
  const money=value=>{if(value===null||value===undefined||value==='')return 'See retailer for price';const number=Number(value);return Number.isFinite(number)?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(number):'See retailer for price';};
   const categoryLabels={shelter:'Shelter & tents',sleep:'Sleep systems',apparel:'Apparel',footwear:'Footwear',cook:'Camp kitchen',water:'Water & filtration',trail:'Packs & trail',light:'Lighting',power:'Power & electronics',navigation:'Navigation',safety:'Safety & first aid',offroad:'Off-road & recovery',vehicles:'Vehicle systems & fitment',storage:'Storage',marine:'Marine & paddling',fishing:'Fishing',food:'Camp food',other:'Other gear'};
   function renderInventoryMix(){const counts=products.reduce((acc,p)=>{const key=p.category||'other';acc[key]=(acc[key]||0)+1;return acc;},{});const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]);mix.innerHTML='<span><b>'+products.length+'</b> total listings</span>'+entries.map(([key,n])=>'<span>'+escapeHTML(categoryLabels[key]||key)+' <b>'+n+'</b></span>').join('');shortcuts.forEach(button=>{const key=button.dataset.category;if(!key)return;const n=counts[key]||0;const label=button.dataset.label||button.textContent.replace(/\s+\d+$/,'').trim();button.dataset.label=label;button.innerHTML=escapeHTML(label)+' <small>'+n+'</small>';button.disabled=n===0;});}
+ let currentPage=1;
+ const pageSize=24;
+ let previousFilterKey='';
  function render(){
   const term=query.value.trim().toLowerCase(),selectedCategory=category.value,selectedSubcategory=document.getElementById('product-subcategory')?.value||'';
+  const filterKey=[term,selectedCategory,selectedSubcategory,sort.value,recommendationLabel].join('|');
+  if(filterKey!==previousFilterKey){currentPage=1;previousFilterKey=filterKey;}
   if(!products.length){
    count.textContent='No partner products published yet';
    grid.innerHTML='<div class="product-empty"><strong>Good gear is on the way.</strong><p>We are building direct relationships with outdoor brands and setting up approved product feeds. We will publish real products with verified seller links—not placeholder listings or made-up prices. In the meantime, our field guide can help you plan your kit.</p><div class="product-empty-actions"><a href="#product-finder">Explore the gear guide ↗</a><a class="secondary" href="#field-notes">Read field notes ↗</a><a class="secondary" href="#partners">Become a brand partner ↗</a></div></div>';
@@ -1066,14 +1075,17 @@ async function loadFronteraProducts(){
   if(sort.value==='newest')matches.sort((a,b)=>String(b.updated_at||'').localeCompare(String(a.updated_at||'')));
   count.textContent=matches.length+' of '+products.length+' product'+(products.length===1?'':'s')+' shown'+(recommendationLabel?' · matched to '+recommendationLabel:'');
   if(!matches.length){grid.innerHTML='<div class="product-empty"><strong>'+(recommendationLabel?'We are still building this collection.':'No products match those filters.')+'</strong><p>'+(recommendationLabel?'There are no live partner listings in the recommended categories for '+escapeHTML(recommendationLabel)+' yet. We will not fill this space with unrelated products. Browse the full catalog or check back as new partners join.':'Try another search or clear your filters to see the full collection.')+'</p><div class="product-empty-actions"><a href="#" id="empty-clear">Show all gear ↺</a></div></div>';document.getElementById('empty-clear').addEventListener('click',event=>{event.preventDefault();resetFilters();});return;}
-  grid.innerHTML=matches.map(product=>{
+  const visibleMatches=matches.slice(0,currentPage*pageSize);
+  grid.innerHTML=visibleMatches.map(product=>{
    const link=safeLink(product.url),image=safeLink(product.image),brand=escapeHTML(product.brand||'Outdoor brand'),name=escapeHTML(product.name||'Product'),description=escapeHTML(product.description||'Product details from the participating seller.'),availability=escapeHTML(product.availability||'Check seller for availability');
    const price=money(product.price),date=product.updated_at?new Date(product.updated_at).toLocaleDateString():'Not yet verified',categoryLabel=categoryLabels[product.category]||'Outdoor gear';
    const imageMarkup=image!=='#'?'<img loading="lazy" src="'+escapeHTML(image)+'" alt="'+name+'">':'<div class="product-image-placeholder" role="img" aria-label="Product image not provided"><span>FRONTERA / FIELD GEAR</span></div>';
    return '<article class="product-card">'+imageMarkup+'<div class="product-card-body"><span class="product-category-badge">'+escapeHTML(categoryLabel)+'</span><span class="product-brand">'+brand+'</span><h3>'+name+'</h3><p>'+description+'</p><div class="product-price">'+escapeHTML(price)+'</div><div class="product-availability">'+availability+'</div><div class="product-updated">Price data updated: '+escapeHTML(date)+'</div><div class="product-card-actions"><button class="product-details" type="button" data-product-index="'+products.indexOf(product)+'" aria-label="Quick view '+name+'">Quick view</button><button class="product-compare-toggle" type="button" data-compare-index="'+products.indexOf(product)+'" aria-pressed="'+(compareSelection.has(product)?'true':'false')+'"><span aria-hidden="true">'+(compareSelection.has(product)?'✓':'＋')+'</span> Compare</button><a class="product-buy" href="'+link+'" target="_blank" rel="sponsored nofollow noopener"'+(link==='#'?' aria-disabled="true"':'')+'>Visit retailer ↗</a></div></div></article>';
-  }).join('');
+  }).join('')+(visibleMatches.length<matches.length?'<button class="product-load-more" id="product-load-more" type="button">Load more products · '+(matches.length-visibleMatches.length)+' remaining ↗</button>':'');
  }
  grid.addEventListener('click',event=>{
+  const moreButton=event.target.closest('#product-load-more');
+  if(moreButton){currentPage++;render();return;}
   const compareButton=event.target.closest('.product-compare-toggle');
   if(compareButton){const product=products[Number(compareButton.dataset.compareIndex)];if(!product)return;if(compareSelection.has(product)){compareSelection.delete(product);}else if(compareSelection.size>=3){compareStatus.textContent='You can compare up to 3 products at a time. Remove one to add another.';return;}else{compareSelection.add(product);}syncCompareUI();if(compareSelection.size===3){compareHint.textContent='All 3 products selected. Tap “Compare 3 now” for your buying breakdown.';compareOpen.focus({preventScroll:true});compareTray.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});}return;}
   const button=event.target.closest('.product-details');if(!button)return;
