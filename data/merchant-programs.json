@@ -30,17 +30,20 @@
       "status": "approved",
       "network": "Direct affiliate",
       "affiliate_id": "112",
-      "product_tracking_ready": false,
+      "product_tracking_ready": true,
       "feed": {
-        "status": "requested-not-received",
-        "format": null,
-        "catalog_path": null
+        "status": "merchant-catalog-normalized",
+        "format": "Merchant-supplied JSON snapshot",
+        "catalog_path": "data/partner-feeds/utvforge.json",
+        "last_known_snapshot": "2026-11-30"
       },
       "tracking": {
-        "url": "https://utvforge.com/?ref=112",
-        "scope": "sitewide affiliate landing link; product-level deep links not yet verified"
+        "domain": "utvforge.com",
+        "path_prefix": "/",
+        "publisher_parameter": "ref=112",
+        "scope": "Merchant-supplied product-level referral URLs; every normalized listing is checked for the ref=112 parameter."
       },
-      "notes": "Approved affiliate relationship and tracked general landing page. Do not publish individual product cards until approved catalog/feed and product-level tracking are received and tested."
+      "notes": "Approved direct affiliate relationship. The 24 merchant-supplied product listings were normalized into the shared catalog. Product URLs were checked for HTTPS, utvforge.com host, and the merchant-supplied ref=112 referral parameter."
     },
     {
       "id": "boats-group",
