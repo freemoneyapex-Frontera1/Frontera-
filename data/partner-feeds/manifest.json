@@ -32,6 +32,34 @@
         "roof scoop",
         "shifter"
       ]
+    },
+    {
+      "brand": "Boats Group",
+      "feed": "./data/partner-feeds/boats-group.json.gz",
+      "lazy": true,
+      "categories": [
+        "marine"
+      ],
+      "search_terms": [
+        "boat",
+        "boats",
+        "motor boat",
+        "motorboats",
+        "yacht",
+        "yachts",
+        "sailboat",
+        "sailboats",
+        "personal watercraft",
+        "pwc",
+        "jet ski",
+        "waverunner",
+        "fishing boat",
+        "pontoon",
+        "center console",
+        "bass boat",
+        "cruiser",
+        "watercraft"
+      ]
     }
   ]
-}
+}\n
