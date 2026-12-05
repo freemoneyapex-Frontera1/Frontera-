@@ -56,6 +56,6 @@ Allowed categories: `shelter`, `sleep`, `apparel`, `footwear`, `cook`, `water`, 
 
 The storefront publishes a product only when it has a product name, HTTPS affiliate tracking URL, approved affiliate status, verified tracking, merchant ID, and commission-program identifier. Records missing any of these fields are rejected. The automated catalog refresh enforces the same requirements before publishing. A failed or unavailable partner feed is isolated: it must not prevent TopOak or other partner feeds from loading.
 
-Manifest example: `{ "partners": [{ "brand": "Merchant brand", "feed": "./data/partner-feeds/merchant-name.json.gz", "lazy": true, "categories": ["marine"], "search_terms": ["boat", "yacht"] }] }`. Gzip feeds are decompressed in the browser when first requested. Keep large catalogs out of the initial homepage download.
+The Boats Group importer is `scripts/import_awin_boats_group.py`; it reads the private `AWIN_BOATSGROUP_FEED_URL` GitHub Actions secret, validates Awin publisher/advertiser tracking, writes a compressed catalog, and registers it in the manifest only after a successful import. Do not commit the private feed URL or API key to the public repository.
 
 Do not add a merchant until its affiliate relationship and tracking links are approved. Do not invent prices, availability, product specifications, or images. Refresh prices and availability according to the merchant/network feed terms.
