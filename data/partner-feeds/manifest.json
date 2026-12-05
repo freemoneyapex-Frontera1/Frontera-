@@ -5,7 +5,7 @@
       "brand": "UTVForge",
       "product_count": 24,
       "feed": "./data/partner-feeds/utvforge.json",
-      "lazy": true,
+      "lazy": false,
       "categories": [
         "offroad",
         "vehicles",
@@ -62,7 +62,8 @@
         "bass boat",
         "cruiser",
         "watercraft"
-      ]
+      ],
+      "featured_count": 8
     }
   ]
 }
