@@ -3,6 +3,7 @@
   "partners": [
     {
       "brand": "UTVForge",
+      "product_count": 24,
       "feed": "./data/partner-feeds/utvforge.json",
       "lazy": true,
       "categories": [
@@ -35,6 +36,7 @@
     },
     {
       "brand": "Boats Group",
+      "product_count": 98808,
       "feed": "./data/partner-feeds/boats-group.json.gz",
       "lazy": true,
       "categories": [
@@ -62,4 +64,4 @@
       ]
     }
   ]
-}\n
+}
