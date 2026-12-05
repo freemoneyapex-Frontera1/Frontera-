@@ -134,6 +134,21 @@ def main():
         if os.path.exists(temp_name):
             os.unlink(temp_name)
 
+    manifest_path = ROOT / "data" / "partner-feeds" / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"version": 1, "partners": []}
+    partners = manifest.setdefault("partners", [])
+    entry = {
+        "brand": "Boats Group",
+        "feed": "./data/partner-feeds/boats-group.json.gz",
+        "lazy": True,
+        "categories": ["marine"],
+        "search_terms": ["boat", "boats", "motor boat", "motorboats", "yacht", "yachts", "sailboat", "sailboats", "personal watercraft", "pwc", "jet ski", "watercraft"]
+    }
+    partners[:] = [partner for partner in partners if partner.get("brand") != "Boats Group"]
+    partners.append(entry)
+    manifest["version"] = max(2, int(manifest.get("version", 1)))
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+
     size_mb = OUTPUT.stat().st_size / (1024 * 1024)
     print(f"Imported {len(products):,} Boats Group listings; skipped {skipped:,} non-matching or duplicate rows.")
     print(f"Compressed catalog size: {size_mb:.2f} MiB. Invalid tracking rows: {invalid_tracking}.")
