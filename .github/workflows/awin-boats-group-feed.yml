@@ -33,11 +33,11 @@ jobs:
       - name: Validate all commission links
         run: python scripts/validate-affiliate-catalog.py
 
-      - name: Commit refreshed lazy-load catalog
+      - name: Commit refreshed full catalog and homepage spotlights
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/partner-feeds/boats-group.json.gz data/partner-feeds/manifest.json
+          git add data/partner-feeds/boats-group.json.gz data/partner-feeds/boats-group-featured.json data/partner-feeds/manifest.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh Boats Group affiliate inventory"
             git push
