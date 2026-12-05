@@ -51,7 +51,7 @@
       "publisher_id": "3168539",
       "product_tracking_ready": true,
       "feed": {
-        "status": "active-imported",
+        "status": "active-awaiting-secure-import",
         "format": "Awin CSV gzip",
         "catalog_path": "data/partner-feeds/boats-group.json.gz",
         "last_known_snapshot": "2026-12-04"
@@ -62,7 +62,7 @@
         "publisher_parameter": "a=3168539",
         "advertiser_parameter": "m=124170"
       },
-      "notes": "Approved Awin advertiser with an active product feed. The importer validates each product deep link for FRONTERA publisher ID 3168539 and advertiser ID 124170 before publishing."
+      "notes": "Approved Awin advertiser with an active product feed. Uploaded feed deep links were validated against FRONTERA publisher ID 3168539 and advertiser ID 124170. Public catalog publication will begin after the private GitHub Actions feed URL is configured."
     }
   ],
   "publishing_rule": "A product may appear in the shopping catalog only when its merchant is approved, product_tracking_ready is true, its unique tracked destination is present and validated, and any required feed/content-use permission is confirmed. Do not publish unmonetized shopping listings. Independent and official discovery resources are separate from the shopping catalog."
