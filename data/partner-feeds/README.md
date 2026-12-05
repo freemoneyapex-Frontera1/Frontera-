@@ -10,21 +10,17 @@ This folder contains normalized product feeds from approved merchant partners.
 4. Add an entry to `manifest.json` with the exact public brand name and the relative feed path. For a large catalog, also set `lazy: true`, list its `categories`, and provide matching `search_terms`.
 5. Test the feed and product links before publishing. Large catalogs should be stored as gzip-compressed JSON (`.json.gz`) and registered as lazy feeds so they load only when a matching category or search is selected.
 
+Feed file example:
+
 ```json
 {
-  "brand": "Merchant brand",
-  "feed": "./data/partner-feeds/merchant-name.json.gz",
-  "lazy": true,
-  "categories": ["marine"],
-  "search_terms": ["boat", "yacht", "sailboat", "watercraft"],
   "updated_at": "YYYY-MM-DD",
   "products": [
     {
       "name": "Product name",
       "brand": "Merchant brand",
       "description": "Accurate merchant-supplied product description",
-      "category": "offroad",
-      "subcategory": "ATV accessories",
+      "category": "marine",
       "url": "https://approved-affiliate-tracking-link",
       "price": 123.45,
       "image": "https://merchant-image-url",
@@ -38,6 +34,23 @@ This folder contains normalized product feeds from approved merchant partners.
   ]
 }
 ```
+
+Manifest example for a large catalog:
+
+```json
+{
+  "partners": [
+    {
+      "brand": "Merchant brand",
+      "feed": "./data/partner-feeds/merchant-name.json.gz",
+      "lazy": true,
+      "categories": ["marine"],
+      "search_terms": ["boat", "yacht", "sailboat", "watercraft"]
+    }
+  ]
+}
+```
+
 
 Allowed categories: `shelter`, `sleep`, `apparel`, `footwear`, `cook`, `water`, `trail`, `light`, `power`, `navigation`, `safety`, `offroad`, `vehicles`, `storage`, `marine`, `fishing`, `food`, `other`.
 
