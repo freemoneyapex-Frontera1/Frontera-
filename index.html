@@ -653,6 +653,32 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
 @media(max-width:380px){.adventure-picker-grid{grid-template-columns:1fr}.adventure-choice{min-height:190px}}
 @media(prefers-reduced-motion:reduce){.adventure-choice-photo{transition:none}}
 
+
+/* FRONTERA featured-products showcase */
+.featured-showcase{padding:48px 0 54px;background:#f0ebdf;border-top:1px solid #ddd4c4;border-bottom:1px solid #ddd4c4}
+.featured-showcase-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.featured-showcase-head h2{font:600 clamp(30px,4vw,44px)/1 Oswald,sans-serif;text-transform:uppercase;margin:7px 0 0;color:#20291f}
+.featured-showcase-head p{max-width:410px;color:#656b60;font-size:13px;line-height:1.65;margin:0}
+.featured-spotlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:20px}
+.featured-spotlight{position:relative;min-height:190px;overflow:hidden;color:white;background:#26382c;display:flex;align-items:end;padding:18px;text-decoration:none;border-radius:3px;isolation:isolate}
+.featured-spotlight:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,20,14,.88),rgba(9,20,14,.04) 82%),var(--spotlight-image) center/cover;z-index:-2;transition:transform .35s}
+.featured-spotlight:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,20,14,.18),transparent);z-index:-1}
+.featured-spotlight:hover:before{transform:scale(1.04)}
+.featured-spotlight small{display:block;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#f0c88e;font-weight:800;margin-bottom:7px}
+.featured-spotlight strong{display:block;font:600 27px/1.05 Oswald,sans-serif;text-transform:uppercase;max-width:280px}
+.featured-spotlight span{display:block;font-size:11px;margin-top:8px;color:#f4eee4}
+.featured-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.featured-product{background:#fff;border:1px solid #ddd5c7;min-width:0;display:flex;flex-direction:column;text-decoration:none;color:#20291f;transition:transform .2s,box-shadow .2s}
+.featured-product:hover{transform:translateY(-3px);box-shadow:0 10px 24px #20291f18}
+.featured-product img{width:100%;height:170px;object-fit:cover;background:#e8e1d5}
+.featured-product-copy{padding:13px;display:flex;flex-direction:column;flex:1}
+.featured-product-copy small{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#8d5737;font-weight:800}
+.featured-product-copy strong{font:600 19px/1.12 Oswald,sans-serif;text-transform:uppercase;margin:7px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.2em}
+.featured-product-copy span{font-size:13px;color:#60665c;margin-top:auto;padding-top:8px}
+.featured-product-cta{display:block;margin-top:10px;background:#26382c;color:white;text-align:center;padding:10px;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.featured-loading{grid-column:1/-1;padding:22px;background:#fff;color:#687064;font-size:12px}
+@media(max-width:850px){.featured-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-spotlight{min-height:165px}}
+@media(max-width:560px){.featured-showcase{padding:36px 0}.featured-showcase-head{display:block}.featured-showcase-head p{margin-top:10px}.featured-spotlights{grid-template-columns:1fr 1fr;gap:8px}.featured-spotlight{min-height:145px;padding:12px}.featured-spotlight:last-child{grid-column:1/-1}.featured-spotlight strong{font-size:22px}.featured-product-grid{grid-template-columns:1fr 1fr;gap:8px}.featured-product img{height:125px}.featured-product-copy{padding:10px}.featured-product-copy strong{font-size:16px}.featured-product-copy span{font-size:11px}}
 </style>
 <style id="frontera-discovery-platform">
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -757,6 +783,18 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
  </div>
 </section>
 <main id="main-content" tabindex="-1">
+<section class="featured-showcase" id="featured-products" aria-labelledby="featured-products-title">
+ <div class="wrap">
+  <div class="featured-showcase-head"><div><div class="eyebrow">FRONTERA / FEATURED FINDS</div><h2 id="featured-products-title">More than one kind of adventure.</h2></div><p>Take a look around. Discover machines, boats and outdoor gear you might not have come here looking for—but might be glad you found.</p></div>
+  <div class="featured-spotlights">
+   <a class="featured-spotlight" href="./categories/fishing-marine.html" style="--spotlight-image:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85')"><div><small>98,808 marine listings imported</small><strong>Boats & watercraft</strong><span>Explore what's waiting on the water ↗</span></div></a>
+   <a class="featured-spotlight" href="./categories/off-road.html" style="--spotlight-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85')"><div><small>Built for the backcountry</small><strong>Off-road & UTV</strong><span>Machines, upgrades and recovery ↗</span></div></a>
+   <a class="featured-spotlight" href="#product-finder" data-feature-category="shelter"><div><small>Camp beyond the ordinary</small><strong>Camp & overland</strong><span>Make the outdoors your basecamp ↗</span></div></a>
+  </div>
+  <div class="featured-product-grid" id="featured-product-grid"><div class="featured-loading">Loading featured products from our approved partner catalogs…</div></div>
+ </div>
+</section>
+
 <section class="wrap intro"><div><div class="eyebrow">A destination for everything outdoors</div><h2>Come as you are.<br>Find your outside.</h2><p>FRONTERA brings outdoor gear, destinations, experiences, camp cooking, and practical field knowledge together in one place. Whether you already know the trail by heart or you are still figuring out where to begin, there is room for you here.</p></div><div class="intro-card"><strong>There is no one way to be outdoors.</strong><p>Some people chase high peaks. Others follow the water, take the long way home, cook over a fire, or simply find a quiet place to breathe. We are here for all of it.</p></div></section>
 <section class="welcome-outdoors" id="welcome-outdoors" aria-labelledby="welcome-title"><div class="wrap"><div class="welcome-heading"><div><div class="eyebrow">One big outdoors. A million ways to enjoy it.</div><h2 id="welcome-title">Your kind of outside<br>belongs here.</h2></div><p>Big skies, quiet water, winding trails, open roads, and meals that taste better outside. Start with what you love—or discover something new.</p></div><div class="welcome-photo-grid"><a class="welcome-photo welcome-photo-wide" href="./destinations/arizona.html" style="--welcome-photo:url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85')"><span class="welcome-photo-label">01 / OPEN COUNTRY</span><strong>Find your wide-open</strong><span class="welcome-photo-link">Explore the desert ↗</span></a><a class="welcome-photo" href="./categories/fishing-marine.html" style="--welcome-photo:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85')"><span class="welcome-photo-label">02 / BY THE WATER</span><strong>Follow the water</strong><span class="welcome-photo-link">Fishing & marine ↗</span></a><a class="welcome-photo" href="./explore/" style="--welcome-photo:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85')"><span class="welcome-photo-label">03 / HIGHER GROUND</span><strong>Take the trail</strong><span class="welcome-photo-link">Explore USA ↗</span></a><a class="welcome-photo" href="./experiences/" style="--welcome-photo:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85')"><span class="welcome-photo-label">04 / UNDER THE CANOPY</span><strong>Find your quiet</strong><span class="welcome-photo-link">Discover experiences ↗</span></a></div><div class="welcome-community"><div class="welcome-community-photo" role="img" aria-label="Friends sharing a peaceful outdoor campsite"></div><div class="welcome-community-copy"><div class="eyebrow">The outdoors brings us together</div><h3>There is always room around the campfire.</h3><p>We believe the best part of getting outside is what it opens up: new places, shared knowledge, good people, and stories worth telling. FRONTERA is growing to help people discover outdoor groups, local guides, clubs, and ways to get involved—wherever they call home.</p><a class="text-link" href="./experiences/">Explore outdoor experiences & opportunities ↗</a></div></div></div></section>
 
@@ -1599,6 +1637,38 @@ document.addEventListener('DOMContentLoaded',function(){
     }
   }
   window.setTimeout(()=>{const grid=document.getElementById('product-grid');if(grid&&!grid.querySelector('.product-card'))recover();},2200);
+})();
+</script>
+
+<script>
+/* Homepage merchandising: a small cross-category sample, independent of the full catalog filters. */
+(function(){
+ const root=document.getElementById('featured-product-grid');
+ if(!root)return;
+ const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const safe=value=>{try{const u=new URL(value,location.href);return u.protocol==='https:'?u.href:'#';}catch{return '#';}};
+ const price=value=>{const n=Number(value);return Number.isFinite(n)&&n>0?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n):'See retailer for price';};
+ const card=p=>{const image=safe(p.image),url=safe(p.url);if(url==='#')return '';return '<a class="featured-product" href="'+esc(url)+'" target="_blank" rel="sponsored nofollow noopener">'+(image!=='#'?'<img loading="lazy" src="'+esc(image)+'" alt="'+esc(p.name)+'">':'<div class="featured-loading">FRONTERA FEATURED</div>')+'<div class="featured-product-copy"><small>'+esc(p.brand||'Outdoor brand')+' · '+esc(p.category_label||p.category||'Outdoor gear')+'</small><strong>'+esc(p.name||'Featured product')+'</strong><span>'+esc(p.display_price||price(p.price))+'</span><span class="featured-product-cta">View at retailer ↗</span></div></a>';};
+ async function load(){
+  try{
+   const urls=['./data/products.json','./data/partner-feeds/utvforge.json','./data/partner-feeds/boats-group-featured.json'];
+   const responses=await Promise.all(urls.map(url=>fetch(url,{cache:'no-store'}).catch(()=>null)));
+   const parsed=await Promise.all(responses.map(async r=>r&&r.ok?r.json():null));
+   const curated=parsed[0]&&Array.isArray(parsed[0].products)?parsed[0].products:[];
+   const utv=parsed[1]&&Array.isArray(parsed[1].products)?parsed[1].products:[];
+   const boats=parsed[2]&&Array.isArray(parsed[2].products)?parsed[2].products:[];
+   const curatedPicks=curated.filter(p=>p.image&&p.url&&p.category!=='shelter').slice(0,2);
+   const tentPick=curated.find(p=>p.featured&&p.image&&p.url);
+   const utvPicks=utv.filter(p=>p.image&&p.url).slice(0,2);
+   const boatPicks=boats.filter(p=>p.image&&p.url).slice(0,4);
+   const picks=[...boatPicks,...utvPicks,...curatedPicks,...(tentPick?[tentPick]:[])];
+   const seen=new Set();
+   const unique=picks.filter(p=>{const key=p.url;if(!key||seen.has(key))return false;seen.add(key);return true;}).slice(0,8);
+   if(!unique.length){root.innerHTML='<div class="featured-loading">Our featured collections are being refreshed. Explore the categories above while new products arrive.</div>';return;}
+   root.innerHTML=unique.map(card).join('');
+  }catch(error){console.warn('FRONTERA featured shelf could not load:',error);root.innerHTML='<div class="featured-loading">Featured products are temporarily unavailable. The full catalog is still below.</div>';}
+ }
+ load();
 })();
 </script>
 
