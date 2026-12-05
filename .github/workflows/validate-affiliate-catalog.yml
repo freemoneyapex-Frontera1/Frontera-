@@ -56,6 +56,19 @@ jobs:
               if expected is not None and len(records) != expected:
                   raise SystemExit(f"{partner.get('brand')}: manifest says {expected} products, found {len(records)}.")
               print(f"{partner.get('brand')}: {len(records):,} products verified.")
+              featured_feed = partner.get("featured_feed")
+              if featured_feed:
+                  featured_path = Path(featured_feed.removeprefix("./"))
+                  if not featured_path.is_file():
+                      raise SystemExit(f"{partner.get('brand')}: homepage featured feed is missing.")
+                  featured_payload = json.loads(featured_path.read_text(encoding="utf-8"))
+                  featured_records = featured_payload.get("products", [])
+                  if not isinstance(featured_records, list) or not (1 <= len(featured_records) <= 12):
+                      raise SystemExit(f"{partner.get('brand')}: homepage featured feed must contain 1–12 products.")
+                  full_urls = {item.get("url") for item in records if isinstance(item, dict)}
+                  if any(item.get("url") not in full_urls for item in featured_records):
+                      raise SystemExit(f"{partner.get('brand')}: homepage featured items must come from the full approved feed.")
+                  print(f"{partner.get('brand')}: {len(featured_records)} homepage spotlights verified.")
           PY
       - name: Validate commission-ready product records
         run: |
