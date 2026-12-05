@@ -783,6 +783,785 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
  </div>
 </section>
 <main id="main-content" tabindex="-1">
+<section class="wrap product-finder" id="product-finder">
+  <div class="section-head"><div><div class="eyebrow">The FRONTERA product index</div><h2>Find it. Compare it. Get outside.</h2></div><p>Search participating outdoor brands and retailers by product, category, or useful features. Explore live partner listings with retailer-supplied prices, images, and availability—then confirm final details with the seller.</p></div>
+  <div class="finder-bar"><input id="product-search" type="search" placeholder="Try “camp stove”, “water filter”, or a brand…" aria-label="Search products"><select id="product-category" aria-label="Filter by category"><option value="">All categories</option><option value="shelter">Shelter & tents</option><option value="sleep">Sleep systems</option><option value="apparel">Apparel</option><option value="footwear">Footwear</option><option value="cook">Camp kitchen</option><option value="water">Water & filtration</option><option value="trail">Packs & trail</option><option value="light">Lighting</option><option value="power">Power & electronics</option><option value="navigation">Navigation</option><option value="safety">Safety & first aid</option><option value="offroad">Off-road driving & recovery</option><option value="vehicles">Vehicle systems & fitment</option><option value="storage">Storage</option><option value="marine">Marine & paddling</option><option value="fishing">Fishing</option><option value="food">Camp food</option><option value="other">Other outdoor gear</option></select><select id="product-subcategory" aria-label="Filter by off-road gear type" hidden><option value="">All gear types</option><optgroup label="Off-road driving & recovery"><option>All-terrain tires</option><option>Mud-terrain tires</option><option>Off-road wheels</option><option>Suspension and lift kits</option><option>Bull bars and front bumpers</option><option>Skid plates and underbody armor</option><option>Winches and winch accessories</option><option>Recovery straps and kinetic ropes</option><option>Recovery shackles and connectors</option><option>Traction and recovery boards</option><option>Tire deflators and pressure gauges</option><option>Portable air compressors</option><option>On-board air systems</option><option>Tire repair kits</option><option>Jump starters and battery boosters</option><option>Off-road lighting</option><option>Vehicle jacks and lifting equipment</option></optgroup></select></div>
+  <div class="environment-recommendation" id="environment-recommendation" hidden aria-live="polite"><div><span class="eyebrow">FRONTERA trip match</span><strong id="environment-recommendation-title"></strong><p id="environment-recommendation-copy"></p></div><button type="button" id="clear-environment-recommendation">Show all gear</button></div>
+   <div class="inventory-browse-head"><strong>Explore the inventory by gear type</strong><span>Counts update from the live partner catalog</span></div><div class="discovery-shortcuts" id="discovery-shortcuts" aria-label="Product categories"><button type="button" data-category="">All gear</button><button type="button" data-category="shelter">Shelter & tents</button><button type="button" data-category="sleep">Sleep systems</button><button type="button" data-category="cook">Camp kitchen</button><button type="button" data-category="trail">Packs & trail</button><button type="button" data-category="water">Water</button><button type="button" data-category="light">Lighting</button><button type="button" data-category="power">Power</button><button type="button" data-category="offroad">Off-road & recovery</button><button type="button" data-category="storage">Storage</button><button type="button" data-category="marine">Marine</button><button type="button" data-category="fishing">Fishing</button></div>
+  <div class="finder-tools"><label for="product-sort">Sort products</label><select id="product-sort"><option value="variety">Explore every gear category</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option><option value="newest">Recently updated</option></select><button class="finder-clear" id="clear-product-filters" type="button">Clear filters ↺</button></div>
+  <div class="product-meta"><span id="product-count" aria-live="polite">Loading live partner inventory…</span><span id="catalog-updated">Live retailer prices and availability may change. Confirm details with the seller.</span></div><div class="inventory-mix" id="inventory-mix" aria-live="polite"></div>
+  <div class="compare-tray" id="compare-tray" aria-live="polite"><div class="compare-tray-copy"><strong>Compare products <span id="compare-count">0 selected</span></strong><span id="compare-hint">Choose up to 3 products to compare side by side.</span></div><div class="compare-tray-actions"><button type="button" id="compare-clear">Clear</button><button type="button" class="primary" id="compare-open" disabled>Compare now</button></div></div><p class="compare-status" id="compare-status" role="status" aria-live="polite"></p>
+  <div class="product-grid" id="product-grid" aria-live="polite"><div class="product-empty"><strong>Loading live partner inventory…</strong><p>FRONTERA is connecting to current retailer catalogs. If the products do not appear, refresh the page or explore the field guide while we reconnect.</p><div class="product-empty-actions"><a href="#product-finder">Explore the gear guide ↗</a><a class="secondary" href="#partners">Partner with FRONTERA ↗</a></div></div></div>
+  <p class="price-note">Product information, prices, and availability will be sourced from participating brands or retailers and may change. Always confirm final details on the seller's website. FRONTERA may earn a commission from qualifying purchases at no extra cost to you.</p>
+</section>
+<section class="wrap catalog" id="gear"><div class="section-head"><div><div class="eyebrow">The FRONTERA field guide</div><h2>Build your outdoor kit</h2></div><p>Explore the gear categories that make a good trip safer, easier, and more comfortable.</p></div>
+<div class="search"><input id="search" type="search" placeholder="Search tents, stoves, packs, lanterns…" aria-label="Search the gear guide"><button type="button" aria-label="Search the gear guide">⌕</button></div>
+<div class="filters" role="group" aria-label="Filter gear guide by category"><button class="filter active" type="button" data-filter="all" aria-pressed="true">Everything</button><button class="filter" type="button" data-filter="shelter" aria-pressed="false">Shelter</button><button class="filter" type="button" data-filter="sleep" aria-pressed="false">Sleep</button><button class="filter" type="button" data-filter="cook" aria-pressed="false">Cooking</button><button class="filter" type="button" data-filter="light" aria-pressed="false">Lighting</button><button class="filter" type="button" data-filter="trail" aria-pressed="false">Trail & packs</button><button class="filter" type="button" data-filter="safety" aria-pressed="false">Safety</button></div><p class="filter-status" id="gear-filter-status" role="status" aria-live="polite">Showing all gear guide categories.</p>
+<div class="cards" id="cards">
+<article class="card" data-cat="shelter" data-search="tent shelter canopy tarp"><div class="card-photo" style="--photo:url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80')"><span class="tag">Shelter</span></div><div class="card-body"><small>Camp foundations</small><h3>Tents & shelters</h3><p>Compare sleeping capacity, season rating, weather protection, packed size, and setup before choosing.</p><a class="text-link" href="#product-finder">Browse available gear ↗</a></div></article>
+<article class="card" data-cat="sleep" data-search="sleeping bag pad mattress blanket"><div class="card-photo" style="--photo:url('https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=800&q=80')"><span class="tag">Sleep</span></div><div class="card-body"><small>Rest outside</small><h3>Sleeping systems</h3><p>Find the right warmth rating, insulation, sleeping pad, and comfort for the conditions.</p><a class="text-link" href="#product-finder">Browse available gear ↗</a></div></article>
+<article class="card" data-cat="cook" data-search="camp stove cookware cast iron cooking grill"><div class="card-photo" style="--photo:url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80')"><span class="tag">Camp kitchen</span></div><div class="card-body"><small>Cook out there</small><h3>Stoves & cookware</h3><p>Explore camp stoves, cast iron, nesting cookware, utensils, and outdoor prep tools.</p><a class="text-link" href="#camp-kitchen">Explore camp cooking ↗</a></div></article>
+<article class="card" data-cat="light" data-search="lantern headlamp flashlight power battery"><div class="card-photo" style="--photo:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80')"><span class="tag">Lighting</span></div><div class="card-body"><small>After dark</small><h3>Lanterns & power</h3><p>Compare hands-free lighting, campsite lanterns, batteries, and portable power options.</p><a class="text-link" href="#product-finder">Browse available gear ↗</a></div></article>
+<article class="card" data-cat="trail" data-search="backpack daypack hiking trekking storage"><div class="card-photo" style="--photo:url('https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80')"><span class="tag">Trail</span></div><div class="card-body"><small>Carry your world</small><h3>Packs & storage</h3><p>Dial in fit, capacity, organization, durability, and comfort for the miles ahead.</p><a class="text-link" href="#product-finder">Browse available gear ↗</a></div></article>
+<article class="card" data-cat="safety" data-search="first aid compass navigation water filter safety"><div class="card-photo" style="--photo:url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=80')"><span class="tag">Be prepared</span></div><div class="card-body"><small>Know before you go</small><h3>Safety & navigation</h3><p>Think first aid, maps, navigation tools, water treatment, and trip planning essentials.</p><a class="text-link" href="#product-finder">Browse available gear ↗</a></div></article>
+</div><div class="empty" id="empty">No matches. Try another search or category.</div>
+</section>
+<section class="connect-hub" id="connect" aria-labelledby="connect-title">
+ <div class="wrap">
+  <div class="connect-heading"><div><div class="eyebrow">The outdoor world, connected</div><h2 id="connect-title">Good adventures take a network.</h2></div><p>FRONTERA brings visitors and outdoor providers closer together—without pretending to own or operate the places and services we feature.</p></div>
+  <div class="connect-grid">
+   <a class="connect-card" href="./experiences/"><span class="connect-icon" aria-hidden="true">↗</span><strong>Guides, rentals & outings</strong><span>Find local operators, charters, tours and outdoor experiences.</span></a>
+   <a class="connect-card" href="./passes/"><span class="connect-icon" aria-hidden="true">⌖</span><strong>Public lands & access</strong><span>Follow official park, pass, permit and recreation resources.</span></a>
+   <a class="connect-card" href="./services/trail-rescue.html"><span class="connect-icon" aria-hidden="true">＋</span><strong>Independent trail resources</strong><span>Find useful services and volunteer resources, with clear limits.</span></a>
+  </div>
+  <div class="connect-business"><div><b>Do you help people get outside?</b><span>Guides, outfitters, rental operators, clubs and outdoor businesses can grow their reach with FRONTERA.</span></div><a class="btn" href="#partners">Connect your business ↗</a></div>
+ </div>
+</section>
+<section class="food" id="camp-kitchen"><div class="wrap food-grid"><div class="food-photo" role="img" aria-label="Fresh ingredients and a meal prepared outdoors"></div><div class="food-copy"><div class="eyebrow">FRONTERA FIELD KITCHEN</div><h2>Cook well.<br>Eat wild.</h2><p>A great day outside deserves a proper meal. Field Kitchen brings together the tools, ingredients, techniques, and inspiration for cooking beyond the backyard—from a simple trail breakfast to a full meal over the fire.</p><div class="food-links"><a class="food-link" href="#product-finder"><strong>Fire & heat</strong><span>Grills, camp stoves and fire-ready tools ↗</span></a><a class="food-link" href="#product-finder"><strong>Cookware & prep</strong><span>Cast iron, knives and camp-kitchen essentials ↗</span></a><a class="food-link" href="#field-notes"><strong>Spices & provisions</strong><span>Seasonings and ingredients worth packing ↗</span></a><a class="food-link" href="#field-notes"><strong>Recipes from the field</strong><span>Practical ideas for cooking outdoors ↗</span></a></div><a class="btn" href="#field-notes">Explore field notes</a></div></div></section>
+<section class="wrap fieldnotes" id="field-notes"><div class="section-head"><div><div class="eyebrow">Ideas for the next trip</div><h2>Notes from the field</h2></div><p>Practical knowledge for better-prepared adventures, thoughtful camp cooking, and a deeper respect for the places we explore.</p></div><div class="notes-grid">
+<article class="note"><div class="note-img" style="--photo:url('https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=900&q=80')"></div><div class="note-body"><small>Camp basics · 6 min read</small><h3>Your first overnight kit</h3><p>Start with the essentials that keep a first night outside comfortable, organized, and safer.</p><details class="note-read"><summary>Read the field note</summary><div class="note-detail"><h4>Build around the basics</h4><p>Choose shelter and sleep gear for the forecast, terrain, and number of people. Practice setting up your tent at home before the trip.</p><h4>Pack the core kit</h4><ul><li>Shelter, ground protection, sleeping bag, and insulated pad.</li><li>Weather-appropriate layers, sturdy footwear, and a dry change of clothes.</li><li>Headlamp, spare batteries, first-aid kit, map, and navigation backup.</li><li>Enough food and drinking water for the route, plus a realistic reserve.</li><li>Waste bags, hygiene supplies, and the permits required for your destination.</li></ul><h4>Before you leave</h4><p>Check weather, road access, fire restrictions, and land-manager alerts. Share your route and expected return time with someone you trust. Keep the first trip simple and close to a known exit.</p></div></details></div></article>
+<article class="note"><div class="note-img" style="--photo:url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80')"></div><div class="note-body"><small>Outdoor kitchen · 5 min read</small><h3>Make camp meals memorable</h3><p>A little planning turns a campsite meal into the part of the trip everyone remembers.</p><details class="note-read"><summary>Read the field note</summary><div class="note-detail"><h4>Prep before the trail</h4><p>Measure dry ingredients, portion seasonings, and do as much chopping as practical at home. Pack ingredients in sealed, clearly labeled containers.</p><h4>Keep the camp kitchen organized</h4><ul><li>Separate raw proteins from ready-to-eat ingredients.</li><li>Bring a stable prep surface, sharp knife with a safe sheath, tongs, and a heat-safe glove.</li><li>Use a cooler and food thermometer when the menu needs temperature control.</li><li>Plan one-pot components and reusable prep steps to reduce dishes.</li></ul><h4>Cook responsibly</h4><p>Use only permitted fire or stove methods. Follow current local fire restrictions, keep cooking heat controlled, and fully extinguish any allowed fire before leaving the site.</p></div></details></div></article>
+<article class="note"><div class="note-img" style="--photo:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80')"></div><div class="note-body"><small>Leave it better · 4 min read</small><h3>Respect the places we explore</h3><p>Good adventures protect the land, wildlife, and other people who come after us.</p><details class="note-read"><summary>Read the field note</summary><div class="note-detail"><h4>Know before you go</h4><p>Check land-manager rules, closures, permits, weather, and seasonal conditions. Stay on designated routes and use established campsites where required.</p><h4>Keep your impact low</h4><ul><li>Pack out trash, food scraps, and micro-trash.</li><li>Keep a respectful distance from wildlife and never feed animals.</li><li>Use established fire rings only where fires are allowed.</li><li>Protect water sources and follow local sanitation guidance.</li><li>Keep noise low and give other visitors room to enjoy the outdoors.</li></ul><h4>Leave it ready for the next person</h4><p>Before departing, scan the site for gear, scraps, and damage. Leave natural objects where they belong.</p></div></details></div></article>
+<article class="note"><div class="note-img" style="--photo:url('https://images.unsplash.com/photo-1776734213580-d372bb764de9?auto=format&fit=crop&w=900&q=80')"></div><div class="note-body"><small>Desert fieldcraft · 7 min read</small><h3>Plan smart for desert country</h3><p>Desert trips reward preparation. Heat, distance, and limited services can change a short outing quickly.</p><details class="note-read"><summary>Read the field note</summary><div class="note-detail"><h4>Plan around the conditions</h4><p>Check the hourly forecast, sun exposure, route difficulty, road conditions, and seasonal hazards. Start early when appropriate and avoid pushing into peak heat.</p><h4>Water is a trip requirement</h4><ul><li>Carry more drinking water than the route is expected to require, with a reserve for delays.</li><li>Never assume a wash, stock tank, spring, or puddle is safe to drink.</li><li>Know how to treat and safely store water; treatment methods vary by contamination type.</li><li>Identify reliable exit routes and do not rely on a phone signal in remote areas.</li></ul><h4>Turn around early</h4><p>If heat, fatigue, vehicle trouble, or route conditions exceed the plan, change the plan. Reaching the trailhead safely is the win.</p></div></details><a class="text-link" href="./field-notes/desert-country.html">Open full desert field guide ↗</a></div></article>
+<article class="note"><div class="note-img" style="--photo:url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80')"></div><div class="note-body"><small>Camp kitchen · 5 min read</small><h3>Build a better camp pantry</h3><p>Pack versatile ingredients that work across breakfasts, trail lunches, and a proper dinner.</p><details class="note-read"><summary>Read the field note</summary><div class="note-detail"><h4>Think in building blocks</h4><p>Choose a few ingredients that can be used more than once: tortillas, rice, beans, sturdy vegetables, shelf-stable sauces, spices, and quick-cooking grains.</p><h4>Pack for freshness and safety</h4><ul><li>Keep perishable food cold in a properly managed cooler.</li><li>Separate raw meat from produce and ready-to-eat food.</li><li>Use leakproof containers and label portions by meal.</li><li>Carry a simple cleanup kit and pack out food waste.</li></ul><h4>Make flavor travel</h4><p>Small containers of salt, chile, dried herbs, citrus seasoning, and a finishing oil can make simple ingredients feel special without filling the whole kitchen bin.</p></div></details></div></article>
+<article class="note"><div class="note-img" style="--photo:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80')"></div><div class="note-body"><small>Overland basics · 6 min read</small><h3>Check your rig before the route</h3><p>A pre-trip inspection helps catch small problems before they become remote-road problems.</p><details class="note-read"><summary>Read the field note</summary><div class="note-detail"><h4>Inspect the essentials</h4><ul><li>Check tire condition and pressure, including the spare.</li><li>Verify fluids, lights, battery condition, and visible leaks.</li><li>Confirm the jack and lug tools fit your vehicle and wheels.</li><li>Secure cargo and confirm roof or hitch loads are within ratings.</li><li>Carry recovery equipment appropriate to your vehicle and experience.</li></ul><h4>Plan for self-recovery and communication</h4><p>Know the route, closures, and turnaround points. Tell someone where you're going and when you'll check in. Carry navigation and communication backups suitable for the area.</p><h4>Stay within your limits</h4><p>Do not attempt obstacles or recovery techniques you are not trained or equipped to handle. Travel with a suitable partner where conditions warrant it.</p></div></details></div></article>
+</div><p class="photo-credit">Field guidance is general information. Always follow current land-manager rules, manufacturer instructions, and local safety guidance.</p></section>
+<section class="affiliate-info" id="how-affiliate-works"><div class="wrap affiliate-grid"><div><div class="eyebrow">A simple way to shop</div><h2>Discover here.<br>Buy direct.</h2><p style="color:#666c61;line-height:1.9;font-size:13px;max-width:560px">FRONTERA helps you discover outdoor gear from brands and retailers. When you choose a product, the shop button takes you directly to the seller’s website, where you can review the details and complete your purchase with them. We do not process your payment or ship the product.</p><p style="color:#666c61;line-height:1.9;font-size:13px;max-width:560px">Some links are affiliate links. If you buy through one of these links, FRONTERA may earn a commission from the seller at no additional cost to you. This helps support our independent product research and outdoor content.</p><a class="affiliate-cta" href="#product-finder">Explore the product guide ↗</a></div><div><div class="affiliate-steps"><div class="affiliate-step"><b>01 / Discover</b><span>Explore gear and product information on FRONTERA.</span></div><div class="affiliate-step"><b>02 / Visit</b><span>Choose the button to visit the brand or retailer directly.</span></div><div class="affiliate-step"><b>03 / Purchase</b><span>Check out securely on the seller’s own website.</span></div><div class="affiliate-step"><b>04 / Support</b><span>Qualifying affiliate purchases may earn FRONTERA a commission.</span></div></div><p class="affiliate-note">Prices, stock, shipping, returns, warranties, and final purchase terms are controlled by the seller. Affiliate relationships do not determine our product opinions; we aim to recommend products that fit the FRONTERA outdoor standard.</p></div></div></section>
+
+<section class="affiliate-info" id="customer-support"><div class="wrap affiliate-grid"><div><div class="eyebrow">Here when you need us</div><h2>Need a hand?<br>We're listening.</h2><p style="color:#666c61;line-height:1.9;font-size:13px;max-width:560px">If something on FRONTERA isn't working, a product listing looks incorrect, or you have a question about our recommendations, contact our team. Tell us what happened and include the product name or page link so we can investigate.</p><a class="btn" href="mailto:frontera.partnerships@gmail.com?subject=FRONTERA%20Customer%20Support">Contact FRONTERA support ↗</a><p class="affiliate-note">Email: frontera.partnerships@gmail.com. We aim to respond as promptly as possible; response times may vary while our team is growing.</p></div><div><div class="affiliate-steps"><div class="affiliate-step"><b>Website issue?</b><span>Broken links, errors, accessibility problems, or incorrect information on our site: contact FRONTERA.</span></div><div class="affiliate-step"><b>Order or delivery?</b><span>For payment, shipping, cancellations, returns, and refunds, contact the retailer where you placed the order.</span></div><div class="affiliate-step"><b>Product warranty?</b><span>Warranty coverage and claims are handled by the manufacturer or seller under their terms.</span></div><div class="affiliate-step"><b>Need help finding the seller?</b><span>Write to us and we'll help point you to the right retailer or brand contact where possible.</span></div></div><p class="affiliate-note">FRONTERA is a product-discovery and referral platform, not the seller. We cannot access retailer orders, issue refunds, change shipments, or make warranty decisions. Never email payment card details or passwords.</p></div></div></section>
+
+<section class="faq-section" id="faq"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Good to know</div><h2>FRONTERA, answered.</h2></div><p>A few things worth knowing before you explore, choose gear, or reach out to a brand.</p></div><div class="faq-grid">
+<details class="faq-item"><summary>Can I buy products directly on FRONTERA?</summary><p>Not currently. FRONTERA is a discovery and referral platform. When a participating product is published, its link takes you to the brand or retailer to review the details and complete your purchase there.</p></details>
+<details class="faq-item"><summary>Are products already available in the directory?</summary><p>Yes. FRONTERA now features a curated selection of products from participating affiliate partners. Listings use retailer-supplied product details, images, prices, availability, and tracked links. Product details and stock can change, so always confirm the latest information on the seller’s website. We will expand the collection as more brand partnerships are approved.</p></details>
+<details class="faq-item"><summary>Does FRONTERA earn a commission?</summary><p>Some links may be affiliate links. If you make a qualifying purchase through one, FRONTERA may earn a commission at no additional cost to you. Affiliate relationships do not replace our goal of useful, honest product guidance.</p></details>
+<details class="faq-item"><summary>What if I need help with an order?</summary><p>The retailer or manufacturer handles payment, shipping, returns, refunds, and warranties. If you need help identifying the seller, contact FRONTERA and we will do our best to point you in the right direction.</p></details>
+<details class="faq-item"><summary>How can a brand work with FRONTERA?</summary><p>Outdoor brands, makers, and retailers can contact us about affiliate programs, product information, and future editorial or sponsored opportunities. Paid placements will be clearly identified.</p></details>
+<details class="faq-item"><summary>What does FRONTERA stand for?</summary><p>Useful outdoor gear, practical field knowledge, good food outside, and respect for the places we explore. Our aim is to help more people feel prepared to get out there.</p></details>
+</div><a class="faq-contact" href="mailto:frontera.partnerships@gmail.com?subject=Question%20for%20FRONTERA">Still have a question? Contact us ↗</a></div></section>
+<section class="partner" id="partners"><div class="partner-inner"><div><div class="eyebrow" style="color:#f3d5ad">For outdoor brands, makers & retailers</div><h2>Grow with the outdoor community.</h2><p>FRONTERA is building an independent outdoor discovery destination: a place where people find gear, explore new environments, and connect with brands that help them get outside. We welcome affiliate programs, direct-to-retailer partnerships, and independent makers.</p></div><a class="btn" href="mailto:frontera.partnerships@gmail.com?subject=FRONTERA%20Brand%20Partnership">Start a partnership ↗</a></div>
+<div class="partner-program"><article><small>01 / Open directory</small><h3>Free basic listings</h3><p>Our goal is to make room for established brands and emerging makers alike. Basic participation is intended to remain accessible without a listing fee.</p></article><article><small>02 / Featured visibility</small><h3>Sponsored placements</h3><p>As our audience grows, brands will be able to apply for clearly labeled featured products, category spotlights, and seasonal campaigns.</p></article><article><small>03 / Brand campaigns</small><h3>Premium partnerships</h3><p>Future packages may include expanded brand storytelling, campaign placements, and performance reporting. Details and pricing will be published when the program is ready.</p></article></div>
+<p class="partner-transparency">Our standard: paid visibility will be identified as sponsored. Editorial guidance and organic discovery will remain distinct from advertising. FRONTERA may also earn commissions when visitors purchase through qualifying affiliate links.</p></section>
+</main>
+<footer><div class="foot-inner"><div><div class="foot-brand"><img src="./Frontera%20Roadrunner%20Desert%20Badge.png?v=20261124-2" alt="FRONTERA — Beyond the Ordinary, Into the Outdoors"></div><p>Gear for the wild.<br>Outdoor essentials, camp cooking, and inspiration for wherever the trail leads.</p></div><div><h4>Explore</h4><p><a href="./explore/">Outdoor categories</a><br><a href="#product-finder">Gear field guide</a><br><a href="#camp-kitchen">Field Kitchen</a><br><a href="#field-notes">Field notes</a><br><a href="#faq">Frequently asked questions</a><br><a href="#customer-support">Customer support</a><br><a href="./privacy.html">Privacy policy</a><br><a href="./affiliate-disclosure.html">Affiliate disclosure</a><br><a href="./terms.html">Website terms</a></p></div><div><h4>Get in touch</h4><p><a href="mailto:frontera.partnerships@gmail.com">frontera.partnerships@gmail.com</a><br><a href="#customer-support">Customer support</a><br><a href="#partners">Brand & supplier partnerships</a></p></div></div><div class="copyright">© 2026 FRONTERA. BUILT FOR THE OUTDOORS.</div><div class="disclosure">FRONTERA’s product directory includes selected listings from participating affiliate partners. Product details, images, prices, and availability are supplied by the retailer and may change; confirm current information with the seller. A listing is not a claim that FRONTERA has independently tested the product. FRONTERA may earn commissions from qualifying purchases made through affiliate links; customers complete purchases directly with the retailer. Always check product specifications and local outdoor safety guidance before a trip.</div></footer>
+
+<dialog class="product-dialog" id="product-dialog" aria-label="Product details"><div class="product-dialog-inner"><button class="product-dialog-close" id="product-dialog-close" type="button">Close ×</button><div class="product-dialog-content" id="product-dialog-content"></div></div></dialog>
+<dialog class="compare-dialog" id="compare-dialog" aria-label="Compare selected products"><div class="compare-dialog-inner"><div class="compare-dialog-head"><div><h2>Side by side.</h2><p>Compare the details supplied for each product, then visit the retailer for current specifications and fitment.</p></div><button class="compare-dialog-close" id="compare-dialog-close" type="button">Close ×</button></div><div class="compare-table-wrap" id="compare-table-wrap"></div></div></dialog>
+<script>
+const guideButtons=[...document.querySelectorAll('.filter')],guideCards=[...document.querySelectorAll('.card')],guideSearch=document.getElementById('search');let guideCategory='all';
+function filterGuides(){const term=guideSearch.value.trim().toLowerCase();let visible=0;guideCards.forEach(card=>{const match=(guideCategory==='all'||card.dataset.cat===guideCategory)&&(!term||(card.dataset.search+' '+card.innerText).toLowerCase().includes(term));card.hidden=!match;if(match)visible++;});document.getElementById('empty').style.display=visible?'none':'block';const status=document.getElementById('gear-filter-status');if(status)status.textContent=term?`${visible} gear guide ${visible===1?'result':'results'} for “${guideSearch.value.trim()}”.`:(guideCategory==='all'?'Showing all gear guide categories.':`${visible} ${guideCategory} ${visible===1?'guide':'guides'} shown.`);}
+guideButtons.forEach(button=>button.addEventListener('click',()=>{guideCategory=button.dataset.filter;guideButtons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});filterGuides();}));
+guideSearch.addEventListener('input',filterGuides);
+document.querySelector('.search button').addEventListener('click',filterGuides);
+
+async function loadFronteraCatalog(){
+ const baseResponse=await fetch('./data/products.json',{cache:'no-store'});
+ if(!baseResponse.ok)throw new Error('Main catalog unavailable');
+ const baseData=await baseResponse.json();
+ const base=Array.isArray(baseData)?baseData:(Array.isArray(baseData.products)?baseData.products:[]);
+ let extras=[];
+ try{
+ const feedResponse=await fetch('./data/topoak-products.json',{cache:'no-store'});
+ if(!feedResponse.ok)throw new Error('TopOak product feed unavailable ('+feedResponse.status+')');
+ const rows=await feedResponse.json();
+ if(!Array.isArray(rows))throw new Error('TopOak product feed has an invalid format');
+ const classifyTopOak=(row)=>{
+  const name=String(row[0]||'').toLowerCase();
+  if(/rooftop tent|\btent\b|awning|annex|shower room|tent room|overlanding bundle/.test(name))return 'shelter';
+  if(/mattress|sleeping|insulation liner|thermal liner/.test(name))return 'sleep';
+  if(/water tank|water storage|water container/.test(name))return 'water';
+  if(/led|light bar|lighting/.test(name))return 'light';
+  if(/rack|roof bar|crossbar|bracket|mount|ladder|clamp|adapter|hardware|rail/.test(name))return 'vehicles';
+  // TopOak's feed is shelter and vehicle-fitment inventory, not a verified recovery-gear source.
+  return row[1]==='offroad'?'vehicles':(row[1]||'other');
+ };
+ const topOakSubcategory=(row,category)=>{
+  const name=String(row[0]||'').toLowerCase();
+  if(category==='vehicles'&&/rack|roof bar|crossbar/.test(name))return 'roof racks';
+  if(category==='vehicles'&&/bracket|mount|ladder|clamp|adapter|hardware|rail/.test(name))return 'installation hardware';
+  if(category==='shelter'&&/awning/.test(name))return 'awnings';
+  if(category==='shelter'&&/tent/.test(name))return 'rooftop tents';
+  return undefined;
+ };
+ extras=rows.filter(row=>{
+  const trackingUrl=String(row[2]||'');
+  return /^https:\/\/www\.awin1\.com\/cread\.php\?/i.test(trackingUrl)
+   && /(?:\?|&)awinmid=108374(?:&|$)/.test(trackingUrl)
+   && /(?:\?|&)awinaffid=3168539(?:&|$)/.test(trackingUrl);
+ }).map(row=>{
+  const category=classifyTopOak(row);
+  return {
+  name:row[0],category,subcategory:topOakSubcategory(row,category),url:row[2],price:row[3],image:row[4],
+  brand:'TopOak',merchant_id:'topoak-overland',affiliate_status:'approved',
+  commission_program:'Awin 108374',tracking_verified:true,
+  description:row[5]||'Product details and compatibility information are provided by TopOak Overland. Review the retailer listing for full specifications, vehicle fitment, installation requirements, and current availability.',
+  availability:'In stock',updated_at:'2026-11-26',
+  tags:['overlanding gear','camping gear'],
+  activities:['Camping','Overlanding']
+ };});
+
+ }catch(feedError){
+  console.warn('FRONTERA optional TopOak feed unavailable; using the main catalog:',feedError);
+ }
+ // Load additional approved merchant feeds independently. A failed partner feed
+ // is skipped without affecting TopOak or any other merchant.
+ try{
+ const manifestResponse=await fetch('./data/partner-feeds/manifest.json',{cache:'no-store'});
+ if(manifestResponse.ok){
+  const manifest=await manifestResponse.json();
+  const partners=Array.isArray(manifest.partners)?manifest.partners:[];
+  const allowedCategories=new Set(['shelter','sleep','apparel','footwear','cook','water','trail','light','power','navigation','safety','offroad','vehicles','storage','marine','fishing','food','other']);
+  const partnerLoads=new Map();
+  const loadPartnerFeed=partner=>{
+   const brand=String(partner.brand||'').trim();
+   const path=String(partner.feed||'').trim();
+   if(!brand||!/^\.\/data\/partner-feeds\/[a-z0-9-]+\.json(?:\.gz)?$/i.test(path))return Promise.resolve([]);
+   if(partnerLoads.has(path))return partnerLoads.get(path);
+   const task=(async()=>{
+    try{
+     const response=await fetch(path,{cache:'no-store'});
+     if(!response.ok)throw new Error('HTTP '+response.status);
+     let payload;
+     if(/\.gz$/i.test(path)){
+      if(typeof DecompressionStream!=='function')throw new Error('This browser cannot decompress the partner feed.');
+      const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
+      payload=await new Response(stream).json();
+     }else payload=await response.json();
+     const records=Array.isArray(payload)?payload:(Array.isArray(payload.products)?payload.products:[]);
+     return records.filter(product=>{
+      if(!product||!String(product.name||'').trim())return false;
+      if(product.affiliate_status!=='approved'||product.tracking_verified!==true)return false;
+      if(!String(product.merchant_id||'').trim()||!String(product.commission_program||'').trim())return false;
+      try{if(new URL(product.url).protocol!=='https:')return false;}catch{return false;}
+      return true;
+     }).map(product=>({
+      ...product,
+      brand,
+      category:allowedCategories.has(product.category)?product.category:'other',
+      availability:String(product.availability||'See retailer'),
+      updated_at:product.updated_at||payload.updated_at||new Date().toISOString().slice(0,10)
+     }));
+    }catch(error){
+     partnerLoads.delete(path);
+     console.warn('FRONTERA partner feed skipped:',brand,error);
+     return [];
+    }
+   })();
+   partnerLoads.set(path,task);
+   return task;
+  };
+  const eagerPartners=partners.filter(partner=>partner.lazy!==true);
+   const featuredPartners=partners.filter(partner=>partner.lazy===true&&partner.featured_feed);
+   const partnerResults=await Promise.all([...eagerPartners.map(loadPartnerFeed),...featuredPartners.map(partner=>loadPartnerFeed({...partner,feed:partner.featured_feed}))]);
+  extras.push(...partnerResults.flat());
+  const lazyPartners=partners.filter(partner=>partner.lazy===true);
+  window.FRONTERA_LAZY_CATEGORY_COUNTS={};
+  lazyPartners.forEach(partner=>{const count=Math.max(0,(Number(partner.product_count)||0)-(Number(partner.featured_count)||0));(Array.isArray(partner.categories)?partner.categories:[]).forEach(category=>{window.FRONTERA_LAZY_CATEGORY_COUNTS[category]=(window.FRONTERA_LAZY_CATEGORY_COUNTS[category]||0)+count;});});
+  window.FRONTERA_LOAD_LAZY_PARTNERS=async function(category,term){
+   const query=String(term||'').trim().toLowerCase();
+   const eligible=lazyPartners.filter(partner=>{
+    const categories=Array.isArray(partner.categories)?partner.categories:[];
+    const terms=Array.isArray(partner.search_terms)?partner.search_terms:[];
+    return (category&&categories.includes(category))||(query.length>=2&&terms.some(item=>query.includes(String(item).toLowerCase())||String(item).toLowerCase().includes(query)));
+   });
+   const loaded=await Promise.all(eligible.map(loadPartnerFeed));
+    eligible.forEach(partner=>(partner.categories||[]).forEach(category=>{window.FRONTERA_LAZY_CATEGORY_COUNTS[category]=0;}));
+    return loaded.flat();
+  };
+ }
+ }catch(manifestError){
+  console.warn('FRONTERA partner manifest unavailable; retaining core catalog:',manifestError);
+  window.FRONTERA_LOAD_LAZY_PARTNERS=async function(){return [];};
+ }
+ const key=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const seen=new Set(),merged=[];
+ for(const product of [...base,...extras]){
+  const merchant=key(product.merchant_id||product.brand);
+  const sku=key(product.merchant_product_id||product.sku||product.aw_product_id||product.id);
+  const url=String(product.url||'').split('#')[0].trim().toLowerCase();
+  const id=merchant+'|'+(sku?'sku:'+sku:(url?'url:'+url:key(product.name)));
+  if(!merchant||!id||seen.has(id))continue;
+  seen.add(id);merged.push(product);
+ }
+ return merged;
+}
+async function loadFronteraProducts(){
+ const grid=document.getElementById('product-grid'),count=document.getElementById('product-count'),updated=document.getElementById('catalog-updated');
+ const query=document.getElementById('product-search'),category=document.getElementById('product-category'),sort=document.getElementById('product-sort');
+ const clear=document.getElementById('clear-product-filters'),shortcuts=[...document.querySelectorAll('.discovery-shortcuts button')],mix=document.getElementById('inventory-mix');
+ let products=[],recommendationCategories=null,recommendationLabel='';
+ const recommendationPlans={
+ snow:{label:'Snow & ice',categories:['shelter','sleep','apparel','footwear','light'],copy:'Prioritizes shelter, sleep warmth, clothing, footwear, and lighting for cold conditions.'},
+ water:{label:'Water & marine',categories:['water','marine','fishing','safety'],copy:'Prioritizes water treatment, marine and paddling equipment, fishing, and safety gear.'},
+ mountain:{label:'Mountain',categories:['trail','shelter','sleep','footwear','safety','navigation'],copy:'Prioritizes trail carry, shelter, sleep systems, footwear, safety, and navigation for exposed terrain.'},
+ air:{label:'Air & flight',categories:['safety','navigation','apparel'],copy:'Shows general outdoor safety, navigation, and apparel only—not certified paragliding, parachuting, or aviation equipment.'},
+ desert:{label:'Desert',categories:['shelter','water','light','safety'],copy:'Prioritizes shade and shelter, water and filtration, lighting, and practical safety essentials for hot, exposed environments.'},
+ forest:{label:'Forest',categories:['shelter','sleep','cook','light','safety'],copy:'Prioritizes camp shelter, sleep systems, outdoor cooking, lighting, and safety essentials.'},
+ jungle:{label:'Jungle',categories:['shelter','water','safety','apparel'],copy:'Prioritizes shelter, water treatment, safety, and protective clothing for wet, humid environments.'},
+ tropical:{label:'Tropical',categories:['water','apparel','footwear','shelter'],copy:'Prioritizes water, breathable clothing, suitable footwear, and shelter for warm-weather trips.'}
+ };
+ const recommendationPanel=document.getElementById('environment-recommendation'),recommendationTitle=document.getElementById('environment-recommendation-title'),recommendationCopy=document.getElementById('environment-recommendation-copy');
+ function setEnvironmentRecommendation(key){const plan=recommendationPlans[key];if(!plan)return;recommendationCategories=plan.categories;recommendationLabel=plan.label;query.value='';category.value='';const sub=document.getElementById('product-subcategory');if(sub){sub.value='';sub.hidden=true;}sort.value='variety';shortcuts.forEach(button=>button.classList.remove('active'));recommendationTitle.textContent='Gear matched to '+plan.label;recommendationCopy.textContent=plan.copy;recommendationPanel.hidden=false;render();}
+ const compareSelection=new Set();
+ const compareTray=document.getElementById('compare-tray'),compareCount=document.getElementById('compare-count'),compareHint=document.getElementById('compare-hint'),compareOpen=document.getElementById('compare-open'),compareStatus=document.getElementById('compare-status');
+ function syncCompareUI(){const n=compareSelection.size;compareTray.classList.toggle('is-visible',n>0);compareTray.classList.toggle('is-ready',n===3);compareCount.textContent=n+' selected';compareHint.textContent=n===3?'Your 3 products are ready. Compare them now to see the FRONTERA buying breakdown.':n===2?'You have enough products selected. Compare now, or add one more.':'Choose 1 more product to unlock comparison.';compareOpen.disabled=n<2;compareOpen.textContent=n===3?'Compare 3 now →':n===2?'Compare 2 now →':'Compare now';compareStatus.textContent=n===1?'Select one more product to compare.':n===2?'Two products selected. You can compare them now.':n===3?'All 3 spots filled — compare your shortlist now.':'';grid.querySelectorAll('.product-compare-toggle').forEach(button=>{const p=products[Number(button.dataset.compareIndex)],selected=compareSelection.has(p);button.setAttribute('aria-pressed',String(selected));const mark=button.querySelector('span');if(mark)mark.textContent=selected?'✓':'＋';});}
+ const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+ const safeLink=value=>{try{const url=new URL(value);return url.protocol==='https:'?url.href:'#';}catch{return '#';}};
+ const money=value=>{if(value===null||value===undefined||value==='')return 'See retailer for price';const number=Number(value);return Number.isFinite(number)?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(number):'See retailer for price';};
+  const categoryLabels={shelter:'Shelter & tents',sleep:'Sleep systems',apparel:'Apparel',footwear:'Footwear',cook:'Camp kitchen',water:'Water & filtration',trail:'Packs & trail',light:'Lighting',power:'Power & electronics',navigation:'Navigation',safety:'Safety & first aid',offroad:'Off-road & recovery',vehicles:'Vehicle systems & fitment',storage:'Storage',marine:'Marine & paddling',fishing:'Fishing',food:'Camp food',other:'Other gear'};
+  function renderInventoryMix(){const counts=products.reduce((acc,p)=>{const key=p.category||'other';acc[key]=(acc[key]||0)+1;return acc;},{});const displayCounts={...counts};Object.entries(window.FRONTERA_LAZY_CATEGORY_COUNTS||{}).forEach(([key,n])=>{displayCounts[key]=(displayCounts[key]||0)+n;});const entries=Object.entries(displayCounts).sort((a,b)=>b[1]-a[1]);mix.innerHTML='<span><b>'+products.length+'</b> loaded listings</span>'+entries.map(([key,n])=>'<span>'+escapeHTML(categoryLabels[key]||key)+' <b>'+n.toLocaleString()+'</b></span>').join('');shortcuts.forEach(button=>{const key=button.dataset.category;if(!key)return;const n=displayCounts[key]||0;const label=button.dataset.label||button.textContent.replace(/\s+\d+$/,'').trim();button.dataset.label=label;button.innerHTML=escapeHTML(label)+' <small>'+n+'</small>';button.disabled=false;});}
+ let currentPage=1;
+ const pageSize=24;
+ let previousFilterKey='';
+ function render(){
+  const term=query.value.trim().toLowerCase(),selectedCategory=category.value,selectedSubcategory=document.getElementById('product-subcategory')?.value||'';
+  const filterKey=[term,selectedCategory,selectedSubcategory,sort.value,recommendationLabel].join('|');
+  if(filterKey!==previousFilterKey){currentPage=1;previousFilterKey=filterKey;}
+  if(!products.length){
+   count.textContent='No partner products published yet';
+   grid.innerHTML='<div class="product-empty"><strong>Good gear is on the way.</strong><p>We are building direct relationships with outdoor brands and setting up approved product feeds. We will publish real products with verified seller links—not placeholder listings or made-up prices. In the meantime, our field guide can help you plan your kit.</p><div class="product-empty-actions"><a href="#product-finder">Explore the gear guide ↗</a><a class="secondary" href="#field-notes">Read field notes ↗</a><a class="secondary" href="#partners">Become a brand partner ↗</a></div></div>';
+   return;
+  }
+  let matches=products.filter(product=>(!recommendationCategories||recommendationCategories.includes(product.category))&&(!selectedCategory||product.category===selectedCategory)&&(!selectedSubcategory||String(product.subcategory||'').toLowerCase()===selectedSubcategory.toLowerCase())&&(!term||[product.name,product.brand,product.description,product.category,product.subcategory,...(Array.isArray(product.features)?product.features:[])].join(' ').toLowerCase().includes(term)));
+  if(sort.value==='variety'){const order=['cook','water','trail','sleep','light','power','navigation','safety','apparel','footwear','storage','marine','fishing','offroad','shelter','vehicles','food','other'];const buckets=new Map();matches.forEach(p=>{const k=p.category||'other';if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(p);});const keys=[...buckets.keys()].sort((a,b)=>{const ai=order.indexOf(a),bi=order.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi);});if(keys.length>1){const cursors=new Map(keys.map(k=>[k,0]));const balanced=[];let remaining=matches.length;while(remaining){for(const k of keys){const bucket=buckets.get(k),index=cursors.get(k);if(index<bucket.length){balanced.push(bucket[index]);cursors.set(k,index+1);remaining--;}}}matches=balanced;}else if(keys.length===1){matches=buckets.get(keys[0]);}}
+  if(sort.value==='price-low')matches.sort((a,b)=>(Number(a.price)||Infinity)-(Number(b.price)||Infinity));
+  if(sort.value==='price-high')matches.sort((a,b)=>(Number(b.price)||0)-(Number(a.price)||0));
+  if(sort.value==='name')matches.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
+  if(sort.value==='newest')matches.sort((a,b)=>String(b.updated_at||'').localeCompare(String(a.updated_at||'')));
+  count.textContent=matches.length+' of '+products.length+' product'+(products.length===1?'':'s')+' shown'+(recommendationLabel?' · matched to '+recommendationLabel:'');
+  if(!matches.length){grid.innerHTML='<div class="product-empty"><strong>'+(recommendationLabel?'We are still building this collection.':'No products match those filters.')+'</strong><p>'+(recommendationLabel?'There are no live partner listings in the recommended categories for '+escapeHTML(recommendationLabel)+' yet. We will not fill this space with unrelated products. Browse the full catalog or check back as new partners join.':'Try another search or clear your filters to see the full collection.')+'</p><div class="product-empty-actions"><a href="#" id="empty-clear">Show all gear ↺</a></div></div>';document.getElementById('empty-clear').addEventListener('click',event=>{event.preventDefault();resetFilters();});return;}
+  const visibleMatches=matches.slice(0,currentPage*pageSize);
+  grid.innerHTML=visibleMatches.map(product=>{
+   const link=safeLink(product.url),image=safeLink(product.image),brand=escapeHTML(product.brand||'Outdoor brand'),name=escapeHTML(product.name||'Product'),description=escapeHTML(product.description||'Product details from the participating seller.'),availability=escapeHTML(product.availability||'Check seller for availability');
+   const price=product.display_price?String(product.display_price):money(product.price),date=product.updated_at?new Date(product.updated_at).toLocaleDateString():'Not yet verified',categoryLabel=categoryLabels[product.category]||'Outdoor gear';
+   const imageMarkup=image!=='#'?'<img loading="lazy" src="'+escapeHTML(image)+'" alt="'+name+'">':'<div class="product-image-placeholder" role="img" aria-label="Product image not provided"><span>FRONTERA / FIELD GEAR</span></div>';
+   return '<article class="product-card">'+imageMarkup+'<div class="product-card-body"><span class="product-category-badge">'+escapeHTML(categoryLabel)+'</span><span class="product-brand">'+brand+'</span><h3>'+name+'</h3><p>'+description+'</p><div class="product-price">'+escapeHTML(price)+'</div><div class="product-availability">'+availability+'</div><div class="product-updated">Price data updated: '+escapeHTML(date)+'</div><div class="product-card-actions"><button class="product-details" type="button" data-product-index="'+products.indexOf(product)+'" aria-label="Quick view '+name+'">Quick view</button><button class="product-compare-toggle" type="button" data-compare-index="'+products.indexOf(product)+'" aria-pressed="'+(compareSelection.has(product)?'true':'false')+'"><span aria-hidden="true">'+(compareSelection.has(product)?'✓':'＋')+'</span> Compare</button><a class="product-buy" href="'+link+'" target="_blank" rel="sponsored nofollow noopener"'+(link==='#'?' aria-disabled="true"':'')+'>Visit retailer ↗</a></div></div></article>';
+  }).join('')+(visibleMatches.length<matches.length?'<button class="product-load-more" id="product-load-more" type="button">Load more products · '+(matches.length-visibleMatches.length)+' remaining ↗</button>':'');
+ }
+ grid.addEventListener('click',event=>{
+  const moreButton=event.target.closest('#product-load-more');
+  if(moreButton){currentPage++;render();return;}
+  const compareButton=event.target.closest('.product-compare-toggle');
+  if(compareButton){const product=products[Number(compareButton.dataset.compareIndex)];if(!product)return;if(compareSelection.has(product)){compareSelection.delete(product);}else if(compareSelection.size>=3){compareStatus.textContent='You can compare up to 3 products at a time. Remove one to add another.';return;}else{compareSelection.add(product);}syncCompareUI();if(compareSelection.size===3){compareHint.textContent='All 3 products selected. Tap “Compare 3 now” for your buying breakdown.';compareOpen.focus({preventScroll:true});compareTray.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});}return;}
+  const button=event.target.closest('.product-details');if(!button)return;
+  const product=products[Number(button.dataset.productIndex)];if(!product)return;
+  const image=safeLink(product.image),link=safeLink(product.url);
+  const categoryNames=categoryLabels;
+  const tags=[...(Array.isArray(product.tags)?product.tags:[]),...(Array.isArray(product.activities)?product.activities:[])];
+  const chips=tags.map(tag=>'<span>'+escapeHTML(tag)+'</span>').join('');
+  const imageMarkup=image!=='#'?'<img src="'+escapeHTML(image)+'" alt="'+escapeHTML(product.name||'Product image')+'">':'<div class="product-image-placeholder">FRONTERA / FIELD GEAR</div>';
+  const content=document.getElementById('product-dialog-content');
+  content.innerHTML=imageMarkup+'<div class="product-dialog-copy"><small>'+escapeHTML(product.brand||'Outdoor brand')+' · '+escapeHTML(categoryNames[product.category]||'Outdoor gear')+'</small><h2 id="product-dialog-title">'+escapeHTML(product.name||'Product details')+'</h2><p>'+escapeHTML(product.description||'Product information is supplied by the participating retailer. Visit the retailer for complete specifications.')+'</p><div class="product-dialog-price">'+escapeHTML(product.display_price||money(product.price))+'</div><div class="product-dialog-meta">Availability: '+escapeHTML(product.availability||'Confirm with retailer')+'<br>Catalog updated: '+escapeHTML(product.updated_at||'Date not supplied')+'</div>'+(chips?'<div class="product-dialog-tags">'+chips+'</div>':'')+'<p class="product-dialog-note">Product information, pricing and availability may change. Review current specifications, fitment, shipping and seller terms before purchase. FRONTERA may earn a commission from qualifying purchases at no extra cost to you.</p>'+(link!=='#'?'<a class="product-buy" href="'+escapeHTML(link)+'" target="_blank" rel="sponsored nofollow noopener">Visit retailer ↗</a>':'')+'</div>';
+  document.getElementById('product-dialog').showModal();
+ });
+ const productDialog=document.getElementById('product-dialog');
+ document.getElementById('product-dialog-close').addEventListener('click',()=>productDialog.close());
+ productDialog.addEventListener('click',event=>{if(event.target===productDialog)productDialog.close();});
+ function comparisonInsights(chosen){
+ const priced=chosen.map(p=>({p,price:Number(p.price)})).filter(x=>Number.isFinite(x.price)&&x.price>0).sort((a,b)=>a.price-b.price);
+ const sameCategory=chosen.every(p=>p.category===chosen[0].category);
+ const assessment=p=>{const a=p.comparison_assessment||{};return a&&Number.isFinite(Number(a.value_score))&&Number(a.value_score)>=0&&Number(a.value_score)<=100&&typeof a.reviewed_at==='string'&&/^https:\/\//i.test(a.source||'')?a:null;};
+ const reviewed=chosen.map(p=>({p,a:assessment(p)}));
+ const ranked=reviewed.filter(x=>x.a).sort((a,b)=>Number(b.a.value_score)-Number(a.a.value_score));
+ const fullReview=ranked.length===chosen.length&&sameCategory;
+ const winner=fullReview?ranked[0]:null;
+ const lowest=priced[0],highest=priced[priced.length-1];
+ const premium=reviewed.filter(x=>x.a&&x.a.quality_tier).sort((a,b)=>({basic:1,standard:2,premium:3,professional:4}[b.a.quality_tier]||0)-({basic:1,standard:2,premium:3,professional:4}[a.a.quality_tier]||0))[0];
+ const cards=[];
+ if(winner){cards.push('<article class="compare-insight-card is-winner"><span class="compare-insight-badge">FRONTERA recommendation</span><b>Best overall value</b><strong>'+escapeHTML(winner.p.name)+' · '+money(winner.p.price)+'</strong><p>'+escapeHTML(winner.a.summary||'Highest reviewed value score in this category: '+winner.a.value_score+'/100.')+'</p></article>');}
+ else{cards.push('<article class="compare-insight-card"><b>Best overall value</b><strong>Review in progress</strong><p>We need comparable, source-backed quality and performance assessments for every product before naming an overall winner. FRONTERA will not guess based on price or marketing copy.</p></article>');}
+ if(lowest){cards.push('<article class="compare-insight-card"><b>Lowest price</b><strong>'+escapeHTML(lowest.p.name)+' · '+money(lowest.price)+'</strong><p>This is the least expensive option in your shortlist.'+(highest&&highest.p!==lowest.p?' It costs '+money(highest.price-lowest.price)+' less than the highest-priced selection.':'')+' Lowest price does not automatically mean best value.</p></article>');}
+ else{cards.push('<article class="compare-insight-card"><b>Price check</b><strong>Price unavailable</strong><p>Check retailer listings for current pricing before deciding.</p></article>');}
+ if(premium){cards.push('<article class="compare-insight-card"><b>Premium pick</b><strong>'+escapeHTML(premium.p.name)+'</strong><p>'+escapeHTML(premium.a.summary||('Quality tier: '+premium.a.quality_tier+'.'))+'</p></article>');}
+ else{cards.push('<article class="compare-insight-card"><b>Premium pick</b><strong>Not enough verified evidence</strong><p>We need comparable construction, material, durability, warranty, or performance evidence before calling one product the premium choice.</p></article>');}
+ const details=p=>{const specs=p.manufacturer_specs&&typeof p.manufacturer_specs==='object'?Object.entries(p.manufacturer_specs).filter(([,v])=>v!==null&&v!==''&&typeof v!=='object').map(([k,v])=>k.replace(/_/g,' ')+': '+v):[];const features=Array.isArray(p.features)?p.features:[];return [...specs,...features].slice(0,6);};
+ const evidence=chosen.map(p=>({p,items:details(p)})).filter(x=>x.items.length);
+ const verdict=winner?'<div class="compare-insight-verdict"><b>Our recommendation</b><p>'+escapeHTML(winner.p.name)+' is FRONTERA’s strongest reviewed value in this category. '+escapeHTML(winner.a.summary||'The recommendation is based on the reviewed product assessment, not price alone.')+'</p></div>':'<div class="compare-insight-verdict"><b>Our recommendation</b><p>Compare the documented specifications below and confirm fit for your trip. Once the brands provide enough comparable evidence, FRONTERA can confidently identify the best overall value instead of guessing.</p></div>';
+ return '<section class="compare-insights" aria-label="FRONTERA buying verdict"><div class="compare-insights-head"><div><p class="compare-insights-kicker">The shortlist, made simple</p><h3>FRONTERA buying verdict</h3><p class="compare-insights-intro">A plain-English guide to price, documented quality, and the trade-offs that matter. No product wins just because it costs more.</p></div></div><div class="compare-insights-grid">'+cards.join('')+'</div>'+verdict+'<p class="compare-insight-foot">'+(sameCategory?'These products are in the same category.':'These products are from different categories, so a direct overall ranking would be misleading.')+' Product assessments require dated, source-backed evidence. Retailer prices and availability may change.</p></section>';
+}
+function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)return;const label=value=>escapeHTML(value??'Not supplied');const cat=categoryLabels;const rows=[['Product',p=>'<strong>'+label(p.name)+'</strong><br>'+ (safeLink(p.image)!=='#'?'<img src="'+escapeHTML(safeLink(p.image))+'" alt="'+label(p.name)+'">':'')],['Brand',p=>label(p.brand)],['Category',p=>label(cat[p.category]||p.category)],['Price',p=>label(p.display_price||money(p.price))],['Availability',p=>label(p.availability||'Confirm with retailer')],['Description',p=>label(p.description)],['Key features',p=>Array.isArray(p.features)&&p.features.length?p.features.map(label).join('<br>'):'Not supplied'],['Manufacturer specifications',p=>p.manufacturer_specs&&Object.keys(p.manufacturer_specs).length?Object.entries(p.manufacturer_specs).map(([k,v])=>'<strong>'+label(k.replace(/_/g,' '))+':</strong> '+label(v)).join('<br>'):'Not supplied by manufacturer'],['FRONTERA assessment',p=>p.comparison_assessment&&p.comparison_assessment.source?'<strong>'+label(p.comparison_assessment.quality_tier||'Reviewed')+' · '+label(p.comparison_assessment.value_score)+'/100 value score</strong><br>'+label(p.comparison_assessment.summary)+'<br><small>Reviewed '+label(p.comparison_assessment.reviewed_at)+'</small>':'Not yet independently assessed'],['Tags & activities',p=>label([...(Array.isArray(p.tags)?p.tags:[]),...(Array.isArray(p.activities)?p.activities:[])].join(', ')||'Not supplied')],['Catalog updated',p=>label(p.updated_at)],['Retailer',p=>safeLink(p.url)!=='#'?'<a href="'+escapeHTML(safeLink(p.url))+'" target="_blank" rel="sponsored nofollow noopener">Visit retailer ↗</a>':'Not available']];const head='<thead><tr><th>Details</th>'+chosen.map(p=>'<th>'+label(p.name)+'</th>').join('')+'</tr></thead>';const body='<tbody>'+rows.map(([title,render])=>'<tr><td>'+title+'</td>'+chosen.map(p=>'<td>'+render(p)+'</td>').join('')+'</tr>').join('')+'</tbody>';document.getElementById('compare-table-wrap').innerHTML=comparisonInsights(chosen)+'<table class="compare-table">'+head+body+'</table>';document.getElementById('compare-dialog').showModal();}
+ compareOpen.addEventListener('click',openComparison);document.getElementById('compare-clear').addEventListener('click',()=>{compareSelection.clear();syncCompareUI();});const compareDialog=document.getElementById('compare-dialog');document.getElementById('compare-dialog-close').addEventListener('click',()=>compareDialog.close());compareDialog.addEventListener('click',event=>{if(event.target===compareDialog)compareDialog.close();});
+ function resetFilters(){query.value='';category.value='';const subcategory=document.getElementById('product-subcategory');if(subcategory){subcategory.value='';subcategory.hidden=true;}sort.value='variety';recommendationCategories=null;recommendationLabel='';recommendationPanel.hidden=true;shortcuts.forEach(button=>button.classList.remove('active'));render();}
+ document.querySelectorAll('.environment-choice').forEach(link=>link.addEventListener('click',()=>{if(link.dataset.environment)setEnvironmentRecommendation(link.dataset.environment);}));
+ document.getElementById('clear-environment-recommendation')?.addEventListener('click',resetFilters);
+ const productIdentity=product=>{
+  const merchant=String(product.merchant_id||product.brand||'').trim().toLowerCase();
+  const sku=String(product.merchant_product_id||product.sku||product.aw_product_id||product.id||'').trim().toLowerCase();
+  const url=String(product.url||'').split('#')[0].trim().toLowerCase();
+  return merchant+'|'+(sku?'sku:'+sku:(url?'url:'+url:String(product.name||'').trim().toLowerCase()));
+ };
+ async function ensureLazyPartnerProducts(selectedCategory,term){
+  if(typeof window.FRONTERA_LOAD_LAZY_PARTNERS!=='function')return;
+  const incoming=await window.FRONTERA_LOAD_LAZY_PARTNERS(selectedCategory,term);
+  if(!incoming.length)return;
+  const known=new Set(products.map(productIdentity));
+  let added=0;
+  for(const product of incoming){const id=productIdentity(product);if(id&&!known.has(id)){known.add(id);products.push(product);added++;}}
+  if(added)renderInventoryMix();
+ }
+ let searchLoadTimer;
+ query.addEventListener('input',()=>{
+  render();
+  clearTimeout(searchLoadTimer);
+  const term=query.value.trim();
+  if(term.length>=2)searchLoadTimer=setTimeout(async()=>{await ensureLazyPartnerProducts(category.value,term);render();},220);
+ });
+ category.addEventListener('change',async()=>{recommendationCategories=null;recommendationLabel='';recommendationPanel.hidden=true;shortcuts.forEach(button=>button.classList.toggle('active',button.dataset.category===category.value));const sub=document.getElementById('product-subcategory');if(sub){sub.hidden=category.value!=='offroad';sub.value='';}await ensureLazyPartnerProducts(category.value,'');render();});document.getElementById('product-subcategory')?.addEventListener('change',render);sort.addEventListener('change',render);clear.addEventListener('click',resetFilters);
+ shortcuts.forEach(button=>button.addEventListener('click',()=>{recommendationCategories=null;recommendationLabel='';recommendationPanel.hidden=true;category.value=button.dataset.category;const sub=document.getElementById('product-subcategory');if(sub){sub.hidden=category.value!=='offroad';sub.value='';}shortcuts.forEach(item=>item.classList.toggle('active',item===button));render();}));
+ try{products=await loadFronteraCatalog();renderInventoryMix();const latest=products.map(item=>item.updated_at).filter(Boolean).sort().pop();updated.textContent=latest?'Catalog last updated: '+new Date(latest).toLocaleDateString():'Awaiting approved partner product feeds';render();syncCompareUI();}
+ catch(error){count.textContent='Catalog temporarily unavailable';updated.textContent='Please try again later';grid.innerHTML='<div class="product-empty"><strong>We hit a temporary snag.</strong><p>The product directory could not load right now. Please try again shortly or explore the field guide while we restore it.</p><div class="product-empty-actions"><a href="#product-finder">Explore the gear guide ↗</a></div></div>';}
+}
+
+
+/* Storefront-first navigation: expedition opens as its own tab-like view */
+(function(){
+ const tab=document.getElementById('expedition-tab'),back=document.getElementById('expedition-back'),close=document.getElementById('expedition-close');
+ function setMode(active){document.body.classList.toggle('expedition-mode',active);if(active){document.getElementById('expedition').scrollIntoView({behavior:'instant',block:'start'});}else{window.scrollTo({top:0,behavior:'instant'});}}
+ tab?.addEventListener('click',e=>{e.preventDefault();setMode(true);});
+ back?.addEventListener('click',e=>{e.preventDefault();setMode(false);});
+ close?.addEventListener('click',()=>setMode(false));
+ document.querySelectorAll('a[href="#expedition"]').forEach(link=>{if(link!==tab)link.addEventListener('click',e=>{e.preventDefault();setMode(true);});});
+ // Any other header destination exits planner mode before normal anchor navigation.
+ document.querySelectorAll('header nav a:not([href="#expedition"]),header .brand,header .nav-cta').forEach(link=>{
+  link.addEventListener('click',()=>{if(document.body.classList.contains('expedition-mode'))setMode(false);});
+ });
+})();
+
+/* Expedition Builder + live destination forecast */
+(function(){
+ const form=document.getElementById('expedition-form');
+ if(!form)return;
+ const startInput=document.getElementById('exp-start');
+ const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+ const minDate=today.toISOString().slice(0,10);startInput.min=minDate;
+ const defaultDate=new Date(today);defaultDate.setDate(defaultDate.getDate()+2);
+ startInput.value=defaultDate.toISOString().slice(0,10);
+ const status=document.getElementById('forecast-status'),forecast=document.getElementById('forecast-content');
+ const attribution=document.getElementById('forecast-attribution'),results=document.getElementById('expedition-results');
+ const forecastPanel=form.parentElement.querySelector('.forecast-panel');
+ const detailsPanel=results.querySelector('.expedition-details');
+ if(forecastPanel&&detailsPanel){const summary=detailsPanel.querySelector('summary');if(summary)summary.after(forecastPanel);}
+ const adventureChoices=[...document.querySelectorAll('.adventure-choice')];
+ adventureChoices.forEach(choice=>choice.addEventListener('click',()=>{
+  const terrain=document.getElementById('exp-terrain');
+  const selectedActivities=(choice.dataset.activities||'').split(',');
+  terrain.value=choice.dataset.terrain;
+  form.querySelectorAll('input[name="activity"]').forEach(input=>{input.checked=selectedActivities.includes(input.value);});
+  const statusMessage=document.getElementById('adventure-picker-status');
+  const activityLabels=selectedActivities.join(' + ');
+  if(statusMessage){
+   statusMessage.textContent='✓ '+choice.querySelector('strong').textContent+' added to your trip planner. Environment: '+terrain.value+'. Activities selected below: '+activityLabels+'. Now choose your destination and dates.';
+   statusMessage.classList.add('is-selected');
+  }
+  adventureChoices.forEach(item=>{item.setAttribute('aria-pressed',String(item===choice));});
+  // Make the handoff obvious: the next section is the planner, with its fields already populated.
+  const heading=form.querySelector('h3');
+  if(heading)heading.textContent='01 / Your '+choice.querySelector('strong').textContent+' trip — finish the details';
+  form.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  const destination=document.getElementById('exp-destination');
+  destination.focus({preventScroll:true});
+  destination.placeholder='Start here — choose a destination for your '+choice.querySelector('strong').textContent.toLowerCase()+'…';
+ }));
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const dateAdd=(date,days)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.toISOString().slice(0,10);};
+ const dateLabel=value=>new Date(value+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+ function renderForecast(data,place,start,end){
+  const days=Array.isArray(data.days)?data.days:[];
+  const max=d=>Math.round(Number(d)||0);
+  const values=days.map(d=>Number(d.tempmax)).filter(Number.isFinite);
+  const lows=days.map(d=>Number(d.tempmin)).filter(Number.isFinite);
+  const rain=Math.max(0,...days.map(d=>Number(d.precipprob)||0));
+  const wind=Math.max(0,...days.map(d=>Number(d.windspeed)||0));
+  status.textContent='Forecast for '+place+' · '+dateLabel(start)+' – '+dateLabel(end);
+  const summary='<div class="forecast-cards"><div class="forecast-day"><div><strong>'+(lows.length?Math.min(...lows):'—')+'°</strong><span>Lowest expected temperature</span></div><div><strong>'+(values.length?Math.max(...values):'—')+'°</strong><span>Highest expected temperature</span></div></div><div class="forecast-day"><div><strong>'+max(rain)+'%</strong><span>Peak daily rain chance</span></div><div><strong>'+max(wind)+' mph</strong><span>Peak daily wind</span></div></div></div>';
+  const daily='<div class="forecast-days">'+days.map(d=>'<div class="forecast-day"><div><strong>'+dateLabel(d.datetime)+'</strong><span>'+esc(d.conditions||'Daily conditions unavailable')+'</span></div><div><strong>'+max(d.tempmin)+'° / '+max(d.tempmax)+'°</strong><span>Rain '+max(d.precipprob)+'% · Wind '+max(d.windspeed)+' mph</span></div></div>').join('')+'</div>';
+  forecast.className='';forecast.innerHTML=summary+daily;attribution.hidden=false;
+ }
+
+ const cache=new Map();
+ async function getForecast(location,start,end){
+  const key=[location.toLowerCase(),start,end].join('|');
+  if(cache.has(key))return cache.get(key);
+  const fields='datetime,tempmax,tempmin,precip,precipprob,windspeed,humidity,conditions,cloudcover';
+  const url='https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/'+encodeURIComponent(location)+'/'+start+'/'+end+'?unitGroup=us&include=days&elements='+fields+'&source=llms&appid=frontera';
+  const response=await fetch(url);
+  if(!response.ok){if(response.status===429)throw new Error('The weather service is busy right now. Please wait a little and try again.');throw new Error('A destination forecast is not available for that search right now. Check the place name and try a nearby town or city.');}
+  const data=await response.json();
+  if(!Array.isArray(data.days)||!data.days.length)throw new Error('No daily forecast was returned for these dates.');
+  cache.set(key,data);return data;
+ }
+ const destinationGuidesPromise=fetch('./data/state-guides.json',{cache:'force-cache'}).then(r=>r.json()).then(d=>Array.isArray(d.states)?d.states:[]).catch(()=>[]);
+ const nrm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+ const slug=value=>nrm(value).replace(/ /g,'-');
+ const destinationImages={
+  california:{hero:'https://www.nps.gov/common/uploads/structured_data/05383E91-AA28-2DDC-AB517507594F9FA6.jpg?maxHeight=800&maxWidth=1200&quality=90',credit:'National Park Service',days:[
+   {title:'Yosemite Valley',text:'Start with the valley floor, waterfalls and classic granite viewpoints.',image:'https://www.nps.gov/common/uploads/structured_data/05383E91-AA28-2DDC-AB517507594F9FA6.jpg?maxHeight=800&maxWidth=1200&quality=90'},
+   {title:'High-country views',text:'Choose a suitable viewpoint or trail based on current road, trail and weather access.',image:'https://www.nps.gov/common/uploads/structured_data/3C84C6CF-1DD8-B71B-0B1C7CB883AA8FB1.jpg?maxHeight=800&maxWidth=1200&quality=90'},
+   {title:'Giant sequoias',text:'Explore Mariposa Grove when seasonal access and shuttle service allow.',image:'https://www.nps.gov/common/uploads/structured_data/3C8560E1-1DD8-B71B-0BD3183636F4B861.jpg?maxHeight=800&maxWidth=1200&quality=90'}
+  ],official:'https://www.nps.gov/yose/index.htm',guide:'./destinations/california.html',name:'Yosemite National Park',sub:'Sierra Nevada · California'},
+ };
+ async function renderDestinationExperience(place,start,duration,activities,group,terrain){
+  const guides=await destinationGuidesPromise;
+  if(!guides.some(x=>x.name==='Arizona'))guides.push({name:'Arizona',abbr:'az',region:'Southwest & Texas',tagline:'Desert canyons, pine forests and high-country lakes',places:['Grand Canyon National Park','Saguaro National Park','Coconino National Forest'],activities:['Hiking','camping','fishing','off-road riding']});
+  if(!guides.some(x=>x.name==='Utah'))guides.push({name:'Utah',abbr:'ut',region:'Rocky Mountains',tagline:'Red-rock country, alpine peaks and extraordinary public lands',places:['Zion National Park','Arches National Park','Canyonlands National Park'],activities:['Hiking','camping','climbing','off-road touring']});
+  const q=nrm(place);
+  let state=guides.find(x=>q===nrm(x.name)||q.split(' ').includes(nrm(x.abbr))||q.includes(nrm(x.name)));
+  if(!state)state=guides.find(x=>(x.places||[]).some(p=>q.includes(nrm(p))||nrm(p).includes(q)));
+  if(!state)state=guides.find(x=>(x.places||[]).some(p=>nrm(p).split(' ').some(w=>w.length>4&&q.includes(w))));
+  const stateName=state?.name||place;
+  const profile=destinationImages[nrm(stateName)]||null;
+  let heroImage=profile?.hero||'',photoCredit=profile?.credit||'Photo: FRONTERA destination guide';
+  if(!heroImage&&state){
+   try{
+    const response=await fetch('./destinations/'+slug(state.name)+'.html',{cache:'force-cache'});
+    if(response.ok){const html=await response.text();const match=html.match(/\.hero\{[^}]*?url\(['"]([^'"]+)['"]\)/s);if(match)heroImage=match[1];const credit=html.match(/<div class="landscape-credit">([^<]+)/i);if(credit)photoCredit=credit[1].trim();}
+   }catch{}
+  }
+  const title=profile?.name||(state?.places?.[0]||place);
+  const description=profile?.sub||(state?.tagline||'A destination worth discovering across the United States.');
+  const official=profile?.official||('https://www.nps.gov/state/'+(state?.abbr||'us')+'/index.htm');
+  const guide=profile?.guide||('./destinations/'+slug(stateName)+'.html');
+  // Pull unique photos from the selected state's own landscape gallery.
+  // Previously every fallback itinerary day reused the same destination hero.
+  let destinationPhotos=[];
+  if(state){
+   try{
+    const response=await fetch('./destinations/'+slug(state.name)+'.html',{cache:'force-cache'});
+    if(response.ok){
+     const html=await response.text();
+     const gallery=html.match(/<figure class="landscape-tile">[\s\S]*?<\/figure>/gi)||[];
+     destinationPhotos=gallery.map(tile=>{
+      const img=tile.match(/<img[^>]+src=["']([^"']+)["'][^>]*>/i);
+      const alt=tile.match(/<img[^>]+alt=["']([^"']*)["']/i);
+      const caption=tile.match(/<figcaption>([\s\S]*?)<\/figcaption>/i);
+      const clean=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+      return img?{image:img[1],alt:clean(alt?.[1])||clean(caption?.[1])||state.name+' landscape'}:null;
+     }).filter(Boolean);
+    }
+   }catch{}
+  }
+  const days=profile?.days||[
+   {title:title,text:'Arrive, get oriented and explore the signature landscape. Check access and current conditions before setting out.',image:destinationPhotos[0]?.image||heroImage,alt:destinationPhotos[0]?.alt},
+   {title:'Trails & open spaces',text:'Choose a route that matches your group, daylight and conditions. Keep a flexible turnaround plan.',image:destinationPhotos[1]?.image||heroImage,alt:destinationPhotos[1]?.alt},
+   {title:'One more outdoor moment',text:'Explore a nearby nature area, waterway or scenic viewpoint before heading home.',image:destinationPhotos[2]?.image||heroImage,alt:destinationPhotos[2]?.alt}
+  ];
+  const activityNames=activities.length?activities:['Explore'];
+  // Activity-led photography: use recognizable photos already curated in FRONTERA's
+  // Fishing & Marine, Off-Road and Experiences collections.
+  const activityPhotoSets=[
+   {terms:['fish','fishing','angler'],images:['https://images.unsplash.com/photo-1571983757398-4bcc2b03ae25?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1656428405664-c8e45ff8e7b4?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['hike','hiking','backpack','trail','trek'],images:['https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['camp','camping','campsite'],images:['https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['kayak','canoe','paddle','raft','river'],images:['https://images.unsplash.com/photo-1656428405664-c8e45ff8e7b4?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['boat','boating','water','snorkel','dive','surf','jet ski'],images:['https://images.unsplash.com/photo-1721798974342-7b2b859493a0?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['off road','offroad','atv','utv','overland','4x4','dirt bike'],images:['https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['bike','cycling','bicycle','mountain bike'],images:['https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1000&q=85']},
+   {terms:['wildlife','bird','nature','animal'],images:['https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=85']}
+  ];
+  const photoForActivity=(activity,index)=>{
+   const value=nrm(activity);
+   const match=activityPhotoSets.find(set=>set.terms.some(term=>value.includes(term)||term.includes(value)));
+   return match?.images[index%match.images.length]||'';
+  };
+  const durationNumber=Math.max(1,Number(duration)||3);
+  const cards=Array.from({length:Math.min(durationNumber,3)},(_,i)=>{
+   const item=days[i%days.length];
+   const act=activityNames[i%activityNames.length];
+   const activityImage=photoForActivity(act,i);
+   const image=activityImage||item.image||destinationPhotos[i]?.image||heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85';
+   const imageAlt=(activityImage?act+' adventure':item.alt)||destinationPhotos[i]?.alt||item.title+' at '+stateName;
+   return '<article class="expedition-day-card"><img loading="lazy" src="'+esc(image)+'" alt="'+esc(imageAlt)+'"><div class="expedition-day-copy"><small>Day '+(i+1)+' · '+esc(act)+'</small><h4>'+esc(item.title)+'</h4><p>'+esc(item.text)+'</p></div></article>';
+  }).join('');
+  const image=heroImage||'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85';
+  const hero=document.getElementById('expedition-destination-image');
+  hero.src=image;hero.alt=title+' outdoor landscape';
+  document.getElementById('expedition-destination-kicker').textContent='Your '+durationNumber+'-day USA adventure';
+  document.getElementById('expedition-destination-title').textContent=title;
+  document.getElementById('expedition-destination-description').textContent=description+' · A suggested starting itinerary shaped around '+activityNames.join(', ').toLowerCase()+'.';
+  document.getElementById('expedition-trip-chips').innerHTML=[stateName,activityNames.join(' · '),durationNumber+' days',dateLabel(start),group+' people'].map(v=>'<span>'+esc(v)+'</span>').join('');
+  document.getElementById('expedition-photo-credit').textContent=photoCredit;
+  document.getElementById('expedition-destination-actions').innerHTML='<a href="'+esc(guide)+'">Explore destination ↗</a><a class="secondary" href="'+esc(official)+'" target="_blank" rel="noopener">Official visitor info ↗</a>';
+  document.getElementById('expedition-day-grid').innerHTML=cards;
+ }
+ function renderQuickWeather(days){
+  const target=document.getElementById('expedition-quick-weather');
+  if(!days?.length){target.innerHTML='<span>🌤 Forecast unavailable for these dates</span><span>Use the trip checklist and confirm local conditions before departure.</span>';return;}
+  const max=Math.max(...days.map(d=>Number(d.tempmax)||0));
+  const min=Math.min(...days.map(d=>Number(d.tempmin)||0));
+  const rain=Math.max(...days.map(d=>Number(d.precipprob)||0));
+  const wind=Math.max(...days.map(d=>Number(d.windspeed)||0));
+  target.innerHTML='<span>🌡 '+Math.round(min)+'°–'+Math.round(max)+'°F</span><span>🌧 Rain chance up to '+Math.round(rain)+'%</span><span>💨 Wind up to '+Math.round(wind)+' mph</span>';
+ }
+ function gearCard(title,items,label){
+  return '<article class="expedition-gear-card"><small>'+esc(label)+'</small><h4>'+esc(title)+'</h4><ul>'+items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></article>';
+ }
+ 
+function buildGear(activities,terrain,days,group){
+  const maxTemp=days.length?Math.max.apply(null,days.map(d=>Number(d.tempmax)||0)):75;
+  const minTemp=days.length?Math.min.apply(null,days.map(d=>Number(d.tempmin)||0)):55;
+  const maxRain=days.length?Math.max.apply(null,days.map(d=>Number(d.precipprob)||0)):0;
+  const totalRain=days.reduce((sum,d)=>sum+(Number(d.precip)||0),0);
+  const maxWind=days.length?Math.max.apply(null,days.map(d=>Number(d.windspeed)||0)):0;
+  const avgHumidity=days.length?days.reduce((sum,d)=>sum+(Number(d.humidity)||0),0)/days.length:60;
+  const rainLikely=maxRain>=40||totalRain>=0.15,hot=maxTemp>=85,cold=minTemp<=45,windy=maxWind>=20,humid=avgHumidity>=75;
+  const cards=[];
+  const core=['Navigation with offline maps and a backup power source','First-aid kit suited to the group and trip','Headlamp, spare batteries and emergency light','Emergency communication plan; cell coverage may be absent'];
+  if(days.length>1||activities.includes('Camping'))core.push('Shelter and sleep system matched to the forecast and group size');
+  cards.push(gearCard('Core expedition kit',core,'Start here'));
+  const clothing=['Moisture-managing base layers','Broken-in footwear with traction suited to the route','Sun protection: hat, sunglasses and broad-spectrum sunscreen'];
+  if(hot)clothing.push('Lightweight sun-protective clothing and extra water capacity for heat');
+  if(cold)clothing.push('Insulating layers, warm hat and gloves; verify sleep-system temperature ratings');
+  if(rainLikely)clothing.push('Reliable rain shell, quick-dry layers and a complete dry change');
+  if(windy)clothing.push('Wind-resistant outer layer and secure protection for exposed sections');
+  if(humid)clothing.push('Breathable quick-dry clothing and moisture-management supplies');
+  cards.push(gearCard('Clothing & protection',clothing,'Adjusted to forecast'));
+  const water=['Water capacity for the route plus a realistic reserve','Treatment method appropriate to likely water contaminants','Electrolytes and a plan to monitor hydration'];
+  if(hot||humid)water.push('Increase heat-management planning; schedule effort around cooler hours');
+  if(rainLikely)water.push('Waterproof storage for food, electronics and spare layers');
+  cards.push(gearCard('Water & essentials',water,'Conditions matter'));
+  if(activities.includes('Hiking'))cards.push(gearCard('Hiking',['Trail footwear matched to terrain and load','Trekking poles where useful for steep or uneven ground','Route map, turnaround time and a realistic exit plan'],'Activity kit'));
+  if(activities.includes('Camping'))cards.push(gearCard('Camp setup',['Shelter appropriate to wind and precipitation exposure','Sleeping pad and sleep system rated for expected low temperatures','Stove, cookware, food storage and waste pack-out kit'],'Activity kit'));
+  if(activities.includes('Rappelling'))cards.push(gearCard('Rappelling / climbing',['Certified specialist climbing equipment selected for the route by a qualified professional','Compatible, inspected equipment and appropriate training','Qualified local guide; this checklist is not a rigging or anchor plan'],'Specialist equipment'));
+  if(activities.includes('Packrafting')||activities.includes('Water sports'))cards.push(gearCard('Water travel',['Packraft or watercraft and paddle suited to route and paddler','Properly fitted activity-appropriate PFD worn on the water','Repair kit, waterproof storage and route-specific safety equipment','Check official river levels, flow and local access before launching'],'Water activity'));
+  if(activities.includes('Overlanding'))cards.push(gearCard('Vehicle & route',['Vehicle inspection, spare tire and tools matched to vehicle','Recovery equipment selected for vehicle and used only with training','Offline route maps, fuel range plan and check-in schedule'],'Overland'));
+  if(activities.includes('Fishing'))cards.push(gearCard('Fishing',['Rod, tackle and line suited to target species and local rules','Required license, permits and fish-handling supplies','Check local closures and catch regulations'],'Activity kit'));
+  if(activities.includes('Paragliding / air sports'))cards.push(gearCard('Air sports',['Activity-specific equipment list from a qualified instructor or certified specialist','Professionally inspected helmet, harness and reserve equipment appropriate to discipline','Confirm training, launch/landing conditions, wind limits and local airspace rules'],'Specialist equipment'));
+  if(windy||rainLikely)cards.push(gearCard('Weather contingencies',['Protect electronics and critical items in waterproof storage','Recheck forecast before departure and during trip','Set conservative turnaround and cancellation criteria'],'Forecast response'));
+  return {cards,hot,cold,rainLikely,windy,humid,maxTemp,minTemp,maxRain,maxWind,avgHumidity,totalRain,group};
+}
+async function renderExpeditionInventory(plan,activities,terrain,duration=1){
+ const wrap=document.getElementById('expedition-products'),grid=document.getElementById('expedition-product-grid');
+ const note=document.getElementById('expedition-inventory-note'),count=document.getElementById('expedition-product-count');
+ wrap.hidden=false;grid.innerHTML='';count.textContent='Checking environment-verified FRONTERA inventory…';
+ const requiredConditions=[];
+ if(plan.hot)requiredConditions.push('hot');
+ if(plan.cold)requiredConditions.push('cold');
+ if(plan.rainLikely)requiredConditions.push('rain');
+ if(plan.windy)requiredConditions.push('wind');
+ if(plan.humid)requiredConditions.push('humid');
+ const clean=value=>String(value??'').trim().toLowerCase();
+ const has=(list,value)=>Array.isArray(list)&&list.some(item=>clean(item)===clean(value));
+ try{
+  const response=await fetch('./data/products.json',{cache:'no-store'});if(!response.ok)throw new Error('Inventory feed unavailable');
+  const products=await loadFronteraCatalog();
+  let ranked=products.filter(p=>{
+   if(p.fit_review_status!=='verified'||!p.fit_reviewed_at||!/^https:\/\//i.test(p.fit_review_source||''))return false;
+   const environmentMatch=has(p.environment_fit,terrain)||has(p.environment_fit,'all-environments');
+   const activityMatch=activities.some(activity=>has(p.activity_fit,activity));
+   const conditionMatch=requiredConditions.every(condition=>has(p.condition_fit,condition)||has(p.condition_fit,'all-season'));
+   return environmentMatch&&activityMatch&&conditionMatch&&/^https:\/\//i.test(p.url||'');
+  }).slice(0,24);
+  let optionalBasecamp=false;
+  if(!ranked.length&&duration>1){
+   const optionalCategories=['shelter','light','trail','cook'];
+   ranked=optionalCategories.map(category=>products.find(p=>p.category===category&&has(p.activities,'Camping')&&/^https:\/\//i.test(p.url||'')&&p.image)).filter(Boolean);
+   optionalBasecamp=ranked.length>0;
+  }
+  if(!ranked.length){
+   count.textContent='Hiking-specific products are being added';
+   note.innerHTML='<strong>No live hiking-specific product matches yet.</strong> We will not show unrelated gear as a recommendation. Your trip plan and activity checklist are ready.';
+   grid.innerHTML='<a class="product-buy" href="#product-finder">Browse the live gear catalog ↗</a>';
+   return;
+  }
+  count.textContent=optionalBasecamp?'Optional basecamp gear · '+ranked.length+' live products':ranked.length+' verified product matches';
+  note.innerHTML=optionalBasecamp?'<strong>Optional basecamp gear.</strong> These are real retailer listings for a vehicle-supported camp setup—not a backpacking gear recommendation. Confirm fit, specifications and availability with the seller.':'<strong>Matched to your selected environment, activities and forecast.</strong> Each listing below has an explicit suitability review. Always confirm current specifications, fitment and availability with the retailer.';
+  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  grid.innerHTML=ranked.map(p=>{
+   const safe=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:'';}catch{return '';}};
+   const url=safe(p.url),img=safe(p.image);
+   const price=p.price===null||p.price===undefined||p.price===''?'See retailer for price':(Number.isFinite(Number(p.price))?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(p.price)):'See retailer for price');
+   return '<article class="expedition-product">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="'+esc(p.name||'Outdoor product')+'">':'<div class="expedition-product-art">FRONTERA / FIELD GEAR</div>')+'<div class="expedition-product-body"><span class="expedition-product-brand">'+esc(p.brand||'Outdoor brand')+'</span><h4>'+esc(p.name||'Product')+'</h4><div class="expedition-product-price">'+esc(price)+'</div><div class="expedition-product-actions"><a href="'+esc(url)+'" target="_blank" rel="sponsored nofollow noopener">View product ↗</a></div></div></article>';
+  }).join('');
+ }catch(error){
+  count.textContent='Inventory temporarily unavailable';
+  note.innerHTML='<strong>We could not load the product catalog.</strong> Your expedition checklist is still available. Please try the inventory match again later.';
+ }
+}
+
+ document.getElementById('expedition-edit-trip')?.addEventListener('click',()=>form.scrollIntoView({behavior:'smooth',block:'start'}));
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  const place=document.getElementById('exp-destination').value.trim();
+  const start=startInput.value,daysCount=Number(document.getElementById('exp-duration').value);
+  const end=dateAdd(start,daysCount-1);
+  const terrain=document.getElementById('exp-terrain').value;
+  const group=document.getElementById('exp-group').value;
+  const activities=[...form.querySelectorAll('input[name="activity"]:checked')].map(input=>input.value);
+  if(!activities.length){status.textContent='Choose at least one activity to build your expedition.';return;}
+  if(start<minDate){status.textContent='Choose today or a future departure date.';return;}
+  const now=new Date();now.setHours(0,0,0,0);
+  const tripStart=new Date(start+'T12:00:00');
+  const daysUntil=Math.round((tripStart-now)/86400000);
+  document.getElementById('exp-submit').disabled=true;
+  document.getElementById('exp-submit').textContent='Building your expedition…';
+  results.classList.add('show');
+  document.getElementById('exp-summary').textContent=place+' · '+daysCount+' days · '+activities.join(', ');
+  await renderDestinationExperience(place,start,daysCount,activities,group,terrain);
+  results.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  document.getElementById('exp-weather-advice').innerHTML='<strong>Checking destination conditions…</strong> Retrieving the available daily forecast and adapting the starter kit.';
+  document.getElementById('exp-gear-list').innerHTML='';
+  forecast.className='forecast-placeholder';
+  forecast.textContent='Checking the forecast for your destination and dates…';
+  attribution.hidden=true;
+  try{
+   if(daysUntil>15)throw new Error('Your trip is more than 15 days away. A dependable daily forecast is not available this far out. We can still build your activity-based starter kit, but return closer to departure for a weather-adjusted list. Seasonal patterns are not a day-specific forecast.');
+   const data=await getForecast(place,start,end);
+   renderForecast(data,place,start,end);
+   renderQuickWeather(data.days);
+   const plan=buildGear(activities,terrain,data.days,group);
+   await renderExpeditionInventory(plan,activities,terrain,daysCount);
+   const signals=[];
+   if(plan.hot)signals.push('Heat: pack sun protection, extra water capacity and a cooler-hour effort plan.');
+   if(plan.cold)signals.push('Cold: add insulation and verify sleep-system ratings against the expected low.');
+   if(plan.rainLikely)signals.push('Rain: add waterproof layers and protect critical gear in dry storage.');
+   if(plan.windy)signals.push('Wind: secure shelter and reassess exposed terrain and launch conditions.');
+   if(plan.humid)signals.push('Humidity: prioritize breathable layers and moisture management.');
+   if(!signals.length)signals.push('No major temperature, rain, wind or humidity trigger was detected in this location-level forecast. Keep checking conditions as departure approaches.');
+   document.getElementById('exp-weather-advice').innerHTML='<strong>Weather-adjusted planning notes</strong><br>'+signals.map(esc).join('<br>');
+   document.getElementById('exp-gear-list').innerHTML=plan.cards.join('');
+  }catch(error){
+   status.textContent='Forecast unavailable for these dates';
+   forecast.className='forecast-placeholder';
+   forecast.innerHTML='<strong>We can still start planning.</strong>'+esc(error.message);
+   renderQuickWeather([]);
+   const fallback=buildGear(activities,terrain,[],group);
+   await renderExpeditionInventory(fallback,activities,terrain,daysCount);
+   document.getElementById('exp-weather-advice').innerHTML='<strong>Activity-based starter kit</strong><br>Weather adjustments are paused until a usable forecast is available. Confirm conditions through official local sources before you go.';
+   document.getElementById('exp-gear-list').innerHTML=fallback.cards.slice(0,Math.max(3,activities.length+1)).join('');
+  }finally{
+   document.getElementById('exp-submit').disabled=false;
+   document.getElementById('exp-submit').textContent='Update my expedition ↗';
+  }
+ });
+})();
+
+loadFronteraProducts();
+</script>
+
+
+<script>
+(function(){
+ const header=document.querySelector('.site-header');
+ if(!header)return;
+ const toggle=header.querySelector('.menu-toggle');
+ const nav=header.querySelector('#site-navigation');
+ if(!toggle||!nav)return;
+ function closeMenu(){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open');toggle.querySelector('.menu-icon').textContent='☰';toggle.querySelector('.menu-label').textContent='Explore menu';}
+ toggle.addEventListener('click',function(){
+  const open=toggle.getAttribute('aria-expanded')!=='true';
+  toggle.setAttribute('aria-expanded',String(open));
+  nav.classList.toggle('is-open',open);
+  toggle.querySelector('.menu-icon').textContent=open?'×':'☰';
+  toggle.querySelector('.menu-label').textContent=open?'Close menu':'Explore menu';
+ });
+ nav.addEventListener('click',function(event){if(event.target.closest('a'))closeMenu();});
+ document.addEventListener('keydown',function(event){if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus();}});
+ window.addEventListener('resize',function(){if(window.innerWidth>980)closeMenu();});
+})();
+</script>
+
+<script src="./assets/frontera-expedition-recommendations.js" defer></script>
+<script src="./assets/frontera-search.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const form=document.getElementById('front-door-search');
+ const field=document.getElementById('front-door-query');
+ if(!form||!field)return;
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  if(typeof window.FRONTERA_OPEN_SEARCH==='function')window.FRONTERA_OPEN_SEARCH(field.value.trim());
+  else document.getElementById('frontera-search-launch')?.click();
+ });
+});
+</script>
+
+<script>
+/* Independent storefront recovery: keeps the core catalog visible if the main app script fails. */
+(function(){
+  if(window.__FRONTERA_CATALOG_RECOVERY__)return;
+  window.__FRONTERA_CATALOG_RECOVERY__=true;
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safe=v=>{try{const u=new URL(v);return u.protocol==='https:'?u.href:'#';}catch{return '#';}};
+  const money=v=>{const n=Number(v);return Number.isFinite(n)&&n>0?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n):'See retailer for price';};
+  async function recover(){
+    const grid=document.getElementById('product-grid');
+    if(!grid||grid.querySelector('.product-card'))return;
+    try{
+      const [baseResponse,topResponse]=await Promise.all([
+        fetch('./data/products.json',{cache:'no-store'}),
+        fetch('./data/topoak-products.json',{cache:'no-store'}).catch(()=>null)
+      ]);
+      if(!baseResponse.ok)throw new Error('Core product file returned '+baseResponse.status);
+      const baseData=await baseResponse.json();
+      const base=Array.isArray(baseData)?baseData:(Array.isArray(baseData.products)?baseData.products:[]);
+      let rows=[];
+      if(topResponse&&topResponse.ok){const data=await topResponse.json();if(Array.isArray(data))rows=data;}
+      const classify=row=>{
+        const n=String(row[0]||'').toLowerCase();
+        if(/rooftop tent|\\btent\\b|awning|annex|shower room|tent room/.test(n))return 'shelter';
+        if(/mattress|sleeping|insulation liner|thermal liner/.test(n))return 'sleep';
+        if(/water tank|water storage|water container/.test(n))return 'water';
+        if(/led|light bar|lighting/.test(n))return 'light';
+        if(/rack|roof bar|crossbar|bracket|mount|ladder|clamp|adapter|hardware|rail/.test(n))return 'vehicles';
+        return row[1]||'other';
+      };
+      const extras=rows.filter(r=>/^https:\/\/www\\.awin1\\.com\/cread\\.php\\?/i.test(String(r[2]||''))&&/[?&]awinmid=108374(?:&|$)/.test(r[2])&&/[?&]awinaffid=3168539(?:&|$)/.test(r[2])).map(r=>({name:r[0],category:classify(r),url:r[2],price:r[3],image:r[4],description:r[5]||'Product details are provided by TopOak Overland.',brand:'TopOak',availability:'In stock',updated_at:'2026-11-26'}));
+      const all=[...base,...extras],seen=new Set(),products=all.filter(p=>{const u=safe(p.url);if(u==='#'||seen.has(u))return false;seen.add(u);return true;});
+      if(!products.length)throw new Error('No usable core product records were found');
+      const labels={shelter:'Shelter & tents',sleep:'Sleep systems',water:'Water & filtration',light:'Lighting',vehicles:'Vehicle systems',offroad:'Off-road',marine:'Marine',fishing:'Fishing',other:'Outdoor gear'};
+      grid.innerHTML=products.map(p=>{
+        const link=safe(p.url),img=safe(p.image),name=esc(p.name||'Outdoor product');
+        return '<article class="product-card">'+(img!=='#'?'<img loading="lazy" src="'+esc(img)+'" alt="'+name+'">':'<div class="product-image-placeholder"><span>FRONTERA / FIELD GEAR</span></div>')+'<div class="product-card-body"><span class="product-category-badge">'+esc(labels[p.category]||p.category||'Outdoor gear')+'</span><span class="product-brand">'+esc(p.brand||'Outdoor brand')+'</span><h3>'+name+'</h3><p>'+esc(p.description||'See retailer for full product details and compatibility.')+'</p><div class="product-price">'+esc(p.display_price||money(p.price))+'</div><div class="product-availability">'+esc(p.availability||'Confirm with retailer')+'</div><div class="product-card-actions"><a class="product-buy" href="'+esc(link)+'" target="_blank" rel="sponsored nofollow noopener">Visit retailer ↗</a></div></div></article>';
+      }).join('');
+      const count=document.getElementById('product-count');if(count)count.textContent=products.length+' products available · catalog recovery mode';
+      const updated=document.getElementById('catalog-updated');if(updated)updated.textContent='Core partner catalog restored. Prices and availability may change.';
+    }catch(error){
+      console.error('FRONTERA catalog recovery failed:',error);
+      const count=document.getElementById('product-count');if(count)count.textContent='Catalog could not be reached';
+      grid.innerHTML='<div class="product-empty"><strong>We could not reach the product files.</strong><p>Please check your connection and try again. The catalog recovery check found: '+esc(error.message)+'</p></div>';
+    }
+  }
+  window.setTimeout(()=>{const grid=document.getElementById('product-grid');if(grid&&!grid.querySelector('.product-card'))recover();},2200);
+})();
+</script>
+
+<script>
+/* Homepage merchandising: a small cross-category sample, independent of the full catalog filters. */
+(function(){
+ const root=document.getElementById('featured-product-grid');
+ if(!root)return;
+ const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const safe=value=>{try{const u=new URL(value,location.href);return u.protocol==='https:'?u.href:'#';}catch{return '#';}};
+ const price=value=>{const n=Number(value);return Number.isFinite(n)&&n>0?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n):'See retailer for price';};
+ const card=p=>{const image=safe(p.image),url=safe(p.url);if(url==='#')return '';return '<a class="featured-product" href="'+esc(url)+'" target="_blank" rel="sponsored nofollow noopener">'+(image!=='#'?'<img loading="lazy" src="'+esc(image)+'" alt="'+esc(p.name)+'">':'<div class="featured-loading">FRONTERA FEATURED</div>')+'<div class="featured-product-copy"><small>'+esc(p.brand||'Outdoor brand')+' · '+esc(p.category_label||p.category||'Outdoor gear')+'</small><strong>'+esc(p.name||'Featured product')+'</strong><span>'+esc(p.display_price||price(p.price))+'</span><span class="featured-product-cta">View at retailer ↗</span></div></a>';};
+ async function load(){
+  try{
+   const urls=['./data/products.json','./data/partner-feeds/utvforge.json','./data/partner-feeds/boats-group-featured.json','./data/partner-feeds/manifest.json'];
+   const responses=await Promise.all(urls.map(url=>fetch(url,{cache:'no-store'}).catch(()=>null)));
+   const parsed=await Promise.all(responses.map(async r=>r&&r.ok?r.json():null));
+   const curated=parsed[0]&&Array.isArray(parsed[0].products)?parsed[0].products:[];
+   const utv=parsed[1]&&Array.isArray(parsed[1].products)?parsed[1].products:[];
+   const boats=parsed[2]&&Array.isArray(parsed[2].products)?parsed[2].products:[];
+   const boatMeta=parsed[3]?.partners?.find(p=>p.brand==='Boats Group');
+   const boatLabel=document.querySelector('#featured-products .featured-spotlight small');
+   if(boatMeta&&boatLabel&&Number(boatMeta.product_count)>0)boatLabel.textContent=Number(boatMeta.product_count).toLocaleString()+' marine listings available';
+   const curatedPicks=curated.filter(p=>p.image&&p.url&&p.category!=='shelter').slice(0,2);
+   const tentPick=curated.find(p=>p.featured&&p.image&&p.url);
+   const utvPicks=utv.filter(p=>p.image&&p.url).slice(0,2);
+   const boatPicks=boats.filter(p=>p.image&&p.url).slice(0,3);
+   const picks=[...boatPicks,...utvPicks,...curatedPicks,...(tentPick?[tentPick]:[])];
+   const seen=new Set();
+   const unique=picks.filter(p=>{const key=p.url;if(!key||seen.has(key))return false;seen.add(key);return true;}).slice(0,8);
+   if(!unique.length){root.innerHTML='<div class="featured-loading">Our featured collections are being refreshed. Explore the categories above while new products arrive.</div>';return;}
+   root.innerHTML=unique.map(card).join('');
+  }catch(error){console.warn('FRONTERA featured shelf could not load:',error);root.innerHTML='<div class="featured-loading">Featured products are temporarily unavailable. The full catalog is still below.</div>';}
+ }
+ const campSpot=document.querySelector('[data-feature-category]');if(campSpot)campSpot.addEventListener('click',()=>{setTimeout(()=>{const button=document.querySelector('#discovery-shortcuts [data-category="shelter"]');if(button)button.click();},250);});
+ load();
+})();
+</script>
+
+</body></html>
+
 <section class="featured-showcase" id="featured-products" aria-labelledby="featured-products-title">
  <div class="wrap">
   <div class="featured-showcase-head"><div><div class="eyebrow">FRONTERA / FEATURED FINDS</div><h2 id="featured-products-title">More than one kind of adventure.</h2></div><p>Take a look around. Discover machines, boats and outdoor gear you might not have come here looking for—but might be glad you found.</p></div>
@@ -901,17 +1680,7 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
   </div>
 </div></section>
 
-<section class="wrap product-finder" id="product-finder">
-  <div class="section-head"><div><div class="eyebrow">The FRONTERA product index</div><h2>Find it. Compare it. Get outside.</h2></div><p>Search participating outdoor brands and retailers by product, category, or useful features. Explore live partner listings with retailer-supplied prices, images, and availability—then confirm final details with the seller.</p></div>
-  <div class="finder-bar"><input id="product-search" type="search" placeholder="Try “camp stove”, “water filter”, or a brand…" aria-label="Search products"><select id="product-category" aria-label="Filter by category"><option value="">All categories</option><option value="shelter">Shelter & tents</option><option value="sleep">Sleep systems</option><option value="apparel">Apparel</option><option value="footwear">Footwear</option><option value="cook">Camp kitchen</option><option value="water">Water & filtration</option><option value="trail">Packs & trail</option><option value="light">Lighting</option><option value="power">Power & electronics</option><option value="navigation">Navigation</option><option value="safety">Safety & first aid</option><option value="offroad">Off-road driving & recovery</option><option value="vehicles">Vehicle systems & fitment</option><option value="storage">Storage</option><option value="marine">Marine & paddling</option><option value="fishing">Fishing</option><option value="food">Camp food</option><option value="other">Other outdoor gear</option></select><select id="product-subcategory" aria-label="Filter by off-road gear type" hidden><option value="">All gear types</option><optgroup label="Off-road driving & recovery"><option>All-terrain tires</option><option>Mud-terrain tires</option><option>Off-road wheels</option><option>Suspension and lift kits</option><option>Bull bars and front bumpers</option><option>Skid plates and underbody armor</option><option>Winches and winch accessories</option><option>Recovery straps and kinetic ropes</option><option>Recovery shackles and connectors</option><option>Traction and recovery boards</option><option>Tire deflators and pressure gauges</option><option>Portable air compressors</option><option>On-board air systems</option><option>Tire repair kits</option><option>Jump starters and battery boosters</option><option>Off-road lighting</option><option>Vehicle jacks and lifting equipment</option></optgroup></select></div>
-  <div class="environment-recommendation" id="environment-recommendation" hidden aria-live="polite"><div><span class="eyebrow">FRONTERA trip match</span><strong id="environment-recommendation-title"></strong><p id="environment-recommendation-copy"></p></div><button type="button" id="clear-environment-recommendation">Show all gear</button></div>
-   <div class="inventory-browse-head"><strong>Explore the inventory by gear type</strong><span>Counts update from the live partner catalog</span></div><div class="discovery-shortcuts" id="discovery-shortcuts" aria-label="Product categories"><button type="button" data-category="">All gear</button><button type="button" data-category="shelter">Shelter & tents</button><button type="button" data-category="sleep">Sleep systems</button><button type="button" data-category="cook">Camp kitchen</button><button type="button" data-category="trail">Packs & trail</button><button type="button" data-category="water">Water</button><button type="button" data-category="light">Lighting</button><button type="button" data-category="power">Power</button><button type="button" data-category="offroad">Off-road & recovery</button><button type="button" data-category="storage">Storage</button><button type="button" data-category="marine">Marine</button><button type="button" data-category="fishing">Fishing</button></div>
-  <div class="finder-tools"><label for="product-sort">Sort products</label><select id="product-sort"><option value="variety">Explore every gear category</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option><option value="newest">Recently updated</option></select><button class="finder-clear" id="clear-product-filters" type="button">Clear filters ↺</button></div>
-  <div class="product-meta"><span id="product-count" aria-live="polite">Loading live partner inventory…</span><span id="catalog-updated">Live retailer prices and availability may change. Confirm details with the seller.</span></div><div class="inventory-mix" id="inventory-mix" aria-live="polite"></div>
-  <div class="compare-tray" id="compare-tray" aria-live="polite"><div class="compare-tray-copy"><strong>Compare products <span id="compare-count">0 selected</span></strong><span id="compare-hint">Choose up to 3 products to compare side by side.</span></div><div class="compare-tray-actions"><button type="button" id="compare-clear">Clear</button><button type="button" class="primary" id="compare-open" disabled>Compare now</button></div></div><p class="compare-status" id="compare-status" role="status" aria-live="polite"></p>
-  <div class="product-grid" id="product-grid" aria-live="polite"><div class="product-empty"><strong>Loading live partner inventory…</strong><p>FRONTERA is connecting to current retailer catalogs. If the products do not appear, refresh the page or explore the field guide while we reconnect.</p><div class="product-empty-actions"><a href="#product-finder">Explore the gear guide ↗</a><a class="secondary" href="#partners">Partner with FRONTERA ↗</a></div></div></div>
-  <p class="price-note">Product information, prices, and availability will be sourced from participating brands or retailers and may change. Always confirm final details on the seller's website. FRONTERA may earn a commission from qualifying purchases at no extra cost to you.</p>
-</section>
+
 <section class="wrap catalog" id="gear"><div class="section-head"><div><div class="eyebrow">The FRONTERA field guide</div><h2>Build your outdoor kit</h2></div><p>Explore the gear categories that make a good trip safer, easier, and more comfortable.</p></div>
 <div class="search"><input id="search" type="search" placeholder="Search tents, stoves, packs, lanterns…" aria-label="Search the gear guide"><button type="button" aria-label="Search the gear guide">⌕</button></div>
 <div class="filters" role="group" aria-label="Filter gear guide by category"><button class="filter active" type="button" data-filter="all" aria-pressed="true">Everything</button><button class="filter" type="button" data-filter="shelter" aria-pressed="false">Shelter</button><button class="filter" type="button" data-filter="sleep" aria-pressed="false">Sleep</button><button class="filter" type="button" data-filter="cook" aria-pressed="false">Cooking</button><button class="filter" type="button" data-filter="light" aria-pressed="false">Lighting</button><button class="filter" type="button" data-filter="trail" aria-pressed="false">Trail & packs</button><button class="filter" type="button" data-filter="safety" aria-pressed="false">Safety</button></div><p class="filter-status" id="gear-filter-status" role="status" aria-live="polite">Showing all gear guide categories.</p>
