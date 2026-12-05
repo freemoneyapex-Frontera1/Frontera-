@@ -52,3 +52,5 @@ jobs:
 
           print(f"Validated {len(products)} curated affiliate products and {len(feed)} tracked TopOak feed rows.")
           PY
+      - name: Run merchant registry and feed-link validation
+        run: python scripts/validate-affiliate-catalog.py
