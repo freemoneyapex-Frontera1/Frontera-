@@ -989,34 +989,59 @@ async function loadFronteraCatalog(){
   const manifest=await manifestResponse.json();
   const partners=Array.isArray(manifest.partners)?manifest.partners:[];
   const allowedCategories=new Set(['shelter','sleep','apparel','footwear','cook','water','trail','light','power','navigation','safety','offroad','vehicles','storage','marine','fishing','food','other']);
-  const partnerResults=await Promise.all(partners.map(async partner=>{
+  const partnerLoads=new Map();
+  const loadPartnerFeed=partner=>{
    const brand=String(partner.brand||'').trim();
    const path=String(partner.feed||'').trim();
-   if(!brand||!/^\.\/data\/partner-feeds\/[a-z0-9-]+\.json$/i.test(path))return [];
-   try{
-    const response=await fetch(path,{cache:'no-store'});
-    if(!response.ok)throw new Error('HTTP '+response.status);
-    const payload=await response.json();
-    const records=Array.isArray(payload)?payload:(Array.isArray(payload.products)?payload.products:[]);
-    return records.filter(product=>{
-     if(!product||!String(product.name||'').trim())return false;
-     if(product.affiliate_status!=='approved'||product.tracking_verified!==true)return false;
-     if(!String(product.merchant_id||'').trim()||!String(product.commission_program||'').trim())return false;
-     try{if(new URL(product.url).protocol!=='https:')return false;}catch{return false;}
-     return true;
-    }).map(product=>({
-     ...product,
-     brand,
-     category:allowedCategories.has(product.category)?product.category:'other',
-     availability:String(product.availability||'See retailer'),
-     updated_at:product.updated_at||payload.updated_at||new Date().toISOString().slice(0,10)
-    }));
-   }catch(error){
-    console.warn('FRONTERA partner feed skipped:',brand,error);
-    return [];
-   }
-  }));
+   if(!brand||!/^\.\/data\/partner-feeds\/[a-z0-9-]+\.json(?:\.gz)?$/i.test(path))return Promise.resolve([]);
+   if(partnerLoads.has(path))return partnerLoads.get(path);
+   const task=(async()=>{
+    try{
+     const response=await fetch(path,{cache:'no-store'});
+     if(!response.ok)throw new Error('HTTP '+response.status);
+     let payload;
+     if(/\.gz$/i.test(path)){
+      if(typeof DecompressionStream!=='function')throw new Error('This browser cannot decompress the partner feed.');
+      const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
+      payload=await new Response(stream).json();
+     }else payload=await response.json();
+     const records=Array.isArray(payload)?payload:(Array.isArray(payload.products)?payload.products:[]);
+     return records.filter(product=>{
+      if(!product||!String(product.name||'').trim())return false;
+      if(product.affiliate_status!=='approved'||product.tracking_verified!==true)return false;
+      if(!String(product.merchant_id||'').trim()||!String(product.commission_program||'').trim())return false;
+      try{if(new URL(product.url).protocol!=='https:')return false;}catch{return false;}
+      return true;
+     }).map(product=>({
+      ...product,
+      brand,
+      category:allowedCategories.has(product.category)?product.category:'other',
+      availability:String(product.availability||'See retailer'),
+      updated_at:product.updated_at||payload.updated_at||new Date().toISOString().slice(0,10)
+     }));
+    }catch(error){
+     partnerLoads.delete(path);
+     console.warn('FRONTERA partner feed skipped:',brand,error);
+     return [];
+    }
+   })();
+   partnerLoads.set(path,task);
+   return task;
+  };
+  const eagerPartners=partners.filter(partner=>partner.lazy!==true);
+  const partnerResults=await Promise.all(eagerPartners.map(loadPartnerFeed));
   extras.push(...partnerResults.flat());
+  const lazyPartners=partners.filter(partner=>partner.lazy===true);
+  window.FRONTERA_LOAD_LAZY_PARTNERS=async function(category,term){
+   const query=String(term||'').trim().toLowerCase();
+   const eligible=lazyPartners.filter(partner=>{
+    const categories=Array.isArray(partner.categories)?partner.categories:[];
+    const terms=Array.isArray(partner.search_terms)?partner.search_terms:[];
+    return (category&&categories.includes(category))||(query.length>=2&&terms.some(item=>query.includes(String(item).toLowerCase())||String(item).toLowerCase().includes(query)));
+   });
+   const loaded=await Promise.all(eligible.map(loadPartnerFeed));
+   return loaded.flat();
+  };
  }
  const key=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const seen=new Set(),merged=[];
@@ -1129,7 +1154,29 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
  function resetFilters(){query.value='';category.value='';const subcategory=document.getElementById('product-subcategory');if(subcategory){subcategory.value='';subcategory.hidden=true;}sort.value='variety';recommendationCategories=null;recommendationLabel='';recommendationPanel.hidden=true;shortcuts.forEach(button=>button.classList.remove('active'));render();}
  document.querySelectorAll('.environment-choice').forEach(link=>link.addEventListener('click',()=>{if(link.dataset.environment)setEnvironmentRecommendation(link.dataset.environment);}));
  document.getElementById('clear-environment-recommendation')?.addEventListener('click',resetFilters);
- query.addEventListener('input',render);category.addEventListener('change',()=>{recommendationCategories=null;recommendationLabel='';recommendationPanel.hidden=true;shortcuts.forEach(button=>button.classList.toggle('active',button.dataset.category===category.value));const sub=document.getElementById('product-subcategory');if(sub){sub.hidden=category.value!=='offroad';sub.value='';}render();});document.getElementById('product-subcategory')?.addEventListener('change',render);sort.addEventListener('change',render);clear.addEventListener('click',resetFilters);
+ const productIdentity=product=>{
+  const merchant=String(product.merchant_id||product.brand||'').trim().toLowerCase();
+  const sku=String(product.merchant_product_id||product.sku||product.aw_product_id||product.id||'').trim().toLowerCase();
+  const url=String(product.url||'').split('#')[0].trim().toLowerCase();
+  return merchant+'|'+(sku?'sku:'+sku:(url?'url:'+url:String(product.name||'').trim().toLowerCase()));
+ };
+ async function ensureLazyPartnerProducts(selectedCategory,term){
+  if(typeof window.FRONTERA_LOAD_LAZY_PARTNERS!=='function')return;
+  const incoming=await window.FRONTERA_LOAD_LAZY_PARTNERS(selectedCategory,term);
+  if(!incoming.length)return;
+  const known=new Set(products.map(productIdentity));
+  let added=0;
+  for(const product of incoming){const id=productIdentity(product);if(id&&!known.has(id)){known.add(id);products.push(product);added++;}}
+  if(added)renderInventoryMix();
+ }
+ let searchLoadTimer;
+ query.addEventListener('input',()=>{
+  render();
+  clearTimeout(searchLoadTimer);
+  const term=query.value.trim();
+  if(term.length>=2)searchLoadTimer=setTimeout(async()=>{await ensureLazyPartnerProducts(category.value,term);render();},220);
+ });
+ category.addEventListener('change',async()=>{recommendationCategories=null;recommendationLabel='';recommendationPanel.hidden=true;shortcuts.forEach(button=>button.classList.toggle('active',button.dataset.category===category.value));const sub=document.getElementById('product-subcategory');if(sub){sub.hidden=category.value!=='offroad';sub.value='';}await ensureLazyPartnerProducts(category.value,'');render();});document.getElementById('product-subcategory')?.addEventListener('change',render);sort.addEventListener('change',render);clear.addEventListener('click',resetFilters);
  shortcuts.forEach(button=>button.addEventListener('click',()=>{recommendationCategories=null;recommendationLabel='';recommendationPanel.hidden=true;category.value=button.dataset.category;const sub=document.getElementById('product-subcategory');if(sub){sub.hidden=category.value!=='offroad';sub.value='';}shortcuts.forEach(item=>item.classList.toggle('active',item===button));render();}));
  try{products=await loadFronteraCatalog();renderInventoryMix();const latest=products.map(item=>item.updated_at).filter(Boolean).sort().pop();updated.textContent=latest?'Catalog last updated: '+new Date(latest).toLocaleDateString():'Awaiting approved partner product feeds';render();syncCompareUI();}
  catch(error){count.textContent='Catalog temporarily unavailable';updated.textContent='Please try again later';grid.innerHTML='<div class="product-empty"><strong>We hit a temporary snag.</strong><p>The product directory could not load right now. Please try again shortly or explore the field guide while we restore it.</p><div class="product-empty-actions"><a href="#product-finder">Explore the gear guide ↗</a></div></div>';}
