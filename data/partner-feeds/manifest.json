@@ -1,27 +1,4 @@
 {
   "version": 2,
-  "partners": [
-    {
-      "brand": "Boats Group",
-      "feed": "./data/partner-feeds/boats-group.json.gz",
-      "lazy": true,
-      "categories": [
-        "marine"
-      ],
-      "search_terms": [
-        "boat",
-        "boats",
-        "motor boat",
-        "motorboats",
-        "yacht",
-        "yachts",
-        "sailboat",
-        "sailboats",
-        "personal watercraft",
-        "pwc",
-        "jet ski",
-        "watercraft"
-      ]
-    }
-  ]
+  "partners": []
 }
