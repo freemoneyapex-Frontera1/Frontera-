@@ -787,7 +787,7 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
  <div class="wrap">
   <div class="featured-showcase-head"><div><div class="eyebrow">FRONTERA / FEATURED FINDS</div><h2 id="featured-products-title">More than one kind of adventure.</h2></div><p>Take a look around. Discover machines, boats and outdoor gear you might not have come here looking for—but might be glad you found.</p></div>
   <div class="featured-spotlights">
-   <a class="featured-spotlight" href="./categories/fishing-marine.html" style="--spotlight-image:url('https://www.searay.com/adobe/dynamicmedia/deliver/dm-aid--759955e3-07d2-4084-9203-2b1a12babfba/2025-sdx-250-sdx250-running-starboard-bow-three-quarter-00369.jpg?preferwebp=true&quality=50&width=900')"><div><small>98,808 marine listings imported</small><strong>Boats & watercraft</strong><span>Explore what's waiting on the water ↗</span></div></a>
+   <a class="featured-spotlight" href="./categories/fishing-marine.html" style="--spotlight-image:url('https://www.searay.com/adobe/dynamicmedia/deliver/dm-aid--759955e3-07d2-4084-9203-2b1a12babfba/2025-sdx-250-sdx250-running-starboard-bow-three-quarter-00369.jpg?preferwebp=true&quality=50&width=900')"><div><small>Explore the full marine inventory</small><strong>Boats & watercraft</strong><span>Explore what's waiting on the water ↗</span></div></a>
    <a class="featured-spotlight" href="./categories/off-road.html" style="--spotlight-image:url('https://cloudinary.poladv.com/dnmadhbfi/image/fetch/f_auto/q_auto/dpr_2/c_fit%2Cw_1700/https%3A/assets.poladv.com/landingHeroImage.url/A7R06859.jpg-547ec670-11d0-4ad8-b9e6-e39cfafcc749')"><div><small>Built for the backcountry</small><strong>Off-road & UTV</strong><span>Machines, upgrades and recovery ↗</span></div></a>
    <a class="featured-spotlight" href="#product-finder" data-feature-category="shelter"><div><small>Camp beyond the ordinary</small><strong>Camp & overland</strong><span>Make the outdoors your basecamp ↗</span></div></a>
   </div>
@@ -1651,12 +1651,12 @@ document.addEventListener('DOMContentLoaded',function(){
  const card=p=>{const image=safe(p.image),url=safe(p.url);if(url==='#')return '';return '<a class="featured-product" href="'+esc(url)+'" target="_blank" rel="sponsored nofollow noopener">'+(image!=='#'?'<img loading="lazy" src="'+esc(image)+'" alt="'+esc(p.name)+'">':'<div class="featured-loading">FRONTERA FEATURED</div>')+'<div class="featured-product-copy"><small>'+esc(p.brand||'Outdoor brand')+' · '+esc(p.category_label||p.category||'Outdoor gear')+'</small><strong>'+esc(p.name||'Featured product')+'</strong><span>'+esc(p.display_price||price(p.price))+'</span><span class="featured-product-cta">View at retailer ↗</span></div></a>';};
  async function load(){
   try{
-   const urls=['./data/products.json','./data/partner-feeds/utvforge.json','./data/partner-feeds/boats-group-featured.json'];
+   const urls=['./data/products.json','./data/partner-feeds/utvforge.json','./data/partner-feeds/boats-group-featured.json','./data/partner-feeds/manifest.json'];
    const responses=await Promise.all(urls.map(url=>fetch(url,{cache:'no-store'}).catch(()=>null)));
    const parsed=await Promise.all(responses.map(async r=>r&&r.ok?r.json():null));
    const curated=parsed[0]&&Array.isArray(parsed[0].products)?parsed[0].products:[];
    const utv=parsed[1]&&Array.isArray(parsed[1].products)?parsed[1].products:[];
-   const boats=parsed[2]&&Array.isArray(parsed[2].products)?parsed[2].products:[];
+   const boats=parsed[2]&&Array.isArray(parsed[2].products)?parsed[2].products:[];\n   const boatMeta=parsed[3]?.partners?.find(p=>p.brand==='Boats Group');\n   const boatLabel=document.querySelector('#featured-products .featured-spotlight small');\n   if(boatMeta&&boatLabel&&Number(boatMeta.product_count)>0)boatLabel.textContent=Number(boatMeta.product_count).toLocaleString()+' marine listings available';
    const curatedPicks=curated.filter(p=>p.image&&p.url&&p.category!=='shelter').slice(0,2);
    const tentPick=curated.find(p=>p.featured&&p.image&&p.url);
    const utvPicks=utv.filter(p=>p.image&&p.url).slice(0,2);
