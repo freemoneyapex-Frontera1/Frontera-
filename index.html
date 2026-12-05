@@ -679,6 +679,8 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
 .featured-loading{grid-column:1/-1;padding:22px;background:#fff;color:#687064;font-size:12px}
 @media(max-width:850px){.featured-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-spotlight{min-height:165px}}
 @media(max-width:560px){.featured-showcase{padding:36px 0}.featured-showcase-head{display:block}.featured-showcase-head p{margin-top:10px}.featured-spotlights{grid-template-columns:1fr 1fr;gap:8px}.featured-spotlight{min-height:145px;padding:12px}.featured-spotlight:last-child{grid-column:1/-1}.featured-spotlight strong{font-size:22px}.featured-product-grid{grid-template-columns:1fr 1fr;gap:8px}.featured-product img{height:125px}.featured-product-copy{padding:10px}.featured-product-copy strong{font-size:16px}.featured-product-copy span{font-size:11px}}
+
+.expedition-stays{margin-top:22px;padding:20px;background:#20372b;border:1px solid #d5ad69;color:#fff}.expedition-stay-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.expedition-stay-links a{display:inline-flex;align-items:center;background:#f8f5ed;color:#18251d;padding:11px 14px;font-size:10px;font-weight:800;text-decoration:none}.expedition-stay-links a:hover{background:#e0b875}.expedition-stay-note{font-size:9px;color:#d1d8ce;line-height:1.7;margin:12px 0 0}
 </style>
 <style id="frontera-discovery-platform">
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -1280,6 +1282,13 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   document.getElementById('expedition-trip-chips').innerHTML=[stateName,activityNames.join(' · '),durationNumber+' days',dateLabel(start),group+' people'].map(v=>'<span>'+esc(v)+'</span>').join('');
   document.getElementById('expedition-photo-credit').textContent=photoCredit;
   document.getElementById('expedition-destination-actions').innerHTML='<a href="'+esc(guide)+'">Explore destination ↗</a><a class="secondary" href="'+esc(official)+'" target="_blank" rel="noopener">Official visitor info ↗</a>';
+   const stayQuery=encodeURIComponent(place);
+   const stayLinks=[
+    {label:'Public campgrounds',url:'https://www.recreation.gov/search?q='+stayQuery},
+    {label:'Private campgrounds & cabins',url:'https://www.hipcamp.com/en-US/search?search='+stayQuery},
+    {label:'Hotels & lodging nearby',url:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('lodging near '+place)}
+   ];
+   document.getElementById('expedition-stay-links').innerHTML=stayLinks.map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener">'+esc(item.label)+' ↗</a>').join('');
   document.getElementById('expedition-day-grid').innerHTML=cards;
  }
  function renderQuickWeather(days){
@@ -1350,20 +1359,30 @@ async function renderExpeditionInventory(plan,activities,terrain,duration=1){
    const conditionMatch=requiredConditions.every(condition=>has(p.condition_fit,condition)||has(p.condition_fit,'all-season'));
    return environmentMatch&&activityMatch&&conditionMatch&&/^https:\/\//i.test(p.url||'');
   }).slice(0,24);
-  let optionalBasecamp=false;
-  if(!ranked.length&&duration>1){
-   const optionalCategories=['shelter','light','trail','cook'];
-   ranked=optionalCategories.map(category=>products.find(p=>p.category===category&&has(p.activities,'Camping')&&/^https:\/\//i.test(p.url||'')&&p.image)).filter(Boolean);
-   optionalBasecamp=ranked.length>0;
+  let catalogSuggestions=false;
+  if(!ranked.length){
+   const categoryMap={
+    'Camping':['shelter','sleep','cook','light','water','storage'],
+    'Hiking':['trail','water','light','safety','navigation','footwear'],
+    'Fishing':['fishing','marine','water','safety'],
+    'Overlanding':['offroad','vehicles','shelter','water','light','storage'],
+    'Packrafting':['marine','water','safety','trail'],
+    'Water sports':['marine','water','safety'],
+    'Rappelling':['safety','trail'],
+    'Paragliding / air sports':['safety','navigation','apparel']
+   };
+   const wanted=new Set(activities.flatMap(activity=>categoryMap[activity]||[]));
+   ranked=products.filter(p=>wanted.has(p.category)&&/^https:\/\//i.test(p.url||'')&&p.image).slice(0,9);
+   catalogSuggestions=ranked.length>0;
   }
   if(!ranked.length){
-   count.textContent='Hiking-specific products are being added';
-   note.innerHTML='<strong>No live hiking-specific product matches yet.</strong> We will not show unrelated gear as a recommendation. Your trip plan and activity checklist are ready.';
-   grid.innerHTML='<a class="product-buy" href="#product-finder">Browse the live gear catalog ↗</a>';
+   count.textContent='No matching listings in the current catalog';
+   note.innerHTML='<strong>FRONTERA does not yet have products in the categories selected for this trip.</strong> Your trip-specific gear checklist is still below. Open the full inventory to see everything currently available.';
+   grid.innerHTML='<a class="product-buy" href="#product-finder">Browse the full gear inventory ↗</a>';
    return;
   }
-  count.textContent=optionalBasecamp?'Optional basecamp gear · '+ranked.length+' live products':ranked.length+' verified product matches';
-  note.innerHTML=optionalBasecamp?'<strong>Optional basecamp gear.</strong> These are real retailer listings for a vehicle-supported camp setup—not a backpacking gear recommendation. Confirm fit, specifications and availability with the seller.':'<strong>Matched to your selected environment, activities and forecast.</strong> Each listing below has an explicit suitability review. Always confirm current specifications, fitment and availability with the retailer.';
+  count.textContent=catalogSuggestions?'Related catalog listings · '+ranked.length+' products':ranked.length+' verified product matches';
+  note.innerHTML=catalogSuggestions?'<strong>Related products currently in the FRONTERA catalog.</strong> These match the selected activity categories, but have not been verified for your exact route, terrain or forecast. Check specifications and compatibility with the seller before choosing.':'<strong>Matched to your selected environment, activities and forecast.</strong> Each listing below has an explicit suitability review. Always confirm current specifications, fitment and availability with the retailer.';
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   grid.innerHTML=ranked.map(p=>{
    const safe=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:'';}catch{return '';}};
@@ -1647,6 +1666,7 @@ document.addEventListener('DOMContentLoaded',function(){
    </section>
    <div class="expedition-quick-weather" id="expedition-quick-weather"><span>🌤 Weather summary will appear here</span></div>
    <section class="expedition-itinerary" aria-labelledby="expedition-itinerary-title"><div class="expedition-itinerary-head"><h3 id="expedition-itinerary-title">Your trip, day by day</h3><p>Three days. A real place. Room to explore.</p></div><div class="expedition-day-grid" id="expedition-day-grid"></div></section>
+    <section class="expedition-stays" aria-labelledby="expedition-stays-title"><div class="expedition-products-head"><h3 id="expedition-stays-title">Places to stay</h3><p>Search current options near your destination</p></div><div class="expedition-stay-links" id="expedition-stay-links"></div><p class="expedition-stay-note">These links open live search results. Check dates, location, fees, rules and availability with the provider.</p></section>
    <div class="expedition-products" id="expedition-products" hidden>
     <div class="expedition-products-head"><h3>Gear to take along</h3><p id="expedition-product-count">Real products matched to your trip</p></div>
     <div class="expedition-inventory-note" id="expedition-inventory-note"><strong>Real products from participating retailers.</strong> Recommendations appear only when we have a relevant listing.</div>
