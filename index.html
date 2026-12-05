@@ -1656,7 +1656,10 @@ document.addEventListener('DOMContentLoaded',function(){
    const parsed=await Promise.all(responses.map(async r=>r&&r.ok?r.json():null));
    const curated=parsed[0]&&Array.isArray(parsed[0].products)?parsed[0].products:[];
    const utv=parsed[1]&&Array.isArray(parsed[1].products)?parsed[1].products:[];
-   const boats=parsed[2]&&Array.isArray(parsed[2].products)?parsed[2].products:[];\n   const boatMeta=parsed[3]?.partners?.find(p=>p.brand==='Boats Group');\n   const boatLabel=document.querySelector('#featured-products .featured-spotlight small');\n   if(boatMeta&&boatLabel&&Number(boatMeta.product_count)>0)boatLabel.textContent=Number(boatMeta.product_count).toLocaleString()+' marine listings available';
+   const boats=parsed[2]&&Array.isArray(parsed[2].products)?parsed[2].products:[];
+   const boatMeta=parsed[3]?.partners?.find(p=>p.brand==='Boats Group');
+   const boatLabel=document.querySelector('#featured-products .featured-spotlight small');
+   if(boatMeta&&boatLabel&&Number(boatMeta.product_count)>0)boatLabel.textContent=Number(boatMeta.product_count).toLocaleString()+' marine listings available';
    const curatedPicks=curated.filter(p=>p.image&&p.url&&p.category!=='shelter').slice(0,2);
    const tentPick=curated.find(p=>p.featured&&p.image&&p.url);
    const utvPicks=utv.filter(p=>p.image&&p.url).slice(0,2);
