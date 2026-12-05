@@ -1,4 +1,28 @@
 {
   "version": 2,
-  "partners": []
+  "partners": [
+    {
+      "brand": "UTVForge",
+      "feed": "./data/partner-feeds/utvforge.json",
+      "lazy": true,
+      "categories": [
+        "offroad",
+        "vehicles",
+        "light"
+      ],
+      "search_terms": [
+        "utvforge",
+        "utv",
+        "krx",
+        "talon",
+        "rzr",
+        "maverick",
+        "defender",
+        "can-am",
+        "polaris",
+        "kawasaki",
+        "side-by-side"
+      ]
+    }
+  ]
 }
