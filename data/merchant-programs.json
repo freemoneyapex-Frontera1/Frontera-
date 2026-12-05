@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-04",
   "purpose": "Internal FRONTERA merchant and commission-control registry. Commission rates and commercial terms are private business information. A supplier approval alone does not authorize product listings: product-level tracking and feed or deep-link permission must also be verified.",
   "merchants": [
     {
@@ -43,22 +43,26 @@
       "notes": "Approved affiliate relationship and tracked general landing page. Do not publish individual product cards until approved catalog/feed and product-level tracking are received and tested."
     },
     {
-      "id": "boat-trader",
-      "name": "Boat Trader",
+      "id": "boats-group",
+      "name": "Boats Group",
       "status": "approved",
       "network": "Awin",
       "advertiser_id": "124170",
       "publisher_id": "3168539",
-      "product_tracking_ready": false,
+      "product_tracking_ready": true,
       "feed": {
-        "status": "not-confirmed",
-        "format": null,
-        "catalog_path": null
+        "status": "active-imported",
+        "format": "Awin CSV gzip",
+        "catalog_path": "data/partner-feeds/boats-group.json.gz",
+        "last_known_snapshot": "2026-12-04"
       },
       "tracking": {
-        "status": "deep-link-not-yet-verified"
+        "domain": "www.awin1.com",
+        "path": "/pclick.php",
+        "publisher_parameter": "a=3168539",
+        "advertiser_parameter": "m=124170"
       },
-      "notes": "Awin approval received. Obtain and test tracking/deep-link access and confirm permission to use listing data/images before adding individual boats."
+      "notes": "Approved Awin advertiser with an active product feed. The importer validates each product deep link for FRONTERA publisher ID 3168539 and advertiser ID 124170 before publishing."
     }
   ],
   "publishing_rule": "A product may appear in the shopping catalog only when its merchant is approved, product_tracking_ready is true, its unique tracked destination is present and validated, and any required feed/content-use permission is confirmed. Do not publish unmonetized shopping listings. Independent and official discovery resources are separate from the shopping catalog."
