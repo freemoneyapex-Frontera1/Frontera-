@@ -122,6 +122,28 @@ def main():
         "updated_at": datetime.now(timezone.utc).date().isoformat(),
         "products": products
     }
+
+    # Build a small, fast homepage showcase separately from the full 98k+ catalog.
+    featured = []
+    seen_images = set()
+    for product in products:
+        image = product.get("image")
+        if not image or not product.get("url"):
+            continue
+        image_key = image.split("?", 1)[0].lower()
+        if image_key in seen_images:
+            continue
+        seen_images.add(image_key)
+        featured.append(product)
+        if len(featured) >= 8:
+            break
+    if len(featured) < 4:
+        raise SystemExit("Not enough image-backed Boats Group listings for the homepage showcase.")
+    featured_path = ROOT / "data" / "partner-feeds" / "boats-group-featured.json"
+    featured_path.write_text(json.dumps({
+        "updated_at": payload["updated_at"],
+        "products": featured
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     fd, temp_name = tempfile.mkstemp(prefix="boats-group-", suffix=".json.gz", dir=OUTPUT.parent)
     os.close(fd)
@@ -140,6 +162,8 @@ def main():
     entry = {
         "brand": "Boats Group",
         "feed": "./data/partner-feeds/boats-group.json.gz",
+        "featured_feed": "./data/partner-feeds/boats-group-featured.json",
+        "product_count": len(products),
         "lazy": True,
         "categories": ["marine"],
         "search_terms": ["boat", "boats", "motor boat", "motorboats", "yacht", "yachts", "sailboat", "sailboats", "personal watercraft", "pwc", "jet ski", "waverunner", "fishing boat", "pontoon", "center console", "bass boat", "cruiser", "watercraft"]
@@ -147,7 +171,7 @@ def main():
     partners[:] = [partner for partner in partners if partner.get("brand") != "Boats Group"]
     partners.append(entry)
     manifest["version"] = max(2, int(manifest.get("version", 1)))
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
     size_mb = OUTPUT.stat().st_size / (1024 * 1024)
     print(f"Imported {len(products):,} Boats Group listings; skipped {skipped:,} non-matching or duplicate rows.")
