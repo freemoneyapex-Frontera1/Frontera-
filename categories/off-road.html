@@ -97,35 +97,13 @@ footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-s
 <article class="experience"><div class="icon" aria-hidden="true">🧭</div><h3>Rentals &amp; guided rides</h3><p>Look for local outfitters, guided tours and rental operators near your destination.</p><a href="../experiences/">Find experiences ↗</a></article>
 <article class="experience"><div class="icon" aria-hidden="true">🛠️</div><h3>Build out your ride</h3><p>Discover tires, suspension, recovery equipment, protection, racks and vehicle-specific upgrades.</p><a href="../index.html#product-finder">Explore outdoor gear ↗</a></article>
 </div>
-<div class="section-head" id="utvforge-products"><div><div class="eyebrow">Approved partner / merchant-supplied catalog</div><h2>UTV upgrades &amp; accessories</h2></div><p>Browse model-specific parts and upgrades from UTVForge. Every product card uses the personal referral link supplied for FRONTERA. Confirm fitment, package contents, current price and availability with the seller before ordering.</p></div>
-<div class="catalog-tools"><label for="utvforge-filter">Find a product <input id="utvforge-filter" type="search" placeholder="Search KRX, Talon, RZR, lighting…"></label><span id="utvforge-count" aria-live="polite">Loading approved listings…</span></div>
-<div class="product-grid" id="utvforge-products-grid" aria-live="polite"></div>
-<p class="mini-note">Catalog snapshot supplied by UTVForge: November 30, 2026. Prices and availability can change. FRONTERA may earn a commission from qualifying purchases through these tracked links, at no additional cost to you. Product images and details are presented from the merchant-supplied affiliate catalog.</p>
+<div class="section-head" id="offroad-catalog"><div><div class="eyebrow">One shared product catalog / approved outdoor partners</div><h2>Shop off-road upgrades</h2></div><p>Explore tracked products from UTVForge and other approved partners in FRONTERA’s central catalog. Search by vehicle model, product type or brand—without jumping between merchant-specific pages.</p></div>
+<div class="notice"><strong>One catalog. More brands. Easier comparisons.</strong><p>Try searching KRX, Talon, RZR, Maverick, lighting, intake kits or other upgrades. New approved partners will appear in the same catalog as their product feeds are connected.</p><a class="btn dark" href="../index.html#product-finder">Browse the FRONTERA product catalog ↗</a></div>
 <div class="actions" style="margin-top:18px"><a class="btn dark" href="../explore/">Explore all 50 states ↗</a><a class="btn" href="../experiences/">Find outdoor experiences ↗</a><a class="btn dark" href="../services/trail-rescue.html">Trail rescue resources ↗</a></div>
 <div class="safety"><div><strong>Ride smart. Know before you go.</strong><p>Check land access, designated routes, vehicle width and sound limits, registration, required safety equipment, weather and fire restrictions. Wear appropriate protective gear, never ride impaired, and stay on authorized routes. Age, licensing and equipment rules vary by location.</p></div><a href="https://www.fs.usda.gov/visit/know-before-you-go/off-highway-vehicles" target="_blank" rel="noopener">OHV guidance ↗</a></div>
 </main>
 <footer>© 2026 FRONTERA · <a href="../explore/">Explore the United States</a> · Everything Outdoors. One Destination.</footer>
-<script id="utvforge-catalog-loader">
-(async function(){
- const grid=document.getElementById('utvforge-products-grid'),filter=document.getElementById('utvforge-filter'),count=document.getElementById('utvforge-count');
- if(!grid)return;
- const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
- try{
-  const response=await fetch('../data/utvforge-products.json');if(!response.ok)throw new Error('Catalog unavailable');
-  const data=await response.json();
-  const render=items=>{
-   grid.innerHTML=items.map(p=>{
-    const price=p.price_min===p.price_max?money(p.price_min):money(p.price_min)+'–'+money(p.price_max);
-    const title=p.name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    return '<article class="product"><div class="product-photo"><img src="'+p.image_url+'" alt="'+title+'" loading="lazy"></div><div class="product-body"><div class="label">UTVForge · Approved affiliate listing</div><h3>'+title+'</h3><div class="price">'+price+'</div><p>Merchant catalog status: '+p.availability+'. Confirm exact vehicle fitment and included components with UTVForge before purchase.</p><a class="btn" href="'+p.referral_url+'" target="_blank" rel="sponsored noopener noreferrer">View product &amp; options ↗</a><a class="fit-link" href="'+p.referral_url+'" target="_blank" rel="sponsored noopener noreferrer">Check seller specifications ↗</a></div></article>';
-   }).join('');
-   count.textContent=items.length+' of '+data.products.length+' approved UTV-related listings';
-  };
-  render(data.products);
-  filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();render(data.products.filter(p=>(p.name+' '+p.id).toLowerCase().includes(q)));});
- }catch(e){count.textContent='Listings could not be loaded. Please try again later.';}
-})();
-</script>
+
 <script>
 (function(){const header=document.querySelector('.site-header');if(!header)return;const toggle=header.querySelector('.menu-toggle');const nav=header.querySelector('#site-navigation');if(!toggle||!nav)return;
 function closeMenu(){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open');toggle.querySelector('.menu-icon').textContent='☰';toggle.querySelector('.menu-label').textContent='Explore menu';}
