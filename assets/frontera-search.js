@@ -29,14 +29,22 @@ routes.push(
 {title:'Arizona boating & water adventures',desc:'Find Arizona boating, paddling, rafting, lake and water-safety resources.',url:'/destinations/arizona.html#arizona-water',keys:'arizona boating boat kayak canoe paddle paddleboard rafting river lake water jet ski watersports'}
 );
 const synonyms={
-ziplining:'zipline zip lines canopy aerial tours',zipline:'ziplining zip lines canopy aerial tours',sandboarding:'sandboard sand boards sand sled sledding dunes',sandboard:'sandboarding sand sled dunes',bird:'birds birdwatching birding binoculars wildlife',birds:'bird birdwatching birding binoculars wildlife',birdwatching:'birds bird birding wildlife',
-fishing:'fish angler anglers tackle rod reel charter',fish:'fishing anglers tackle',
-food:'cooking cook recipes spices camp kitchen meals',cook:'cooking food kitchen grill stove',
-camping:'camp tent shelter sleep sleeping bag campsite',tent:'tents shelter camping',
-atv:'utv offroad off-road rentals tours',utv:'atv offroad off-road rentals',
-phoenix:'arizona',family:'kids beginner accessible easy',
-boat:'boating marine water kayak canoe paddle',
-powersports:'atv utv off-road dirt bike side-by-side vehicles',sidebyside:'utv atv sxs side by side',dirtbike:'dirt bike electric dirt bike motocross'
+// Camping, shelter and camp kitchen
+camping:'camp campsite campsites campground campgrounds tent tents shelter shelters backpacking',camp:'camping campsite campground tents outdoor stay',
+tent:'tents shelter shelters camping campsite bivy bivouac',tents:'tent shelter shelters camping campsite',
+sleepingbag:'sleeping bag sleeping bags sleep system sleeping pad camp bedding',sleep:'sleeping bag sleeping pad hammock camp bed',hammock:'hammocks camping sleep shelter',
+cookware:'camp cookware pots pans cooking set camp kitchen stove',pot:'pots cookware camp cooking',pan:'pans cookware camp cooking',stove:'stoves camp stove burner cooking',grill:'grills barbecue bbq camp cooking',cooler:'coolers ice chest food storage',coffee:'camp coffee percolator kettle camp kitchen',
+// Hiking, trail and cycling
+hiking:'hike hikes trails trekking backpacking boots poles',hike:'hiking trails trekking',backpacking:'backpack packs hiking trekking campsite',trail:'trails hiking mountain biking off road route',trails:'trail hiking trekking mountain bike',bike:'bikes bicycle bicycles cycling mountain bike ebike e-bike',bicycle:'bike bicycles cycling mountain biking',ebike:'e-bike electric bike electric bicycle',e-bike:'ebike electric bike electric bicycle',
+bird:'birds birdwatching birding binoculars wildlife',birds:'bird birdwatching birding wildlife',birdwatching:'birds bird birding wildlife',
+// Off-road, motorsports and vehicles
+atv:'atvs quad quads four wheeler four wheelers utv side by side sxs powersports',quad:'atv atvs four wheeler offroad',utv:'utvs side by side side-by-side sxs rzr ranger can-am polaris offroad',rzr:'utv side by side sxs polaris offroad',sxs:'utv side by side atv powersports',sidebyside:'utv side by side sxs atv',dirtbike:'dirt bike dirt bikes motocross enduro dual sport electric dirt bike',motorcycle:'motorcycles dirt bike dual sport adventure bike',offroad:'off-road ohv 4x4 atv utv trails recovery',offroadtires:'off-road tires atv tires utv tires truck tires',
+powersports:'atv utv off-road dirt bike side-by-side vehicles',
+// Boats, paddling and water sports
+boat:'boats boating marine watercraft yacht yachts pontoon fishing boat sailboat kayak canoe',boats:'boat boating marine watercraft yacht pontoon fishing boat',boating:'boat boats marine watercraft launch ramp marina',yacht:'yachts boats cruisers sailboats',pontoon:'pontoon boat pontoon boats deck boat',jetski:'jet ski jetski personal watercraft pwc waverunner',pwc:'personal watercraft jet ski jetski waverunner',kayak:'kayaks kayaking paddle canoe paddling',canoe:'canoes canoeing kayak paddling',paddleboard:'paddle boards sup stand up paddleboard paddleboarding',sup:'stand up paddleboard paddleboard',raft:'rafting rafts whitewater river packraft',fishing:'fish angler anglers tackle rod reel bait lures fishing boat charter',fish:'fishing anglers tackle rods reels bait lures',// Snow, hunting and other outdoor pursuits
+snowboarding:'snowboard snowboards winter snow sports',skiing:'ski skis alpine cross country snow sports',snowmobile:'snowmobiles sleds winter powersports',hunting:'hunt hunting gear blinds optics game wildlife license',climbing:'rock climbing bouldering harness rope carabiner',diving:'scuba snorkeling snorkel dive mask fins',
+// General
+food:'cooking cook recipes spices camp kitchen meals',cook:'cooking food kitchen grill stove cookware',phoenix:'arizona',family:'kids beginner accessible easy'
 };
 const style=document.createElement('style');
 style.textContent=`
@@ -90,8 +98,8 @@ if(siteNav){
 }
 function tokenize(q){return q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(t=>t.length>1)}
 function expandedTerms(q){const terms=tokenize(q);return [...new Set(terms.concat(terms.flatMap(t=>synonyms[t]?tokenize(synonyms[t]):[])))];}
-function routeScore(route,terms){const hay=(route.title+' '+route.desc+' '+route.keys).toLowerCase();return terms.reduce((n,t)=>n+(hay.includes(t)?(route.title.toLowerCase().includes(t)?4:route.keys.includes(t)?2:1):0),0)}
-function productScore(p,terms){const hay=[p.name,p.brand,p.description,p.category,p.subcategory,...(p.tags||[]),...(p.activities||[]),...(p.activity_fit||[]),...(p.environment_fit||[])].join(' ').toLowerCase();return terms.reduce((n,t)=>n+(hay.includes(t)?(String(p.name||'').toLowerCase().includes(t)?5:2):0),0)+(p.category==='marine'&&terms.some(t=>['boat','boats','boating','yacht','yachts','sailboat','sailboats','pontoon','watercraft','pwc','jetski'].includes(t))?8:0)}
+function routeScore(route,terms){const title=String(route.title||'').toLowerCase(),hay=(title+' '+route.desc+' '+route.keys).toLowerCase();return terms.reduce((n,t)=>n+(hay.includes(t)?(title.includes(t)?5:route.keys.toLowerCase().split(/[^a-z0-9]+/).includes(t)?3:1):0),0)}
+function productScore(p,terms,originalTerms=[]){const name=String(p.name||'').toLowerCase(),hay=[p.name,p.brand,p.description,p.category,p.subcategory,...(p.tags||[]),...(p.activities||[]),...(p.activity_fit||[]),...(p.environment_fit||[])].join(' ').toLowerCase();const exact=originalTerms.reduce((n,t)=>n+(name.includes(t)?12:hay.split(/[^a-z0-9]+/).includes(t)?7:hay.includes(t)?3:0),0);const expanded=terms.filter(t=>!originalTerms.includes(t)).reduce((n,t)=>n+(name.includes(t)?3:hay.split(/[^a-z0-9]+/).includes(t)?2:0),0);return exact+expanded}
 function loadProducts(){
  const root=basePath;
  const a=fetch(root+'data/products.json').then(r=>r.ok?r.json():null).catch(()=>null);
@@ -131,12 +139,16 @@ function render(value){
   results.innerHTML='<div class="fr-search-label">Popular places to start</div>'+picks.map(r=>'<a class="fr-search-result" href="'+esc(routeHref(r.url))+'"><strong>'+esc(r.title)+'</strong><span>'+esc(r.desc)+'</span></a>').join('');
   return;
  }
- const matchedRoutes=routes.map(r=>({r,score:routeScore(r,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
- const matchedProducts=products.map(p=>({p,score:productScore(p,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6);
+ const originalTerms=tokenize(q);
+ const matchedRoutes=routes.map(r=>({r,score:routeScore(r,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
+ const matchedProducts=products.map(p=>({p,score:productScore(p,terms,originalTerms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8);
  if(matchedProducts.length){
-  results.innerHTML+='<div class="fr-search-label">Matching gear & boats</div>'+matchedProducts.map(x=>{const p=x.p;const price=Number(p.price);return '<a class="fr-search-result fr-search-product product-buy" data-product-name="'+esc(p.name||'Outdoor product')+'" data-merchant-name="'+esc(p.brand||'FRONTERA listing')+'" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener noreferrer">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+'<div><strong>'+esc(p.name||'Outdoor product')+'</strong><span>'+esc(p.brand||'FRONTERA listing')+' · '+esc(p.availability||'Check retailer for availability')+'</span></div><div class="fr-search-price">'+(Number.isFinite(price)&&price>0?'&#36;'+price.toLocaleString('en-US',{maximumFractionDigits:2}):'View item')+'</div><span class="fr-search-affiliate-note">FRONTERA may earn a commission on qualifying purchases.</span></a>'}).join('');
+  results.innerHTML+='<div class="fr-search-label">GEAR & VEHICLES</div>'+matchedProducts.map(x=>{const p=x.p;const price=Number(p.price);return '<a class="fr-search-result fr-search-product product-buy" data-product-name="'+esc(p.name||'Outdoor product')+'" data-merchant-name="'+esc(p.brand||'FRONTERA listing')+'" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener noreferrer">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+'<div><strong>'+esc(p.name||'Outdoor product')+'</strong><span>'+esc(p.brand||'FRONTERA listing')+'</span></div><div class="fr-search-price">'+(Number.isFinite(price)&&price>0?'&#36;'+price.toLocaleString('en-US',{maximumFractionDigits:2}):'View item')+'</div></a>'}).join('');
  }
- if(matchedRoutes.length){results.innerHTML+='<div class="fr-search-label">Places, activities & helpful sections</div>'+matchedRoutes.map(x=>'<a class="fr-search-result" href="'+esc(routeHref(x.r.url))+'"><strong>'+esc(x.r.title)+'</strong><span>'+esc(x.r.desc)+'</span></a>').join('')}
+ if(matchedRoutes.length){results.innerHTML+='<div class="fr-search-label">PLACES & ACTIVITIES</div>'+matchedRoutes.map(x=>'<a class="fr-search-result" href="'+esc(routeHref(x.r.url))+'"><strong>'+esc(x.r.title)+'</strong></a>').join('')}
+ const planUrl=routeHref('/')+'?fr-search='+encodeURIComponent(q)+'#expedition';
+ results.innerHTML+='<div class="fr-search-label">NEXT STEP</div><a class="fr-search-result" href="'+esc(planUrl)+'"><strong>PLAN A TRIP ↗</strong></a>';
+ if(!matchedRoutes.length&&!matchedProducts.length){results.innerHTML='<div class="fr-search-result"><strong>No close match yet</strong><span>Try another outdoor term or browse all destinations.</span></div><a class="fr-search-result" href="'+esc(routeHref('/explore/'))+'"><strong>EXPLORE DESTINATIONS ↗</strong></a>'}
  if(!matchedRoutes.length&&!matchedProducts.length){results.innerHTML='<div class="fr-search-result"><strong>Let’s keep exploring.</strong><span>No exact match yet. Try a broader term, or browse destinations and experiences.</span></div><a class="fr-search-result" href="'+esc(routeHref('/explore/'))+'"><strong>Browse Explore USA</strong><span>Start with places and regions.</span></a><a class="fr-search-result" href="'+esc(routeHref('/experiences/'))+'"><strong>Browse outdoor experiences</strong><span>Find guides, rentals and adventures.</span></a>'}
  const activityWords=['fishing','fish','hiking','camping','camp','kayak','paddling','rafting','hunting','atv','utv','offroad','birdwatching','climbing','boating','zipline','ziplining'];
  const locationWords=['arizona','phoenix','tucson','sedona','flagstaff','utah','moab','zion','california','colorado','florida','texas','alaska','maine','montana','arkansas'];
@@ -161,7 +173,7 @@ function goToBestMatch(){
  if(bestRoute){window.location.href=routeHref(bestRoute.item.url);return;}
  window.location.href=routeHref('/explore/');
 }
-searchForm.addEventListener('submit',e=>{e.preventDefault();goToBestMatch()});
+searchForm.addEventListener('submit',e=>{e.preventDefault();render(input.value);results.scrollIntoView({behavior:'smooth',block:'nearest'})});
 button.addEventListener('click',openSearch);close.addEventListener('click',closeSearch);input.addEventListener('input',()=>render(input.value));
 layer.querySelectorAll('.fr-search-chip').forEach(chip=>chip.addEventListener('click',()=>{input.value=chip.textContent;render(input.value);input.focus()}));
 layer.addEventListener('click',e=>{if(e.target===layer)closeSearch()});
