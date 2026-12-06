@@ -91,12 +91,13 @@ if(siteNav){
 function tokenize(q){return q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(t=>t.length>1)}
 function expandedTerms(q){const terms=tokenize(q);return [...new Set(terms.concat(terms.flatMap(t=>synonyms[t]?tokenize(synonyms[t]):[])))];}
 function routeScore(route,terms){const hay=(route.title+' '+route.desc+' '+route.keys).toLowerCase();return terms.reduce((n,t)=>n+(hay.includes(t)?(route.title.toLowerCase().includes(t)?4:route.keys.includes(t)?2:1):0),0)}
-function productScore(p,terms){const hay=[p.name,p.brand,p.description,p.category,...(p.tags||[]),...(p.activities||[]),...(p.activity_fit||[]),...(p.environment_fit||[])].join(' ').toLowerCase();return terms.reduce((n,t)=>n+(hay.includes(t)?(String(p.name||'').toLowerCase().includes(t)?4:2):0),0)}
+function productScore(p,terms){const hay=[p.name,p.brand,p.description,p.category,p.subcategory,...(p.tags||[]),...(p.activities||[]),...(p.activity_fit||[]),...(p.environment_fit||[])].join(' ').toLowerCase();return terms.reduce((n,t)=>n+(hay.includes(t)?(String(p.name||'').toLowerCase().includes(t)?5:2):0),0)+(p.category==='marine'&&terms.some(t=>['boat','boats','boating','yacht','yachts','sailboat','sailboats','pontoon','watercraft','pwc','jetski'].includes(t))?8:0)}
 function loadProducts(){
  const root=basePath;
  const a=fetch(root+'data/products.json').then(r=>r.ok?r.json():null).catch(()=>null);
  const b=fetch(root+'data/topoak-products.json').then(r=>r.ok?r.json():null).catch(()=>null);
- Promise.all([a,b]).then(([base,feed])=>{
+ const c=fetch(root+'data/partner-feeds/boats-group-featured.json').then(r=>r.ok?r.json():null).catch(()=>null);
+ Promise.all([a,b,c]).then(([base,feed,boats])=>{
   const curated=Array.isArray(base)?base:(base&&Array.isArray(base.products)?base.products:[]);
    // Feed rows are eligible only when the exact TopOak Awin merchant and publisher IDs are present.
    const extras=Array.isArray(feed)?feed.map(row=>{
@@ -106,9 +107,10 @@ function loadProducts(){
       && /(?:\?|&)awinaffid=3168539(?:&|$)/.test(trackingUrl);
     return {name:row[0],category:row[1],url:trackingUrl,price:row[3],image:row[4],availability:row[5],brand:'TopOak Overland',merchant_id:'topoak-overland',affiliate_status:approvedTopOakTracking?'approved':'unverified',commission_program:approvedTopOakTracking?'Awin 108374':null,tracking_verified:approvedTopOakTracking};
    }):[];
+  const boatProducts=boats&&Array.isArray(boats.products)?boats.products:[];
   const seen=new Set();
    const isCommissionReady=p=>p&&p.affiliate_status==='approved'&&p.tracking_verified===true&&Boolean(p.merchant_id)&&Boolean(p.commission_program)&&/^https:\/\//i.test(String(p.url||''));
-   products=curated.concat(extras).filter(p=>{
+   products=curated.concat(extras,boatProducts).filter(p=>{
     if(!isCommissionReady(p))return false;
     const key=String(p.url||p.name||'').toLowerCase();
     if(!key||seen.has(key))return false;
@@ -131,10 +133,10 @@ function render(value){
  }
  const matchedRoutes=routes.map(r=>({r,score:routeScore(r,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
  const matchedProducts=products.map(p=>({p,score:productScore(p,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6);
- if(matchedRoutes.length){results.innerHTML+='<div class="fr-search-label">Places, activities & helpful sections</div>'+matchedRoutes.map(x=>'<a class="fr-search-result" href="'+esc(routeHref(x.r.url))+'"><strong>'+esc(x.r.title)+'</strong><span>'+esc(x.r.desc)+'</span></a>').join('')}
  if(matchedProducts.length){
-  results.innerHTML+='<div class="fr-search-label">Gear & products</div>'+matchedProducts.map(x=>{const p=x.p;const price=Number(p.price);return '<a class="fr-search-result fr-search-product product-buy" data-product-name="'+esc(p.name||'Outdoor product')+'" data-merchant-name="'+esc(p.brand||'FRONTERA listing')+'" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener noreferrer">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+'<div><strong>'+esc(p.name||'Outdoor product')+'</strong><span>'+esc(p.brand||'FRONTERA listing')+' · '+esc(p.availability||'Check retailer for availability')+'</span></div><div class="fr-search-price">'+(Number.isFinite(price)&&price>0?'&#36;'+price.toLocaleString('en-US',{maximumFractionDigits:2}):'View item')+'</div><span class="fr-search-affiliate-note">FRONTERA may earn a commission on qualifying purchases.</span></a>'}).join('');
+  results.innerHTML+='<div class="fr-search-label">Matching gear & boats</div>'+matchedProducts.map(x=>{const p=x.p;const price=Number(p.price);return '<a class="fr-search-result fr-search-product product-buy" data-product-name="'+esc(p.name||'Outdoor product')+'" data-merchant-name="'+esc(p.brand||'FRONTERA listing')+'" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener noreferrer">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+'<div><strong>'+esc(p.name||'Outdoor product')+'</strong><span>'+esc(p.brand||'FRONTERA listing')+' · '+esc(p.availability||'Check retailer for availability')+'</span></div><div class="fr-search-price">'+(Number.isFinite(price)&&price>0?'&#36;'+price.toLocaleString('en-US',{maximumFractionDigits:2}):'View item')+'</div><span class="fr-search-affiliate-note">FRONTERA may earn a commission on qualifying purchases.</span></a>'}).join('');
  }
+ if(matchedRoutes.length){results.innerHTML+='<div class="fr-search-label">Places, activities & helpful sections</div>'+matchedRoutes.map(x=>'<a class="fr-search-result" href="'+esc(routeHref(x.r.url))+'"><strong>'+esc(x.r.title)+'</strong><span>'+esc(x.r.desc)+'</span></a>').join('')}
  if(!matchedRoutes.length&&!matchedProducts.length){results.innerHTML='<div class="fr-search-result"><strong>Let’s keep exploring.</strong><span>No exact match yet. Try a broader term, or browse destinations and experiences.</span></div><a class="fr-search-result" href="'+esc(routeHref('/explore/'))+'"><strong>Browse Explore USA</strong><span>Start with places and regions.</span></a><a class="fr-search-result" href="'+esc(routeHref('/experiences/'))+'"><strong>Browse outdoor experiences</strong><span>Find guides, rentals and adventures.</span></a>'}
  const activityWords=['fishing','fish','hiking','camping','camp','kayak','paddling','rafting','hunting','atv','utv','offroad','birdwatching','climbing','boating','zipline','ziplining'];
  const locationWords=['arizona','phoenix','tucson','sedona','flagstaff','utah','moab','zion','california','colorado','florida','texas','alaska','maine','montana','arkansas'];
@@ -153,7 +155,7 @@ function goToBestMatch(){
  const terms=expandedTerms(q);
  const bestRoute=routes.map(r=>({item:r,score:routeScore(r,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)[0];
  const bestProduct=products.map(p=>({item:p,score:productScore(p,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)[0];
- if(bestProduct&&(!bestRoute||bestProduct.score>bestRoute.score)){
+ if(bestProduct&&(!bestRoute||bestProduct.score>bestRoute.score||(bestProduct.item.category==='marine'&&terms.some(t=>['boat','boats','boating','yacht','yachts','sailboat','sailboats','pontoon','watercraft','pwc','jetski'].includes(t))))){
   const target=bestProduct.item.url||routeHref('/#product-finder');window.open(target,'_blank','noopener');return;
  }
  if(bestRoute){window.location.href=routeHref(bestRoute.item.url);return;}
