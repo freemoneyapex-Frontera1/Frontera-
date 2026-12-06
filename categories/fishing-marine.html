@@ -58,6 +58,14 @@ footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-s
 .discovery-start-grid .adventure:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:560px){.discovery-start-grid .adventure{min-height:170px}.journey-bridge{justify-content:flex-start;gap:8px;font-size:9px}.journey-bridge i{font-size:13px}}
 </style>
+<style id="boats-group-listing-styles">
+#boats-group-listings .product{min-width:0}
+#boats-group-listings .product-photo{background-color:#e6e1d6}
+#boats-group-listings .product-body .boat-type{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:6px}
+#boats-group-listings .product-body .boat-price{font-size:17px;font-weight:800;margin:5px 0 10px}
+#boats-group-listings .product-body .btn{margin-top:auto}
+#boats-group-listings .boat-disclosure{font-size:9px;color:var(--muted);margin:9px 0 0}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -88,9 +96,10 @@ footer{background:var(--ink);color:#bfc5b8;text-align:center;padding:24px;font-s
 </div>
 <div class="journey-bridge" aria-label="Your water adventure in four steps"><span>Choose your water</span><i aria-hidden="true">→</i><span>Find your gear or ride</span><i aria-hidden="true">→</i><span>Choose a place or guide</span><i aria-hidden="true">→</i><span>Launch your day</span></div>
 <div class="section-head" id="gear"><div><div class="eyebrow">Partner listings</div><h2>Fishing &amp; marine gear</h2></div><p>We're building this catalog around approved merchants and verified referral links. Product recommendations will appear here as partner inventory and tracking are confirmed.</p></div>
-<div class="mini-note">FRONTERA does not publish untracked commercial product links. Check back as our approved fishing and marine catalog grows.</div>
+<div class="mini-note">Live Boats Group listings. Prices and availability are supplied by the seller and may change.</div>
+<div class="product-grid" id="boats-group-listings" aria-live="polite"><p class="mini-note">Loading available boats and watercraft…</p></div>
 
-<section class="ride-strip" id="watercraft"><div><div class="eyebrow">Want something with a motor?</div><h2>Explore complete boats &amp; watercraft</h2><p>We're developing a verified directory for complete boats, personal watercraft and rentals. Commercial providers will be listed only when FRONTERA has an approved relationship and a verified referral path. Always verify vessel condition, licensing, registration, safety equipment and local operating rules with the provider.</p></div><div class="ride-links"><span>Verified boat and watercraft listings coming soon.</span></div></section>
+<section class="ride-strip" id="watercraft"><div><div class="eyebrow">Want something with a motor?</div><h2>Explore complete boats &amp; watercraft</h2><p>Browse real boats from participating sellers, then use the trip planner for charters, rentals and guided water adventures. Always verify vessel condition, licensing, registration, safety equipment and local operating rules with the provider.</p></div><div class="ride-links"><a href="#boats-group-listings">Browse available boats<span>Current seller listings</span></a><a href="#rentals">Find charters &amp; rentals<span>Plan your day on the water</span></a></div></section>
 
 <div class="section-head" id="rentals"><div><div class="eyebrow">Don't own a boat? No problem.</div><h2>Find a captain, rental or guided trip</h2></div><p>We're building a nationwide discovery directory for fishing charters, boat rentals and guided water experiences. Provider listings will be added when approved referral arrangements and trackable links are in place.</p></div>
 <div class="experience-grid"><article class="experience"><div class="icon" aria-hidden="true">🎣</div>
@@ -117,4 +126,22 @@ nav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();})
 })();
 </script>
 <script src="../assets/frontera-search.js" defer></script>
+<script>
+(async function(){
+ const grid=document.getElementById('boats-group-listings');if(!grid)return;
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=value=>{const n=Number(value);return Number.isFinite(n)&&n>0?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n):'See seller for price';};
+ try{
+  const response=await fetch('../data/partner-feeds/boats-group-featured.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('Boat listings unavailable');
+  const data=await response.json();
+  const boats=(Array.isArray(data.products)?data.products:[]).filter(p=>p.affiliate_status==='approved'&&p.tracking_verified===true&&p.merchant_id==='boats-group'&&/^https:\/\//i.test(String(p.url||'')));
+  if(!boats.length)throw new Error('No verified boat listings available');
+  grid.innerHTML=boats.map(p=>{
+   const type=String(p.subcategory||'Boats & watercraft').split('>').pop().trim();
+   return '<article class="product"><div class="product-photo" style="background-image:url(\''+esc(p.image||'')+'\')"></div><div class="product-body"><span class="boat-type">'+esc(type)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.description||'View vessel details, specifications and seller information.')+'</p><div class="boat-price">'+money(p.price)+'</div><a class="btn" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener noreferrer">View boat ↗</a><p class="boat-disclosure">FRONTERA may earn a commission on qualifying purchases.</p></div></article>';
+  }).join('');
+ }catch(error){grid.innerHTML='<p class="mini-note">Boat listings are temporarily unavailable. Please try again shortly.</p>';console.warn('FRONTERA Boats Group listings:',error);}
+})();
+</script>
 </body></html>
