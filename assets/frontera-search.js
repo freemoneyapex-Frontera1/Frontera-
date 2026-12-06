@@ -59,6 +59,12 @@ style.textContent=`
 #frontera-search-panel p{color:#6b7066;font-size:13px;margin:0 0 18px}
 #frontera-search-form{display:flex;gap:8px;align-items:stretch}#frontera-search-input{flex:1;min-width:0;padding:16px;border:1px solid #cfc8b8;background:#fff;color:#18251d;font:16px 'DM Sans',sans-serif}#frontera-search-submit{border:0;background:#18251d;color:#fff;padding:0 22px;font:800 11px 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}#frontera-search-submit:hover,#frontera-search-submit:focus{background:#b85e3c;outline:2px solid #d5ad69;outline-offset:2px}@media(max-width:430px){#frontera-search-form{flex-direction:column}#frontera-search-submit{padding:13px}}
 #frontera-search-results{display:grid;gap:8px;margin-top:16px}
+.fr-search-filters{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 4px}
+.fr-search-filter{border:1px solid #cfc8b8;background:#fff;color:#18251d;border-radius:24px;padding:8px 12px;font:700 10px 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.fr-search-filter[aria-pressed="true"]{background:#18251d;color:#fff;border-color:#18251d}
+.fr-search-filter:focus{outline:2px solid #b85e3c;outline-offset:2px}
+.fr-search-filter-count{opacity:.7;margin-left:4px}
+
 .fr-search-label{font:700 10px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#77796d;margin:12px 0 2px}
 .fr-search-result{display:block;background:#fff;border:1px solid #ded8ca;padding:14px 16px;text-decoration:none;color:#18251d}
 .fr-search-result:hover,.fr-search-result:focus{border-color:#b85e3c;outline:2px solid #d5ad69}
@@ -133,36 +139,55 @@ function loadProducts(){
 function openSearch(query=''){layer.classList.add('open');input.value=String(query||'');render(input.value);setTimeout(()=>input.focus(),30)}
 window.FRONTERA_OPEN_SEARCH=openSearch;
 function closeSearch(){layer.classList.remove('open');button.focus()}
+let selectedSearchFilter='all';
+function categoryLabel(value){
+ const v=String(value||'').toLowerCase();
+ const labels={marine:'Boats & Watercraft',water:'Water & Paddling',shelter:'Tents & Shelter',sleep:'Sleep Systems',kitchen:'Camp Kitchen',camp_kitchen:'Camp Kitchen',offroad:'Off-Road & Recovery',vehicle:'Vehicles & Powersports',powersports:'Vehicles & Powersports',fishing:'Fishing',lighting:'Lighting',power:'Power',packs:'Packs & Trail',storage:'Storage',hunting:'Hunting',cycling:'Bikes & Cycling'};
+ if(labels[v])return labels[v];
+ return v.split(/[_-]+/).filter(Boolean).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ')||'Other Gear';
+}
 function render(value){
- const q=value.trim();const terms=expandedTerms(q);
+ const q=value.trim(),terms=expandedTerms(q);
  results.innerHTML='';
  if(!q){
-  const picks=routes.filter(r=>['Explore destinations across the USA','Outdoor experiences','Gear finder','Fishing & Marine','Camp cooking & food'].includes(r.title));
+  selectedSearchFilter='all';
+  const picks=routes.filter(r=>['Explore destinations across the USA','Outdoor experiences','Gear finder','Boats & Watercraft','Camp cooking & food'].includes(r.title));
   results.innerHTML='<div class="fr-search-label">Popular places to start</div>'+picks.map(r=>'<a class="fr-search-result" href="'+esc(routeHref(r.url))+'"><strong>'+esc(r.title)+'</strong><span>'+esc(r.desc)+'</span></a>').join('');
   return;
  }
  const originalTerms=tokenize(q);
- const matchedRoutes=routes.map(r=>({r,score:routeScore(r,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
- const matchedProducts=products.map(p=>({p,score:productScore(p,terms,originalTerms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8);
- if(matchedProducts.length){
-  results.innerHTML+='<div class="fr-search-label">GEAR & VEHICLES</div>'+matchedProducts.map(x=>{const p=x.p;const price=Number(p.price);return '<a class="fr-search-result fr-search-product product-buy" data-product-name="'+esc(p.name||'Outdoor product')+'" data-merchant-name="'+esc(p.brand||'FRONTERA listing')+'" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener noreferrer">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+'<div><strong>'+esc(p.name||'Outdoor product')+'</strong><span>'+esc(p.brand||'FRONTERA listing')+'</span></div><div class="fr-search-price">'+(Number.isFinite(price)&&price>0?'&#36;'+price.toLocaleString('en-US',{maximumFractionDigits:2}):'View item')+'</div></a>'}).join('');
+ const matchedRoutes=routes.map(r=>({r,score:routeScore(r,terms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8);
+ const matchedProducts=products.map(p=>({p,score:productScore(p,terms,originalTerms)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,40);
+ const productGroups=new Map();
+ matchedProducts.forEach(x=>{const raw=x.p.category||x.p.subcategory||'other';const label=categoryLabel(raw);if(!productGroups.has(label))productGroups.set(label,[]);productGroups.get(label).push(x)});
+ const filters=[{id:'all',label:'All results',count:matchedProducts.length+matchedRoutes.length+1},{id:'products',label:'Gear & vehicles',count:matchedProducts.length},{id:'places',label:'Places & activities',count:matchedRoutes.length}];
+ [...productGroups.keys()].sort().forEach(label=>filters.push({id:'cat:'+label,label,count:productGroups.get(label).length}));
+ const active=filters.some(f=>f.id===selectedSearchFilter)?selectedSearchFilter:'all';
+ results.innerHTML='<div class="fr-search-label">FILTER BY CATEGORY</div><div class="fr-search-filters" role="group" aria-label="Filter search results">'+filters.map(f=>'<button type="button" class="fr-search-filter" data-search-filter="'+esc(f.id)+'" aria-pressed="'+(active===f.id?'true':'false')+'">'+esc(f.label)+'<span class="fr-search-filter-count">'+f.count+'</span></button>').join('')+'</div>';
+ const showProducts=active==='all'||active==='products'||active.startsWith('cat:');
+ const visibleProducts=active.startsWith('cat:')?(productGroups.get(active.slice(4))||[]):(showProducts?matchedProducts:[]);
+ const showPlaces=active==='all'||active==='places';
+ if(visibleProducts.length){
+  results.innerHTML+='<div class="fr-search-label">GEAR & VEHICLES</div>'+visibleProducts.slice(0,16).map(x=>{const p=x.p,price=Number(p.price);return '<a class="fr-search-result fr-search-product product-buy" data-product-name="'+esc(p.name||'Outdoor product')+'" data-merchant-name="'+esc(p.brand||'FRONTERA listing')+'" href="'+esc(p.url)+'" target="_blank" rel="sponsored noopener noreferrer">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+'<div><strong>'+esc(p.name||'Outdoor product')+'</strong><span>'+esc(p.brand||'FRONTERA listing')+'</span></div><div class="fr-search-price">'+(Number.isFinite(price)&&price>0?'&#36;'+price.toLocaleString('en-US',{maximumFractionDigits:2}):'View item')+'</div></a>'}).join('');
  }
- if(matchedRoutes.length){results.innerHTML+='<div class="fr-search-label">PLACES & ACTIVITIES</div>'+matchedRoutes.map(x=>'<a class="fr-search-result" href="'+esc(routeHref(x.r.url))+'"><strong>'+esc(x.r.title)+'</strong></a>').join('')}
- const planUrl=routeHref('/')+'?fr-search='+encodeURIComponent(q)+'#expedition';
- results.innerHTML+='<div class="fr-search-label">NEXT STEP</div><a class="fr-search-result" href="'+esc(planUrl)+'"><strong>PLAN A TRIP ↗</strong></a>';
- if(!matchedRoutes.length&&!matchedProducts.length){results.innerHTML='<div class="fr-search-result"><strong>No close match yet</strong><span>Try another outdoor term or browse all destinations.</span></div><a class="fr-search-result" href="'+esc(routeHref('/explore/'))+'"><strong>EXPLORE DESTINATIONS ↗</strong></a>'}
- if(!matchedRoutes.length&&!matchedProducts.length){results.innerHTML='<div class="fr-search-result"><strong>Let’s keep exploring.</strong><span>No exact match yet. Try a broader term, or browse destinations and experiences.</span></div><a class="fr-search-result" href="'+esc(routeHref('/explore/'))+'"><strong>Browse Explore USA</strong><span>Start with places and regions.</span></a><a class="fr-search-result" href="'+esc(routeHref('/experiences/'))+'"><strong>Browse outdoor experiences</strong><span>Find guides, rentals and adventures.</span></a>'}
- const activityWords=['fishing','fish','hiking','camping','camp','kayak','paddling','rafting','hunting','atv','utv','offroad','birdwatching','climbing','boating','zipline','ziplining'];
- const locationWords=['arizona','phoenix','tucson','sedona','flagstaff','utah','moab','zion','california','colorado','florida','texas','alaska','maine','montana','arkansas'];
- const hasActivity=terms.some(t=>activityWords.includes(t));
- const hasPlace=terms.some(t=>locationWords.includes(t));
- const hasTripContext=terms.some(t=>['weekend','family','kids','trip','stay','lodging','hotel','cabin','rental','guide','charter'].includes(t));
- if((hasActivity&&hasPlace)||(hasActivity&&hasTripContext)||terms.length>=4){
+ if(showPlaces&&matchedRoutes.length){
+  results.innerHTML+='<div class="fr-search-label">PLACES & ACTIVITIES</div>'+matchedRoutes.map(x=>'<a class="fr-search-result" href="'+esc(routeHref(x.r.url))+'"><strong>'+esc(x.r.title)+'</strong></a>').join('');
+ }
+ if(active==='all'||active==='places'){
   const planUrl=routeHref('/')+'?fr-search='+encodeURIComponent(q)+'#expedition';
-  results.innerHTML+='<div class="fr-search-label">Make it an adventure</div><a class="fr-search-result" href="'+esc(planUrl)+'"><strong>Build this adventure ↗</strong><span>Carry your search into the FRONTERA expedition planner and start shaping your trip.</span></a>';
+  results.innerHTML+='<div class="fr-search-label">NEXT STEP</div><a class="fr-search-result" href="'+esc(planUrl)+'"><strong>PLAN A TRIP ↗</strong></a>';
  }
- if(!catalogReady){results.innerHTML+='<div id="frontera-search-hint">Loading the latest product catalog…</div>'}
+ if(!matchedRoutes.length&&!matchedProducts.length){
+  results.innerHTML='<div class="fr-search-result"><strong>No close match yet</strong><span>Try another outdoor term or browse destinations and experiences.</span></div><a class="fr-search-result" href="'+esc(routeHref('/explore/'))+'"><strong>Browse Explore USA ↗</strong></a><a class="fr-search-result" href="'+esc(routeHref('/experiences/'))+'"><strong>Browse outdoor experiences ↗</strong></a>';
+ }
+ if(!catalogReady)results.innerHTML+='<div id="frontera-search-hint">Loading the latest product catalog…</div>';
 }
+results.addEventListener('click',e=>{
+ const filter=e.target.closest('[data-search-filter]');
+ if(!filter)return;
+ selectedSearchFilter=filter.getAttribute('data-search-filter')||'all';
+ render(input.value);
+});
 const searchForm=layer.querySelector('#frontera-search-form');
 function goToBestMatch(){
  const q=input.value.trim();if(!q){input.focus();return;}
