@@ -1,0 +1,21 @@
+name: Awin master feed discovery
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/awin-master-discovery.yml'
+      - 'scripts/discover_awin_feeds.py'
+  schedule:
+    - cron: '35 12 * * *'
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Discover approved feeds
+        env:
+          AWIN_MASTER_FEED_URL: ${{ secrets.AWIN_MASTER_FEED_URL }}
+        run: python3 scripts/discover_awin_feeds.py
