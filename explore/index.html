@@ -56,6 +56,9 @@
 }
 @media(prefers-reduced-motion:reduce){.site-header nav a{transition:none!important}}
 
+
+/* Guided state + activity discovery */
+.discovery-guide{max-width:1120px;margin:0 auto 34px;background:#fff;border:1px solid var(--line);padding:clamp(20px,4vw,34px);box-shadow:0 10px 28px rgba(30,40,30,.06)}.discovery-guide h2{font-size:clamp(30px,4vw,42px);margin:8px 0}.discovery-guide>p{color:#696e64;font-size:13px;margin:0 0 20px}.discovery-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.discovery-controls label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#65705f}.discovery-controls select{width:100%;min-width:0;padding:13px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:13px 'DM Sans',sans-serif}.discovery-output{margin-top:18px;padding:18px;background:var(--sand);display:none}.discovery-output.is-visible{display:block}.discovery-output h3{font-size:25px;margin:0 0 6px}.discovery-output p{font-size:12px;color:#596257;margin:0 0 12px}.discovery-place-list{display:flex;flex-wrap:wrap;gap:8px}.discovery-place-list a{background:#fff;padding:9px 12px;font-size:11px;font-weight:700;border:1px solid var(--line)}.discovery-place-list a:hover{background:var(--forest);color:#fff}.discovery-empty{font-size:12px;color:#743b29}@media(max-width:650px){.discovery-controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -65,7 +68,12 @@
 <main id="main-content">
 <section class="hero"><div class="hero-inner"><div class="eyebrow">The national outdoor network</div><h1>FIND YOUR NEXT <em>FRONTIER.</em></h1><p>From the Pacific coast to the Appalachian Mountains, from desert trails to northern lakes, FRONTERA is being built to connect people with outdoor gear, places, local businesses and experiences across the United States.</p><a class="btn" href="#regions">Explore the United States ↗</a></div></section>
 <section class="national-welcome"><div class="national-welcome-inner"><div class="eyebrow">From one horizon to the next</div><h2>America is full of places<br>that make you feel alive.</h2><p>Find the landscapes, communities, and outdoor experiences that make every state worth exploring.</p><a href="#regions" class="btn">Choose your region ↓</a></div></section>
-<section class="section"><div class="wrap"><div class="intro"><div class="eyebrow">Our footprint</div><h2>50 states. Countless ways outside.</h2><p>FRONTERA is a nationwide platform. We organize discovery by region and state so visitors can find relevant destinations and businesses wherever they live or plan to travel. Every state now has its own FRONTERA outdoor guide, with destination starting points, activity ideas and official planning resources. Explore the map by region or jump straight to a state.</p></div><div class="regions" id="regions">
+<section class="section"><div class="wrap"><div class="intro"><div class="eyebrow">Our footprint</div><h2>50 states. Countless ways outside.</h2><p>FRONTERA is a nationwide platform. We organize discovery by region and state so visitors can find relevant destinations and businesses wherever they live or plan to travel. Every state now has its own FRONTERA outdoor guide, with destination starting points, activity ideas and official planning resources. Explore the map by region or jump straight to a state.</p></div><section class="discovery-guide" aria-labelledby="discovery-guide-title">
+<div class="eyebrow">A better way to find your outside</div><h2 id="discovery-guide-title">Where do you want to explore?</h2><p>Choose a state, narrow it by the kind of adventure you want, then pick a park or destination to get started.</p>
+<div class="discovery-controls"><label for="discovery-state">1. Choose a state<select id="discovery-state"><option value="">Select a state</option></select></label><label for="discovery-activity">2. Choose an activity<select id="discovery-activity" disabled><option value="">All outdoor activities</option></select></label><label for="discovery-place">3. Choose a destination (optional)<select id="discovery-place" disabled><option value="">Show destinations in this state</option></select></label></div>
+<div class="discovery-output" id="discovery-output" aria-live="polite"><h3 id="discovery-result-title"></h3><p id="discovery-result-copy"></p><div class="discovery-place-list" id="discovery-place-list"></div></div>
+</section>
+<div class="regions" id="regions">
 <article class="region"><h3>Pacific & West</h3><p>Coastlines, forests, deserts, islands and mountain country.</p><a href="../destinations/alaska.html">Alaska ↗</a><a href="../destinations/california.html">California ↗</a><a href="../destinations/hawaii.html">Hawaii ↗</a><a href="../destinations/arizona.html">Arizona ↗</a><a href="../destinations/oregon.html">Oregon ↗</a><a href="../destinations/washington.html">Washington ↗</a><a href="../destinations/nevada.html">Nevada ↗</a><a class="btn" href="../destinations/arizona.html">Explore Arizona ↗</a></article>
 <article class="region"><h3>Southwest & Texas</h3><p>Red rock, big skies, rivers, ranch country and wide-open terrain.</p><a href="../destinations/new-mexico.html">New Mexico ↗</a><a href="../destinations/texas.html">Texas ↗</a><a href="../destinations/oklahoma.html">Oklahoma ↗</a><a href="../destinations/arkansas.html">Arkansas ↗</a><a href="../destinations/louisiana.html">Louisiana ↗</a><span class="eyebrow">Choose a state guide above ↗</span></article>
 <article class="region"><h3>Rocky Mountains</h3><p>Alpine lakes, high country, snow sports and backroads.</p><a href="../destinations/colorado.html">Colorado ↗</a><a href="../destinations/idaho.html">Idaho ↗</a><a href="../destinations/montana.html">Montana ↗</a><a href="../destinations/wyoming.html">Wyoming ↗</a><a href="../destinations/utah.html">Utah ↗</a><span class="eyebrow">Regional directories expanding</span></article>
@@ -98,4 +106,34 @@
 </script>
 
 <script src="../assets/frontera-search.js" defer></script>
+
+<script>
+(function(){
+ const stateSelect=document.getElementById('discovery-state'),activitySelect=document.getElementById('discovery-activity'),placeSelect=document.getElementById('discovery-place'),output=document.getElementById('discovery-output'),title=document.getElementById('discovery-result-title'),copy=document.getElementById('discovery-result-copy'),links=document.getElementById('discovery-place-list');
+ if(!stateSelect||!activitySelect||!placeSelect)return;
+ const norm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();
+ const slug=value=>norm(value).replace(/ /g,'-');let states=[];
+ const option=(value,label)=>'<option value="'+String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+label+'</option>';
+ function update(){
+  const state=states.find(item=>item.name===stateSelect.value);if(!state){output.classList.remove('is-visible');activitySelect.disabled=true;placeSelect.disabled=true;return;}
+  const activity=activitySelect.value;const places=state.places||[];const selectedPlace=placeSelect.value;
+  const filtered=activity?places:places;
+  title.textContent=selectedPlace||state.name+' outdoor guide';
+  copy.textContent=state.tagline+'. '+(activity?'Explore '+activity.toLowerCase()+' ideas and destinations in '+state.name+'.':'Choose an activity to narrow the ideas, or select a destination below.');
+  links.innerHTML=filtered.map(place=>'<a href="../destinations/'+slug(state.name)+'.html#destinations">'+place+' ↗</a>').join('')+'<a href="../destinations/'+slug(state.name)+'.html">Open '+state.name+' guide ↗</a>';
+  if(selectedPlace){title.textContent=selectedPlace+', '+state.name;copy.textContent='Destination starting point for '+(activity?activity.toLowerCase():'outdoor discovery')+'. Check the official land manager for current access, alerts, permits and conditions.';}
+  output.classList.add('is-visible');
+ }
+ fetch('../data/state-guides.json',{cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error('State guide unavailable');return response.json();}).then(data=>{
+  states=Array.isArray(data.states)?data.states:[];
+  stateSelect.innerHTML='<option value="">Select a state</option>'+states.map(state=>option(state.name,state.name)).join('');
+  stateSelect.addEventListener('change',()=>{
+   const state=states.find(item=>item.name===stateSelect.value);activitySelect.innerHTML='<option value="">All outdoor activities</option>';
+   placeSelect.innerHTML='<option value="">Show destinations in this state</option>';
+   if(state){const activities=[...new Set((state.activities||[]).map(value=>String(value).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));activitySelect.innerHTML+='<option>'+activities.map(value=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;')) .join('</option><option>')+'</option>';placeSelect.innerHTML+='<option>'+ (state.places||[]).map(value=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('</option><option>')+'</option>';activitySelect.disabled=false;placeSelect.disabled=false;}else{activitySelect.disabled=true;placeSelect.disabled=true;}
+   update();
+  });activitySelect.addEventListener('change',update);placeSelect.addEventListener('change',update);
+ }).catch(()=>{output.classList.add('is-visible');title.textContent='Destination guide temporarily unavailable';copy.textContent='Please choose a state from the regional directory below.';});
+})();
+</script>
 </body></html>
