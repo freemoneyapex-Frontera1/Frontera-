@@ -1,0 +1,1302 @@
+{
+  "Alabama|Lake Guntersville": {
+    "path": "assets/state-photos/a84612d753b71610ccd1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Guntersville,_Alabama.png",
+    "article": "https://en.wikipedia.org/wiki/Guntersville_Lake",
+    "author": "Clark019",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "a84612d753b71610ccd15b38db12336782faa414c6ebb7b92607770f7de1908f",
+    "approved": false
+  },
+  "Alabama|Gulf State Park": {
+    "path": "assets/state-photos/9ff9bd1c76057cbf0fbf.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Morning_at_Gulf_State_Park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Gulf_State_Park",
+    "author": "Jodybwiki",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "9ff9bd1c76057cbf0fbf07fff4c98e70f689250548992954e133726981cae04e",
+    "approved": false
+  },
+  "Alabama|Little River Canyon": {
+    "path": "assets/state-photos/97ed4cfcfadf82c3d3cc.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Little_River_Canyon_National_Park,Gaylesville,AL.jpg",
+    "article": "https://en.wikipedia.org/wiki/Little_River_Canyon_National_Preserve",
+    "author": "Richard A. Weaver",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "97ed4cfcfadf82c3d3cc034986dc6a5126d6fdd26f1d3ec2e1586497bec7f097",
+    "approved": false
+  },
+  "Alaska|Kenai River": {
+    "path": "assets/state-photos/30d6be0188c3c1819f72.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kenai_River.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kenai_River",
+    "author": "Frank K. from Anchorage, Alaska, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "30d6be0188c3c1819f727e1fa105024e1f6897df2b44e77499dcf2c9dd4197f7",
+    "approved": false
+  },
+  "Alaska|Chugach State Park": {
+    "path": "assets/state-photos/64882a628b49725831e5.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bashful_Peak.jpg",
+    "article": "https://en.wikipedia.org/wiki/Chugach_State_Park",
+    "author": "Paxson Woelber",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "64882a628b49725831e5e9f7e907e2ac3ebc130871825e586f78c1613c299a93",
+    "approved": false
+  },
+  "Alaska|Denali State Park": {
+    "path": "assets/state-photos/bec3343eed22bacfc55e.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Alaska_range.jpg",
+    "article": "https://en.wikipedia.org/wiki/Denali_State_Park",
+    "author": "1brownsfan",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "bec3343eed22bacfc55efa2188c76b161b3cf6cb450e116cc8c70aabfeb186d4",
+    "approved": false
+  },
+  "Arizona|Superstition Mountains": {
+    "path": "assets/state-photos/11232f01808c6e0430c3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_Superstition_Mountains_from_Lost_Dutchman_State_Park_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Superstition_Mountains",
+    "author": "Beyond My Ken",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "11232f01808c6e0430c39ee93bcfbe2fe155082ac03d564565dd576e4e555c54",
+    "approved": false
+  },
+  "Arkansas|Lake Ouachita State Park": {
+    "path": "assets/state-photos/66d2c46a4a684123fa0b.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sun_set_over_Lake_Ouachita_Arkansas_1580685252.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Ouachita_State_Park",
+    "author": "Tiffani Sineath from Shreveport, LA, USA, upload by Herrick",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "66d2c46a4a684123fa0bd19c9018bc8b3005dd345c42b0b7294db936e40eb794",
+    "approved": false
+  },
+  "Arkansas|Petit Jean State Park": {
+    "path": "assets/state-photos/0318ef6040ae02b36892.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cedar_Falls_Trail,_Petit_Jean_State_Park_010.jpg",
+    "article": "https://en.wikipedia.org/wiki/Petit_Jean_State_Park",
+    "author": "Brandonrush",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "0318ef6040ae02b368928f0289a501e78b6c03a2a862adb75a655334e06dfa44",
+    "approved": false
+  },
+  "California|Lake Tahoe": {
+    "path": "assets/state-photos/aed23c8de472d7c8441a.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tahoe_North_Shore_from_the_East_Shore.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Tahoe",
+    "author": "Lara Farhadi",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "aed23c8de472d7c8441a7f9799c59ff275d7d42a823ceb9621408c04164f0f31",
+    "approved": false
+  },
+  "California|Big Basin Redwoods State Park": {
+    "path": "assets/state-photos/53c39c6d9b870b0ca863.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2025-08-10_15_39_15_Coast_Redwoods_five_years_after_the_CZU_Lightning_Complex_fires_along_the_Redwood_Loop_Trail_within_Big_Basin_Redwoods_State_Park_in_Santa_Cruz_County,_California.jpg",
+    "article": "https://en.wikipedia.org/wiki/Big_Basin_Redwoods_State_Park",
+    "author": "Famartin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "53c39c6d9b870b0ca863de893e7d884fa180c2a1d2657fe9543e03aea0374417",
+    "approved": false
+  },
+  "California|Joshua Tree National Park": {
+    "path": "assets/state-photos/cd4c971e4a667f395f8f.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Joshua_Tree_-_Cyclops_%2B_Potato_Head_-_Sunrise.jpg",
+    "article": "https://en.wikipedia.org/wiki/Joshua_Tree_National_Park",
+    "author": "Jarek Tuszyński",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "cd4c971e4a667f395f8f5774c62241d23ed3fc46bd16e5ff2987448e373dabe5",
+    "approved": false
+  },
+  "Colorado|Blue Mesa Reservoir": {
+    "path": "assets/state-photos/3754a5b3d72df39e8064.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bluemesa.JPG",
+    "article": "https://en.wikipedia.org/wiki/Blue_Mesa_Reservoir",
+    "author": "Photographer and original uploader is/was Nationalparks at en.wikipedia",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sha256": "3754a5b3d72df39e8064d145cb6116e4187dfca98f3385fcc1f86f17484b3224",
+    "approved": false
+  },
+  "Colorado|Eleven Mile State Park": {
+    "path": "assets/state-photos/489c14d7a41b91f6b591.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Eleven_Mile_State_Park_2024.JPG",
+    "article": "https://en.wikipedia.org/wiki/Eleven_Mile_State_Park",
+    "author": "Jeffrey Beall",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "sha256": "489c14d7a41b91f6b59147f1080cff1d6b5ad0cc168f4be285a966fa4b9b569a",
+    "approved": false
+  },
+  "Colorado|Garden of the Gods": {
+    "path": "assets/state-photos/34c3ea0403c8e1b8785d.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Gods_(6174065038).jpg",
+    "article": "https://en.wikipedia.org/wiki/Garden_of_the_Gods",
+    "author": "John Fowler from Placitas, NM, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "34c3ea0403c8e1b8785daef178c20ed11c0e39bb6512d9e6c8fab840b55413d6",
+    "approved": false
+  },
+  "Connecticut|Candlewood Lake": {
+    "path": "assets/state-photos/0fb6e795c7768f1ff542.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Candlewood,_Connecticut_LCCN2012631637.tif",
+    "article": "https://en.wikipedia.org/wiki/Candlewood_Lake",
+    "author": "Carol M. Highsmith",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "0fb6e795c7768f1ff54275c70551374fb857782c71ac7493d41dfbec9cd0fd25",
+    "approved": false
+  },
+  "Connecticut|Hammonasset Beach State Park": {
+    "path": "assets/state-photos/4336d43c2fba0824985d.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hammonasset_12.JPG",
+    "article": "https://en.wikipedia.org/wiki/Hammonasset_Beach_State_Park",
+    "author": "rickpilot_2000",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "4336d43c2fba0824985db02f89a771d0ef97445ecac8cbc6ea6a3d102d4dd589",
+    "approved": false
+  },
+  "Connecticut|Sleeping Giant State Park": {
+    "path": "assets/state-photos/ce4b19704be85cc40609.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:SlGiant.jpg",
+    "article": "https://en.wikipedia.org/wiki/Sleeping_Giant_(Connecticut)",
+    "author": "Ken Gallager at English Wikipedia",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "ce4b19704be85cc406095b799d47bdbfedb8b0def3f3ef302c7707544d5cada0",
+    "approved": false
+  },
+  "Delaware|Indian River Inlet": {
+    "path": "assets/state-photos/2725ec6d0374a8ec16a8.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_River_Inlet_Bridge_Aerial.jpg",
+    "article": "https://en.wikipedia.org/wiki/Indian_River_(Delaware)",
+    "author": "Jameson Harrington",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "2725ec6d0374a8ec16a80060adf0865346fe786ee000921f9959cc30664c4aa1",
+    "approved": false
+  },
+  "Delaware|Cape Henlopen State Park": {
+    "path": "assets/state-photos/1780314c0a1d5a164ea1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cape_Henlopen_State_Park_beach_looking_north_July_2022.jpeg",
+    "article": "https://en.wikipedia.org/wiki/Cape_Henlopen_State_Park",
+    "author": "Dough4872",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "1780314c0a1d5a164ea1113e4e319c595e42f2b390f87f7b6f47ea1d9be25d72",
+    "approved": false
+  },
+  "Delaware|White Clay Creek State Park": {
+    "path": "assets/state-photos/7f309fcda6e38a95c09a.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chambers_House,_White_Clay_Creek,_DE.jpg",
+    "article": "https://en.wikipedia.org/wiki/White_Clay_Creek_State_Park",
+    "author": "Zeete",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "7f309fcda6e38a95c09aab54b8ae846187abcb52ece9a15d8430b26541f2b969",
+    "approved": false
+  },
+  "Florida|Lake Okeechobee": {
+    "path": "assets/state-photos/d10e19bef6f67eb3a000.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Florida_Lac_Okeechobee.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Okeechobee",
+    "author": "NASA",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "d10e19bef6f67eb3a0009ba9c92d99ef1fda33b235ef0ca6881a37db215517ae",
+    "approved": false
+  },
+  "Florida|Bahia Honda State Park": {
+    "path": "assets/state-photos/046b2d724b0f6849613c.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bahia_Honda_State_Park_(9189349800).jpg",
+    "article": "https://en.wikipedia.org/wiki/Bahia_Honda_Key",
+    "author": "KimonBerlin",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "046b2d724b0f6849613c4b981561f513a0450463c7023f877ef148a28384880f",
+    "approved": false
+  },
+  "Florida|Paynes Prairie Preserve State Park": {
+    "path": "assets/state-photos/2ec57d1889790518553b.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Paynes_Prairie_Preserve_State_Park_25.jpg",
+    "article": "https://en.wikipedia.org/wiki/Paynes_Prairie_Preserve_State_Park",
+    "author": "Operator 16",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sha256": "2ec57d1889790518553bc7191b0750bd0905b0d265d5cd8444f6d5d90b26e591",
+    "approved": false
+  },
+  "Georgia|Lake Lanier": {
+    "path": "assets/state-photos/c2866154180982c5f10f.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_lanier_satellite_map.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Lanier",
+    "author": "http://www.terraprints.com",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "sha256": "c2866154180982c5f10f9fffe1fcf172a833f575091ddc2eada387db84fbd8c3",
+    "approved": false
+  },
+  "Georgia|Cloudland Canyon State Park": {
+    "path": "assets/state-photos/7683f11bc6b750928751.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cloudland_Waterfall_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Cloudland_Canyon_State_Park",
+    "author": "Ronmacal at English Wikipedia",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "7683f11bc6b75092875182db42b408a6c3c96c3d706064f7719efd807805ea67",
+    "approved": false
+  },
+  "Georgia|Tallulah Gorge State Park": {
+    "path": "assets/state-photos/f66a7f58bcf7ca10ccfd.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tallulah_Gorge_view_from_an_overlook,_May_2017_1.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tallulah_Gorge_State_Park",
+    "author": "Thomson200",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sha256": "f66a7f58bcf7ca10ccfde26bfb482b8610b5f7398a179d410b63e3681d51b79f",
+    "approved": false
+  },
+  "Hawaii|Kōkeʻe State Park": {
+    "path": "assets/state-photos/2d4b9d10382eee033f97.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kalalau_Valley_viewed_from_the_Na_Pali_Kona_Forest_Reserve_Pihea_Trail.jpg",
+    "article": "https://en.wikipedia.org/wiki/K%C5%8Dke%CA%BBe_State_Park",
+    "author": "Gh5046 at English Wikipedia",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "2d4b9d10382eee033f9795040b235b870423234587f8a815415687f63d0997c6",
+    "approved": false
+  },
+  "Hawaii|Hawaiʻi Volcanoes National Park": {
+    "path": "assets/state-photos/aef22f8f38a0f28a32cd.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:P%C4%81hoehoe_and_Aa_flows_at_Hawaii.jpg",
+    "article": "https://en.wikipedia.org/wiki/Hawai%CA%BBi_Volcanoes_National_Park",
+    "author": "Brocken Inaglory",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "aef22f8f38a0f28a32cd514e1ce631ed624989e74bce4f7d454cb715b36ff75d",
+    "approved": false
+  },
+  "Idaho|Henrys Lake": {
+    "path": "assets/state-photos/f0356e8de7d1cd7df68a.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Us-id-fremont-henrys-lake-aerial.jpg",
+    "article": "https://en.wikipedia.org/wiki/Henrys_Lake",
+    "author": "Idaho Parks",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "f0356e8de7d1cd7df68ad4ea958ab1e62f1fdfa45dc5ec4a67723dda6fb52a09",
+    "approved": false
+  },
+  "Idaho|Redfish Lake": {
+    "path": "assets/state-photos/98f4cea068ea30fd2615.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Redfish_Lake,_Sawtooth_Range,_Idaho.jpg",
+    "article": "https://en.wikipedia.org/wiki/Redfish_Lake",
+    "author": "HalcyonToast",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "98f4cea068ea30fd261599e6c8e3c83ee0c132ce8045498a642a1d6c33e94649",
+    "approved": false
+  },
+  "Idaho|City of Rocks National Reserve": {
+    "path": "assets/state-photos/53220c335056e99df2d1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:City_of_Rocks_NR_view_072617.jpg",
+    "article": "https://en.wikipedia.org/wiki/City_of_Rocks_National_Reserve",
+    "author": "wilson44691",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sha256": "53220c335056e99df2d1f8d96b2cab265bbfd9e6c74f51f5e3734ad93806539c",
+    "approved": false
+  },
+  "Illinois|Lake Shelbyville": {
+    "path": "assets/state-photos/17f82106ed6a4e1dbe43.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:USACE_Shelbyville_Dam_and_Lake.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Shelbyville",
+    "author": "U.S. Army Corps of Engineers, photographer not specified or unknown",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "17f82106ed6a4e1dbe43765077e848ad27314ca0c8a94d055f6d7f195e4f579b",
+    "approved": false
+  },
+  "Illinois|Pere Marquette State Park": {
+    "path": "assets/state-photos/2fdd89096af91cd433cf.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pere_Marquette_Park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Pere_Marquette_State_Park",
+    "author": "Quentin Melson",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "2fdd89096af91cd433cf660cc48d2146c12a0762171772d6f316c88dff0f76da",
+    "approved": false
+  },
+  "Illinois|Starved Rock State Park": {
+    "path": "assets/state-photos/2dcb83b4dfcba2f854a3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Starved_Rock_Illinois_on_Illinois_River.jpg",
+    "article": "https://en.wikipedia.org/wiki/Starved_Rock_State_Park",
+    "author": "Chris Light (talk)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "2dcb83b4dfcba2f854a36cac37beac032d3f7bfb25f94634308b50c52abd6bd6",
+    "approved": false
+  },
+  "Indiana|Patoka Lake": {
+    "path": "assets/state-photos/0ca70670642f6ba7af4b.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Patoka_Lake,_Indiana_4.JPG",
+    "article": "https://en.wikipedia.org/wiki/Patoka_Lake",
+    "author": "Sarah Ewart",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "0ca70670642f6ba7af4bcd3292c7265453a60ca68bc86dba4211d225d986f9b9",
+    "approved": false
+  },
+  "Indiana|Brown County State Park": {
+    "path": "assets/state-photos/5914c3900696c1c7a644.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:HesitationPoint1.JPG",
+    "article": "https://en.wikipedia.org/wiki/Brown_County_State_Park",
+    "author": "MrGreenBean (talk)",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "5914c3900696c1c7a6447ae48d992cfcd26fd741853fae648b51a4041e0a2ecc",
+    "approved": false
+  },
+  "Indiana|Turkey Run State Park": {
+    "path": "assets/state-photos/e66570dfb31b5a87bff1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sugar_Creek_Turkey_Run_SP,_IN_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Turkey_Run_State_Park",
+    "author": "Daniel Schwen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "e66570dfb31b5a87bff1bbb8a3144ab1f24888fbf9e864a370871b26e693fa9f",
+    "approved": false
+  },
+  "Iowa|Ledges State Park": {
+    "path": "assets/state-photos/4e9e630f76e7357df0a8.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:LedgesStateParkBridge.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ledges_State_Park",
+    "author": "McGhiever",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "4e9e630f76e7357df0a8cd6c08b18f46f28d565f07decfe27a0719cbb38e6ab3",
+    "approved": false
+  },
+  "Iowa|Maquoketa Caves State Park": {
+    "path": "assets/state-photos/37352cc5404f2650bfd8.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Maquoketa_Caves_02.jpg",
+    "article": "https://en.wikipedia.org/wiki/Maquoketa_Caves_State_Park",
+    "author": "Gardner.glen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "37352cc5404f2650bfd8c53c6d284fdb77d60eda6790e4ac6552b226341b1311",
+    "approved": false
+  },
+  "Kansas|Milford Lake": {
+    "path": "assets/state-photos/254c0254a760efec64ab.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Map_of_Clay_Co,_Ks,_USA.png",
+    "article": "https://en.wikipedia.org/wiki/Milford_Lake",
+    "author": "Designed and published by the Kansas Department of Transportation.",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "254c0254a760efec64ab774f173b6e90b2a05956cbe880658c6e42ccde240367",
+    "approved": false
+  },
+  "Kansas|Tallgrass Prairie National Preserve": {
+    "path": "assets/state-photos/b5fe140a1f06fb028db0.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset_falls_across_the_beautiful_Flint_Hills_(f0f6c731-1dd8-b71b-0b88-d326127c9973).jpg",
+    "article": "https://en.wikipedia.org/wiki/Tallgrass_Prairie_National_Preserve",
+    "author": "NPS",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "b5fe140a1f06fb028db0d393ec601827743d0199a5e97fe70e5ca42ab5a659b8",
+    "approved": false
+  },
+  "Kentucky|Lake Cumberland": {
+    "path": "assets/state-photos/cd6a4ddf3fa4cc18d64e.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wolf_Creek_Dam_and_Lake_Cumberland,_KY.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Cumberland",
+    "author": "Censusdata at English Wikipedia",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "cd6a4ddf3fa4cc18d64ea241d4ec06980cc2969a26a6cda0dddeb7f63f8cc75a",
+    "approved": false
+  },
+  "Kentucky|Natural Bridge State Resort Park": {
+    "path": "assets/state-photos/a6bbb8decd922246604a.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Natural_Bridge_KY-27527-3.jpg",
+    "article": "https://en.wikipedia.org/wiki/Natural_Bridge_State_Resort_Park",
+    "author": "Ken Thomas",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "a6bbb8decd922246604a44fa2b63d0f5f745e43d420f342dc0af2952b5ec2d14",
+    "approved": false
+  },
+  "Kentucky|Red River Gorge": {
+    "path": "assets/state-photos/414122c8bb7d8a8ffbf1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Chimney_Top_Rock.JPG",
+    "article": "https://en.wikipedia.org/wiki/Red_River_Gorge",
+    "author": "Mrherbalwarrior at English Wikipedia",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "414122c8bb7d8a8ffbf1f2a69cc93146ec0350f04b9f6b5dc27d906fb6844427",
+    "approved": false
+  },
+  "Louisiana|Toledo Bend Reservoir": {
+    "path": "assets/state-photos/7385f125bb49197778dd.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sabine_National_Forest,_Toledo_Bend_Reservoir,_Texas.jpg",
+    "article": "https://en.wikipedia.org/wiki/Toledo_Bend_Reservoir",
+    "author": "William L. Farr",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "sha256": "7385f125bb49197778dd74c2ae2437ba6023f8a25a1aaf2deb7c0ae3c1e07b05",
+    "approved": false
+  },
+  "Louisiana|Fontainebleau State Park": {
+    "path": "assets/state-photos/44af457a0b70fb556b3c.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fontainebleu_State_Park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Fontainebleau_State_Park",
+    "author": "Edd Prince",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "44af457a0b70fb556b3c889a9a12c3cc9ccdd4334b35c911218a06d55779440a",
+    "approved": false
+  },
+  "Louisiana|Barataria Preserve": {
+    "path": "assets/state-photos/098eff6510dfaf91dea8.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:BaratariaPreserve.JPG",
+    "article": "https://en.wikipedia.org/wiki/Jean_Lafitte_National_Historical_Park_and_Preserve",
+    "author": "Mphornet (talk) (Uploads)",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "098eff6510dfaf91dea8bf86811226ae00ae733303928283f7557aa878d2231e",
+    "approved": false
+  },
+  "Maine|Moosehead Lake": {
+    "path": "assets/state-photos/675b3d010ff18e1c15fd.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mouth_of_Moose_River_from_Mount_Kineo.jpg",
+    "article": "https://en.wikipedia.org/wiki/Moosehead_Lake",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "675b3d010ff18e1c15fd374fb6bf4e174055b22a23031180bb38cad9955621db",
+    "approved": false
+  },
+  "Maine|Lily Bay State Park": {
+    "path": "assets/state-photos/9455b386dc87af2bac9b.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lily_Bay_State_Park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lily_Bay_State_Park",
+    "author": "Amy from Derby, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "9455b386dc87af2bac9bbceea7004f9fdfef5914f3fa7c5c30a310a10d81502d",
+    "approved": false
+  },
+  "Maine|Camden Hills State Park": {
+    "path": "assets/state-photos/f4d1e73d68439d2a4819.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Camden_ME_aerial_2008.jpg",
+    "article": "https://en.wikipedia.org/wiki/Camden_Hills_State_Park",
+    "author": "Dudesleeper /  Talk",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "f4d1e73d68439d2a48190877872f5f2e41b87ca0231db73778d02d249f83eef0",
+    "approved": false
+  },
+  "Maryland|Deep Creek Lake": {
+    "path": "assets/state-photos/8cf094e0254c38a413fb.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:DCL-May2008.jpg",
+    "article": "https://en.wikipedia.org/wiki/Deep_Creek_Lake",
+    "author": "Gohens84",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "8cf094e0254c38a413fbf203e6210f360db01ba0eb4d2cbe7473449e11363612",
+    "approved": false
+  },
+  "Maryland|Assateague State Park": {
+    "path": "assets/state-photos/c181f7d899af27d41e8c.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Assateague_fg02.jpg",
+    "article": "https://en.wikipedia.org/wiki/Assateague_State_Park",
+    "author": "Fritz Geller-Grimm",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sha256": "c181f7d899af27d41e8c1ff001a69ae4c6b998d0a66a58f689f0e974ef26c374",
+    "approved": false
+  },
+  "Massachusetts|Cape Cod Bay": {
+    "path": "assets/state-photos/0888535dcd8438b319b6.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cape_Cod_Bay_map.png",
+    "article": "https://en.wikipedia.org/wiki/Cape_Cod_Bay",
+    "author": "No machine-readable author provided. NormanEinstein assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "0888535dcd8438b319b6ba7ddc5c1692c31980af8c65eefd61c2e53a3703a5d1",
+    "approved": false
+  },
+  "Massachusetts|Nickerson State Park": {
+    "path": "assets/state-photos/077ddb270f09f31a1ac7.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flax_Pond,_Nickerson_State_Park,_Brewster_MA.jpg",
+    "article": "https://en.wikipedia.org/wiki/Nickerson_State_Park",
+    "author": "John Phelan",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "077ddb270f09f31a1ac7d5afb50830a48820aebfd7bb945ee21de114ffec215f",
+    "approved": false
+  },
+  "Massachusetts|Mount Greylock": {
+    "path": "assets/state-photos/32b0117e602d12465b4c.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2025-09-09_16_23_18_View_southeast_towards_Mount_Greylock_from_the_summit_of_Berlin_Mountain_in_Berlin,_Rensselaer_County,_New_York.jpg",
+    "article": "https://en.wikipedia.org/wiki/Mount_Greylock",
+    "author": "Famartin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "32b0117e602d12465b4c378b70734b78a18b249e8c9b058c555bf2c4d6b2ef8a",
+    "approved": false
+  },
+  "Michigan|Lake St. Clair": {
+    "path": "assets/state-photos/10fdbb0975a0932e59c3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_St_Clair_by_Sentinel-2_2022-08-13.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_St._Clair",
+    "author": "Copernicus Sentinel-2, ESA",
+    "license": "CC BY-SA 3.0 igo",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+    "sha256": "10fdbb0975a0932e59c3a63aeeed3d1ce3e19089ac28ca06b48833deddedd48e",
+    "approved": false
+  },
+  "Michigan|Ludington State Park": {
+    "path": "assets/state-photos/5e351519ea7652027a55.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Big_Sable_Point_Lighthouse2.JPG",
+    "article": "https://en.wikipedia.org/wiki/Ludington_State_Park",
+    "author": "No machine-readable author provided. Doug Coldwell assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "5e351519ea7652027a5523f68a1518579088f1ef884bc1517f8b48d97265dcad",
+    "approved": false
+  },
+  "Michigan|Porcupine Mountains Wilderness State Park": {
+    "path": "assets/state-photos/5f43ca87e9c36538a592.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Porcupine_Mountains_Michigan.jpg",
+    "article": "https://en.wikipedia.org/wiki/Porcupine_Mountains",
+    "author": "w:Flickr user Erik Abderhalden",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "5f43ca87e9c36538a592a4ee0841bbbc0f636d2662045af751e5a40f5aff1bd5",
+    "approved": false
+  },
+  "Minnesota|Lake Mille Lacs": {
+    "path": "assets/state-photos/ec5c2a5839e8a158553b.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mille_Lacs_Lake.jpg",
+    "article": "https://en.wikipedia.org/wiki/Mille_Lacs_Lake",
+    "author": "Dougtone",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "ec5c2a5839e8a158553beaebef2627c4bba71a372c97308e84b5b1c6079feeb2",
+    "approved": false
+  },
+  "Minnesota|Itasca State Park": {
+    "path": "assets/state-photos/7f32767e295e928b734a.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mississippi_River_at_Itasca.jpg",
+    "article": "https://en.wikipedia.org/wiki/Itasca_State_Park",
+    "author": "Mark Evans from Orange City, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "7f32767e295e928b734a8325af760f045645306a3c90ea4edaa45ea7b5d26735",
+    "approved": false
+  },
+  "Mississippi|Ross Barnett Reservoir": {
+    "path": "assets/state-photos/916af88af51ba1234d13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ross_Barnett_Reservoir_sunset_picture.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ross_Barnett_Reservoir",
+    "author": "Eskimo.the",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "916af88af51ba1234d13f197609f6f46d1111abef384ae2b1204dc0d84711fa8",
+    "approved": false
+  },
+  "Mississippi|Tishomingo State Park": {
+    "path": "assets/state-photos/131984a0277c7d349191.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:TishomingoSPbridge.jpg",
+    "article": "https://en.wikipedia.org/wiki/Tishomingo_State_Park",
+    "author": "Waynersnitzel",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "131984a0277c7d34919130434ccbaaf8d2ca28271c9d4e16380645f2e2cd6910",
+    "approved": false
+  },
+  "Mississippi|Clark Creek Natural Area": {
+    "path": "assets/state-photos/a99ecea0347f529c1fac.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Clark_creek_natural_area_ms.jpg",
+    "article": "https://en.wikipedia.org/wiki/Clark_Creek_Natural_Area",
+    "author": "Mac H. Alford",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "a99ecea0347f529c1fac703f048520cd3c7687ad7f8d2d23b00ab2deab56eb2b",
+    "approved": false
+  },
+  "Missouri|Lake of the Ozarks": {
+    "path": "assets/state-photos/51a8870a7b71c0b2873a.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_panorama_of_Lake_of_the_Ozarks_MO-JDugger.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_of_the_Ozarks",
+    "author": "Jay Dugger",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "51a8870a7b71c0b2873a721f4db4f7f7dc48572e38ad90e6d6f77419f9684902",
+    "approved": false
+  },
+  "Missouri|Bennett Spring State Park": {
+    "path": "assets/state-photos/2bc1b5b24fac79e6ddc9.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Bennett_Spring_State_Park_Trout_Opener_-_025.jpg",
+    "article": "https://en.wikipedia.org/wiki/Bennett_Spring_State_Park",
+    "author": "mostateparks",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "2bc1b5b24fac79e6ddc9b379b411fe8f0a8bf47da50ac772988146ce9188d727",
+    "approved": false
+  },
+  "Missouri|Elephant Rocks State Park": {
+    "path": "assets/state-photos/8c57f2cdb31c7a60cbc7.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Elephant_Rocks.JPG",
+    "article": "https://en.wikipedia.org/wiki/Elephant_Rocks_State_Park",
+    "author": "Fredlyfish4",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "8c57f2cdb31c7a60cbc7997e2c6b9b6039fe5b9e255369e1981907e68cca7779",
+    "approved": false
+  },
+  "Montana|Flathead Lake": {
+    "path": "assets/state-photos/e256bb7de1778d52b359.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flathead_Lake.jpeg",
+    "article": "https://en.wikipedia.org/wiki/Flathead_Lake",
+    "author": "The original uploader was Cactus.man at English Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "e256bb7de1778d52b359b8c90e5233a58529a4b83373a223f847597f5756961c",
+    "approved": false
+  },
+  "Montana|Bitterroot National Forest": {
+    "path": "assets/state-photos/742c87d61542ac5ffb68.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Trappk.jpg",
+    "article": "https://en.wikipedia.org/wiki/Bitterroot_National_Forest",
+    "author": "U.S. Forest Service",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "742c87d61542ac5ffb68876465cfe0fa8b0296ec1b6b58e7435540716b113146",
+    "approved": false
+  },
+  "Nebraska|Lake McConaughy": {
+    "path": "assets/state-photos/813f14b8ad747272b08d.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_McConaughy_Spillway_2002.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_McConaughy",
+    "author": "Leaflet",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "813f14b8ad747272b08df5fc9babc44b8f24b97078aa8886d6485e74a65a6219",
+    "approved": false
+  },
+  "Nebraska|Fort Robinson State Park": {
+    "path": "assets/state-photos/2fbd8f13bd7c9b97b910.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fort_Robinson_post_HQ_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Fort_Robinson",
+    "author": "Ammodramus",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sha256": "2fbd8f13bd7c9b97b9108890ac0e3419789e97510e86f67eb94220c195537bb4",
+    "approved": false
+  },
+  "Nebraska|Scotts Bluff National Monument": {
+    "path": "assets/state-photos/13f8f8877dff76adb6cf.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Covered_Wagon_In_Scotts_Bluff_National_Monument,_Nebraska.jpg",
+    "article": "https://en.wikipedia.org/wiki/Scotts_Bluff_National_Monument",
+    "author": "Podruznik at English Wikipedia",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "13f8f8877dff76adb6cffe4f7934bd3ee57722e2a714e15eb2435ff7a6b8fb4c",
+    "approved": false
+  },
+  "Nevada|Valley of Fire State Park": {
+    "path": "assets/state-photos/842d15981199ed92d348.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Valley_of_fire_State_Park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Valley_of_Fire_State_Park",
+    "author": "Clément Bardot",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "842d15981199ed92d348dc5f6f35d609605ba1582babf534ddc4caa10531586d",
+    "approved": false
+  },
+  "New Hampshire|Pawtuckaway State Park": {
+    "path": "assets/state-photos/f3ae5875fbf95321de58.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pawtuckaway_campsite.JPG",
+    "article": "https://en.wikipedia.org/wiki/Pawtuckaway_State_Park",
+    "author": "Cody Carlson",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "f3ae5875fbf95321de58f1cf4880b28ec7a17051a0c5bb93668735ed4e20f0b4",
+    "approved": false
+  },
+  "New Hampshire|Franconia Notch State Park": {
+    "path": "assets/state-photos/e99f26de2c926fbe8b22.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_Man_of_the_Mountain_overlay_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Franconia_Notch_State_Park",
+    "author": "Rob Gallagher",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "e99f26de2c926fbe8b22f793453599338a95c9216c28b646c822db2e39407417",
+    "approved": false
+  },
+  "New Jersey|Barnegat Bay": {
+    "path": "assets/state-photos/590e8be6b1793624d19e.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:NJ_LBI_Sunset_02.JPG",
+    "article": "https://en.wikipedia.org/wiki/Barnegat_Bay",
+    "author": "Andrew Bossi",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "590e8be6b1793624d19efc61fc6614caee89da190b4881524254d5ad2d555336",
+    "approved": false
+  },
+  "New Jersey|Bass River State Forest": {
+    "path": "assets/state-photos/03950975f635a74bab4e.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bass-River-State-Forest.jpg",
+    "article": "https://en.wikipedia.org/wiki/Bass_River_State_Forest",
+    "author": "Christine_Ray",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "03950975f635a74bab4eefa8ca27d7c83aeed06bac933a7ad1697650433c9b5d",
+    "approved": false
+  },
+  "New Jersey|Delaware Water Gap": {
+    "path": "assets/state-photos/2f1dedf05af4f1c73f92.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Delaware_Water_Gap_aerial_view.jpg",
+    "article": "https://en.wikipedia.org/wiki/Delaware_Water_Gap",
+    "author": "Quintin Soloviev",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "sha256": "2f1dedf05af4f1c73f92c203a07da7668f70e06ee292bdc33e7f782e9cac14a2",
+    "approved": false
+  },
+  "New Mexico|Elephant Butte Lake": {
+    "path": "assets/state-photos/8c6c20600ce5b84d831b.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Elephant_Butte_Lake.jpg",
+    "article": "https://en.wikipedia.org/wiki/Elephant_Butte_Reservoir",
+    "author": "http://www.terraprints.com",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "sha256": "8c6c20600ce5b84d831b7b624c24108f9afaa151e60a578618fe0434ad028000",
+    "approved": false
+  },
+  "New Mexico|Heron Lake State Park": {
+    "path": "assets/state-photos/993272a5bce7a05f9a03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Looking_east_across_Heron_Lake_on_12_August_2025.jpg",
+    "article": "https://en.wikipedia.org/wiki/Heron_Lake_(New_Mexico)",
+    "author": "Matthew.kowal",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "sha256": "993272a5bce7a05f9a03ac5f14f22f2f420551a317dbc2c872ed5dc29bad6537",
+    "approved": false
+  },
+  "New Mexico|Organ Mountains": {
+    "path": "assets/state-photos/5e8fd464c965fd2bc361.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Organ_Mountains.jpg",
+    "article": "https://en.wikipedia.org/wiki/Organ_Mountains",
+    "author": "",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "5e8fd464c965fd2bc361ebcf9777553af3c9268635b5f7e7872703b3a1507549",
+    "approved": false
+  },
+  "New York|Lake Ontario": {
+    "path": "assets/state-photos/d3a617cafe5e0b893b5d.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-36_Lake_Ontario_(horizontal).jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Ontario",
+    "author": "NASA",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "d3a617cafe5e0b893b5d29c0b20b523da91d3b24b79cb0eecb56bccf8f4af2d7",
+    "approved": false
+  },
+  "New York|Letchworth State Park": {
+    "path": "assets/state-photos/3c396c17b4dd991772a2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Letchworth_State_Park_Upper_Falls_and_Genesee_Arch_Bridge_July_2022.jpeg",
+    "article": "https://en.wikipedia.org/wiki/Letchworth_State_Park",
+    "author": "Dough4872",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "3c396c17b4dd991772a22f5dc033993f06c24b046b5d02220444cf180454d307",
+    "approved": false
+  },
+  "North Carolina|Lake Norman": {
+    "path": "assets/state-photos/dce8c4ef5d711dcdac17.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:LakeNorman.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Norman",
+    "author": "Prince Grobhelm",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "dce8c4ef5d711dcdac17f1046d7ac226b73583e0ad75127dd046f8e6b4eea82d",
+    "approved": false
+  },
+  "North Carolina|Jordan Lake State Recreation Area": {
+    "path": "assets/state-photos/b16faa83f00be93e580a.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jordan_Lake_from_Ebenezer_Church_shore.jpg",
+    "article": "https://en.wikipedia.org/wiki/Jordan_Lake_State_Recreation_Area",
+    "author": "Gerry Dincher from Hope Mills, NC",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "b16faa83f00be93e580a6498509c60b8769a1678c1e7ffb733b4d6af01050d8e",
+    "approved": false
+  },
+  "North Carolina|Linville Gorge": {
+    "path": "assets/state-photos/0a33744ba8aca822c60c.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Linville_Gorge-27527-3.jpg",
+    "article": "https://en.wikipedia.org/wiki/Linville_Gorge_Wilderness",
+    "author": "Ken Thomas",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "0a33744ba8aca822c60cd3a229a1f8e1d263047cb46af9de789d73d023f91d11",
+    "approved": false
+  },
+  "North Dakota|Lake Sakakawea": {
+    "path": "assets/state-photos/42063cd260cd0de2dbf0.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:North_Dakota_on_Missouri_River_basin_map_(cropped).png",
+    "article": "https://en.wikipedia.org/wiki/Lake_Sakakawea",
+    "author": "Shannon1",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "42063cd260cd0de2dbf0f86ea474d6c814524f98aa44fab25ac560fd98695bfe",
+    "approved": false
+  },
+  "North Dakota|Fort Stevenson State Park": {
+    "path": "assets/state-photos/d5ecff11bf11b874ffc3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fort_Stevenson_State_Park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Fort_Stevenson_State_Park",
+    "author": "Mark Goebel from Taos, New Mexico, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "d5ecff11bf11b874ffc3034cf28be782a84523755b0a355ae6353e29774212d9",
+    "approved": false
+  },
+  "North Dakota|Theodore Roosevelt National Park": {
+    "path": "assets/state-photos/af200c80492ecaf4d360.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Theodore_Roosevelt_National_Park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Theodore_Roosevelt_National_Park",
+    "author": "NPS/Mark Hoffman",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "af200c80492ecaf4d360100c0f8f0a9f8855e77ce54783c27d742b822d3651c7",
+    "approved": false
+  },
+  "Ohio|Lake Erie": {
+    "path": "assets/state-photos/519599431621074ffdab.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A1.23188.1851.LakeErie.143.250m.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Erie",
+    "author": "NOAA",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "519599431621074ffdab9fc9c61439cfe56606fffcb7270f6b17ab4772474fc1",
+    "approved": false
+  },
+  "Ohio|Mohican State Park": {
+    "path": "assets/state-photos/10cbb337ccaa058a929d.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Clear_Fork_Gorge_from_Mohican_State_Park_Gorge_Overlook.jpg",
+    "article": "https://en.wikipedia.org/wiki/Mohican_State_Park",
+    "author": "Drrosenrosen",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "10cbb337ccaa058a929ddf4b49d984447dd23f78d369f4b41b1ef635e571d2e4",
+    "approved": false
+  },
+  "Ohio|Hocking Hills State Park": {
+    "path": "assets/state-photos/fc1dcee95848799f937b.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:HockingHillsAshCave.jpg",
+    "article": "https://en.wikipedia.org/wiki/Hocking_Hills_State_Park",
+    "author": "Ramseybuckeye",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "fc1dcee95848799f937b4e228fa2f0916e087b87ba801a972136cb699e299fb4",
+    "approved": false
+  },
+  "Oklahoma|Lake Texoma": {
+    "path": "assets/state-photos/4b7c32e1ba5a5d47fada.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Texoma_Feb2026_1.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Texoma",
+    "author": "Ethandyson",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sha256": "4b7c32e1ba5a5d47fada605a10beff3d798d1f8b5a86a764f986df7e4942ed0d",
+    "approved": false
+  },
+  "Oklahoma|Beavers Bend State Park": {
+    "path": "assets/state-photos/5b9f7ee01896513f0e26.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Beavers_Bend_State_Park,_OK_sign_IMG_8544.JPG",
+    "article": "https://en.wikipedia.org/wiki/Beavers_Bend_Resort_Park",
+    "author": "Billy Hathorn",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "5b9f7ee01896513f0e2607b5ef09407adbcb55f290951a328d79a8f1790e9b1c",
+    "approved": false
+  },
+  "Oklahoma|Wichita Mountains Wildlife Refuge": {
+    "path": "assets/state-photos/7a901236c5e4ffd4fdd0.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Coreopsis,_Wichita_Mountains_Wildlife_Refuge.jpg",
+    "article": "https://en.wikipedia.org/wiki/Wichita_Mountains_Wildlife_Refuge",
+    "author": "U.S. Fish and Wildlife Service Headquarters",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "7a901236c5e4ffd4fdd02ca4479af72f8dcb0fa17500cb613335a5b9f2931ea8",
+    "approved": false
+  },
+  "Oregon|Deschutes River": {
+    "path": "assets/state-photos/6ea4a0050046cdb9ef44.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:DSCN6647_deschutesriverstrecarea_e.jpg",
+    "article": "https://en.wikipedia.org/wiki/Deschutes_River",
+    "author": "The original uploader was Decumanus at English Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "6ea4a0050046cdb9ef44cde8c0f55fdfc72255bc9fd7f52e54ad9b1a1f0e42d5",
+    "approved": false
+  },
+  "Oregon|Silver Falls State Park": {
+    "path": "assets/state-photos/857a63c45bffc5386ff6.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:South_Falls,_Silver_Falls_State_Park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Silver_Falls_State_Park",
+    "author": "Kelvin Kay -- Kkmd at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "857a63c45bffc5386ff68c04f77d1713383984b501d122af965745de509af3a3",
+    "approved": false
+  },
+  "Oregon|Smith Rock State Park": {
+    "path": "assets/state-photos/67b1b53ec08f1a55a08d.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Scenic_view_of_Smith_Rock.jpg",
+    "article": "https://en.wikipedia.org/wiki/Smith_Rock_State_Park",
+    "author": "Ennetws",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "67b1b53ec08f1a55a08d9d32179d6836606115ae8107fee8dacfe6006ac34335",
+    "approved": false
+  },
+  "Pennsylvania|Raystown Lake": {
+    "path": "assets/state-photos/672e780507b1df67f915.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:USACE_Raystown_Lake_Dam.jpg",
+    "article": "https://en.wikipedia.org/wiki/Raystown_Lake",
+    "author": "Tex Jobe, U.S. Army Corps of Engineers",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "672e780507b1df67f915afeffee7c68b81a3c72a2e1f17efb96ff7ded24bb2db",
+    "approved": false
+  },
+  "Pennsylvania|Ricketts Glen State Park": {
+    "path": "assets/state-photos/a2dbb44ad575cd1ff6a9.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rglenn05.jpg",
+    "article": "https://en.wikipedia.org/wiki/Ricketts_Glen_State_Park",
+    "author": "en:User:Msitler",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "a2dbb44ad575cd1ff6a96fcf72cb298e980024af83f0f3356b3e7dad6507c861",
+    "approved": false
+  },
+  "Pennsylvania|Pine Creek Gorge": {
+    "path": "assets/state-photos/120c6d69527613e88022.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:PA-grandcanyon-autumn.JPG",
+    "article": "https://en.wikipedia.org/wiki/Pine_Creek_Gorge",
+    "author": "Snottywong",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "sha256": "120c6d69527613e88022760768c778d513b05058222c3062f81f70602e19a3c2",
+    "approved": false
+  },
+  "Rhode Island|Narragansett Bay": {
+    "path": "assets/state-photos/b30eb32403de28ab177f.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:RIBay.JPG",
+    "article": "https://en.wikipedia.org/wiki/Narragansett_Bay",
+    "author": "",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "b30eb32403de28ab177fe1b799237b1f096eaceb3bb11c0add32d9a4a2129228",
+    "approved": false
+  },
+  "Rhode Island|Burlingame State Park": {
+    "path": "assets/state-photos/6229cf5343e5c5de0bcc.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Watchaug_Pond.JPG",
+    "article": "https://en.wikipedia.org/wiki/Burlingame_State_Park",
+    "author": "Juliancolton",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "6229cf5343e5c5de0bcc57440151e2bf1307332551a64b9e11809ae6f13fb752",
+    "approved": false
+  },
+  "Rhode Island|Lincoln Woods State Park": {
+    "path": "assets/state-photos/76740cda8abb8d44c638.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Image_of_Lincoln_Woods_State_Park_Entrance_by_Magic_Bridge_Media.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lincoln_Woods_State_Park",
+    "author": "MagicBridgeMedia",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sha256": "76740cda8abb8d44c638fa11020415fa39b9a86e1decad119d5f05aa665f66bd",
+    "approved": false
+  },
+  "South Carolina|Hunting Island State Park": {
+    "path": "assets/state-photos/85d1e980d9f7c096eddd.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hunting_Island_2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Hunting_Island_State_Park",
+    "author": "The original uploader was Cdamgen at English Wikipedia.",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "85d1e980d9f7c096eddd7e10f677318b97bd28b18afc9bb9fb220c8d8c85f07c",
+    "approved": false
+  },
+  "South Dakota|Lake Oahe": {
+    "path": "assets/state-photos/fb8c1f9e0b6ad6ed8724.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Oahe,_SD,_winter.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Oahe",
+    "author": "Doc Searls from Santa Barbara, USA",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "fb8c1f9e0b6ad6ed8724b5c543e92cd410bbaf00b881ba69ac07b545fc47df3e",
+    "approved": false
+  },
+  "South Dakota|Custer State Park": {
+    "path": "assets/state-photos/67a93940e390816b6bb4.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Adult_bison_and_calf,_Custer_State_Park,_South_Dakota_(2009-08-25).jpg",
+    "article": "https://en.wikipedia.org/wiki/Custer_State_Park",
+    "author": "Guimir",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "67a93940e390816b6bb4eae01c6fef8fb0bdeecbf4f55a10f58f51e927df165a",
+    "approved": false
+  },
+  "South Dakota|Spearfish Canyon": {
+    "path": "assets/state-photos/8b3567f7a1262af94ebf.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Spearfish_Canyon_falls_Black_Hills_NF_Oct_2018.jpg",
+    "article": "https://en.wikipedia.org/wiki/Spearfish_Canyon",
+    "author": "Yanktonranger",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "8b3567f7a1262af94ebffa4908b0d3d09016d5e76d744fdc89ae74cb15f18f82",
+    "approved": false
+  },
+  "Tennessee|Dale Hollow Lake": {
+    "path": "assets/state-photos/5d920c36d254aa1594d1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:USACE_Dale_Hollow_Dam.jpg",
+    "article": "https://en.wikipedia.org/wiki/Dale_Hollow_Reservoir",
+    "author": "George Green, U.S. Army Corps of Engineers",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "5d920c36d254aa1594d18195015a32a8d70f15512a96a14347fa48874158524f",
+    "approved": false
+  },
+  "Tennessee|Fall Creek Falls State Park": {
+    "path": "assets/state-photos/df143d0bb204713b8930.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fall_creek_falls_2003.jpg",
+    "article": "https://en.wikipedia.org/wiki/Fall_Creek_Falls_State_Park",
+    "author": "Ichabod",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "df143d0bb204713b893040bc0299cfe65ab241c4e602a20db4ef6a2f402f0ee5",
+    "approved": false
+  },
+  "Tennessee|Big South Fork": {
+    "path": "assets/state-photos/3a61a26ddde3ee3b3235.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cliffs_on_the_Big_South_Fork,_NPS_photo.jpg",
+    "article": "https://en.wikipedia.org/wiki/Big_South_Fork_of_the_Cumberland_River",
+    "author": "US National Park Service",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "3a61a26ddde3ee3b323546cd509e8150de57052df0eda84d5726625b8987cfb5",
+    "approved": false
+  },
+  "Texas|Garner State Park": {
+    "path": "assets/state-photos/abdb5ac5e42e4b198052.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Garner_State_Park_sign_IMG_4289.JPG",
+    "article": "https://en.wikipedia.org/wiki/Garner_State_Park",
+    "author": "Billy Hathorn",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "abdb5ac5e42e4b19805264b4b6155946eddc40efdb9255d1917ef04869dde55c",
+    "approved": false
+  },
+  "Texas|Palo Duro Canyon State Park": {
+    "path": "assets/state-photos/fb4d7d5a46d693543b42.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Campground2_Palo_Duro_Canyon_State_Park_Texas_2024.jpg",
+    "article": "https://en.wikipedia.org/wiki/Palo_Duro_Canyon_State_Park",
+    "author": "Larry D. Moore",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "sha256": "fb4d7d5a46d693543b421ef3142fcffb781436420b5e9684c3c3c6dfc4a43630",
+    "approved": false
+  },
+  "Utah|Flaming Gorge Reservoir": {
+    "path": "assets/state-photos/34f7fa548b8892446040.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flaming_Gorge_(Utah)_23-9-2014_12-49-13.JPG",
+    "article": "https://en.wikipedia.org/wiki/Flaming_Gorge_Reservoir",
+    "author": "Paul Hermans",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sha256": "34f7fa548b8892446040994b3e8b4626fc9f79382195e11d1d64be86d00896c1",
+    "approved": false
+  },
+  "Utah|Dead Horse Point State Park": {
+    "path": "assets/state-photos/1d906114a486bc5834ae.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dead_Horse_Point2.jpg",
+    "article": "https://en.wikipedia.org/wiki/Dead_Horse_Point_State_Park",
+    "author": "Mike Nielsen",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "1d906114a486bc5834aeaf0e8ecd2105862c2045d2bd34d55e855dc4a3f4319a",
+    "approved": false
+  },
+  "Utah|Capitol Reef National Park": {
+    "path": "assets/state-photos/9e4408a33f72fd13b324.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Capitol_Reef_National_Park.jpg",
+    "article": "https://en.wikipedia.org/wiki/Capitol_Reef_National_Park",
+    "author": "Wolfgang Staudt",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "9e4408a33f72fd13b3246b8ad8fd396bc5f42c2a56279aa9dfb0d1f85f48be0d",
+    "approved": false
+  },
+  "Vermont|Lake Champlain": {
+    "path": "assets/state-photos/10538d3b54ed11dd323b.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Champlain_Valley.jpg",
+    "article": "https://en.wikipedia.org/wiki/Lake_Champlain",
+    "author": "Annacecchini",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "10538d3b54ed11dd323b2b93b8b116177fa8b3c4898ca25ffa18ad94a2d0176a",
+    "approved": false
+  },
+  "Vermont|Camel's Hump": {
+    "path": "assets/state-photos/c60648105caea5d68faa.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:CamelsHumpMT_20060728.jpg",
+    "article": "https://en.wikipedia.org/wiki/Camel%27s_Hump",
+    "author": "Niranjan Arminius",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "c60648105caea5d68faa65c939b51ca28c94cad86bfcdebf187eec0a44520bcd",
+    "approved": false
+  },
+  "Virginia|Smith Mountain Lake": {
+    "path": "assets/state-photos/f418d40b2f9d49153269.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:SmithMtnLake_VA.JPG",
+    "article": "https://en.wikipedia.org/wiki/Smith_Mountain_Lake",
+    "author": "Jay White",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "f418d40b2f9d4915326900308e4960378fc330992cc3144789b4882fe3a395d2",
+    "approved": false
+  },
+  "Virginia|Douthat State Park": {
+    "path": "assets/state-photos/2c5be31d9de8a443c8b5.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dam_and_lake_Douthat_State_Park-3_(31502268666).jpg",
+    "article": "https://en.wikipedia.org/wiki/Douthat_State_Park",
+    "author": "Virginia State Parks",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "2c5be31d9de8a443c8b5e8568884c4e3fdb0415186c2c74516a992316100696c",
+    "approved": false
+  },
+  "Virginia|Grayson Highlands State Park": {
+    "path": "assets/state-photos/9ebc13a1df4f68ce8f3a.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Along_Our_Highland_Trail_(7489658886)_(2).jpg",
+    "article": "https://en.wikipedia.org/wiki/Grayson_Highlands_State_Park",
+    "author": "Virginia State Parks staff",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "sha256": "9ebc13a1df4f68ce8f3a5ba4c54e9f02c55876f968c798400a8a57a33584ebce",
+    "approved": false
+  },
+  "Washington|Lake Chelan": {
+    "path": "assets/state-photos/5a14e6c56aa22795c4b9.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Stehekin_Chelan.JPG",
+    "article": "https://en.wikipedia.org/wiki/Lake_Chelan",
+    "author": "David Ansley",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "sha256": "5a14e6c56aa22795c4b90754c22835ae747025983de5b7282137c125746c5c03",
+    "approved": false
+  },
+  "Washington|Deception Pass State Park": {
+    "path": "assets/state-photos/737895c7ea327d8c694e.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Deception_Pass_Bridge_03.jpg",
+    "article": "https://en.wikipedia.org/wiki/Deception_Pass_State_Park",
+    "author": "J Brew",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "737895c7ea327d8c694e0ea900ee5ef6b8d1f3ee9a62e232f7acff15df8e20c2",
+    "approved": false
+  },
+  "West Virginia|Summersville Lake": {
+    "path": "assets/state-photos/d0e7b441bea007cb61a0.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Summersville_Lake-27527.jpg",
+    "article": "https://en.wikipedia.org/wiki/Summersville_Lake",
+    "author": "Ken Thomas",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "d0e7b441bea007cb61a093ec01b25a19aceea333896a650eb74562897ad6e2a3",
+    "approved": false
+  },
+  "West Virginia|Blackwater Falls State Park": {
+    "path": "assets/state-photos/a0765cefa775d976f130.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Blackwater_Falls.jpg",
+    "article": "https://en.wikipedia.org/wiki/Blackwater_Falls_State_Park",
+    "author": "Tim Kiser (w:User:Malepheasant)",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sha256": "a0765cefa775d976f130d31491ebfcc3602c55fb2c1b99a3758d38a9288af8ec",
+    "approved": false
+  },
+  "West Virginia|New River Gorge": {
+    "path": "assets/state-photos/874582b0827c4443b9b1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Grandview_Overlook,_New_River.jpg",
+    "article": "https://en.wikipedia.org/wiki/New_River_Gorge_National_Park_and_Preserve",
+    "author": "Aparkswv",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sha256": "874582b0827c4443b9b17437344548d2d7569140364107e1a68e36ad2e5ad9db",
+    "approved": false
+  },
+  "Wisconsin|Lake Winnebago": {
+    "path": "assets/state-photos/0abc5c3ce80c39f3d7b4.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Crop_of_Lake_Winnebago,_March_28,_2022,_true_color_Landsat-8_(cropped,_lightened).png",
+    "article": "https://en.wikipedia.org/wiki/Lake_Winnebago",
+    "author": "Landsat",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "0abc5c3ce80c39f3d7b4b44d6c3e927ca89466eecd203444b969c31acb2a2fe2",
+    "approved": false
+  },
+  "Wisconsin|Kettle Moraine State Forest": {
+    "path": "assets/state-photos/558019e5eadb9cdd487b.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:ParnellTower2007.jpg",
+    "article": "https://en.wikipedia.org/wiki/Kettle_Moraine_State_Forest",
+    "author": "self",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sha256": "558019e5eadb9cdd487b8bf760243d974ccdcd676f87c0750dbcafe8066499ff",
+    "approved": false
+  },
+  "Wyoming|Curt Gowdy State Park": {
+    "path": "assets/state-photos/360f66ab1a0c1796f5e4.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Curt_Gowdy_State_Park_1.jpg",
+    "article": "https://en.wikipedia.org/wiki/Curt_Gowdy_State_Park",
+    "author": "Mark Brennan from Boston, MA, United States of America",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sha256": "360f66ab1a0c1796f5e4e4f24b276e921e9a41037a68c427fb5cb540ba691d7a",
+    "approved": false
+  },
+  "Wyoming|Grand Teton National Park": {
+    "path": "assets/state-photos/cd64175e1bab7335691b.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Barns_grand_tetons.jpg",
+    "article": "https://en.wikipedia.org/wiki/Grand_Teton_National_Park",
+    "author": "Jon Sullivan, PD Photo.",
+    "license": "Public domain",
+    "license_url": "",
+    "sha256": "cd64175e1bab7335691bd290ea9f2f7b616ab494a05eedfed3d90b09792ff795",
+    "approved": false
+  }
+}
