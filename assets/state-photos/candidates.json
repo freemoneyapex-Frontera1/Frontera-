@@ -7,7 +7,7 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "a84612d753b71610ccd15b38db12336782faa414c6ebb7b92607770f7de1908f",
-    "approved": false
+    "approved": true
   },
   "Alabama|Gulf State Park": {
     "path": "assets/state-photos/9ff9bd1c76057cbf0fbf.jpg",
@@ -17,7 +17,7 @@
     "license": "CC BY-SA 3.0",
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "sha256": "9ff9bd1c76057cbf0fbf07fff4c98e70f689250548992954e133726981cae04e",
-    "approved": false
+    "approved": true
   },
   "Alabama|Little River Canyon": {
     "path": "assets/state-photos/97ed4cfcfadf82c3d3cc.jpg",
@@ -27,7 +27,7 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "97ed4cfcfadf82c3d3cc034986dc6a5126d6fdd26f1d3ec2e1586497bec7f097",
-    "approved": false
+    "approved": true
   },
   "Alaska|Kenai River": {
     "path": "assets/state-photos/30d6be0188c3c1819f72.jpg",
@@ -37,7 +37,7 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "sha256": "30d6be0188c3c1819f727e1fa105024e1f6897df2b44e77499dcf2c9dd4197f7",
-    "approved": false
+    "approved": true
   },
   "Alaska|Chugach State Park": {
     "path": "assets/state-photos/64882a628b49725831e5.jpg",
@@ -47,7 +47,7 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "sha256": "64882a628b49725831e5e9f7e907e2ac3ebc130871825e586f78c1613c299a93",
-    "approved": false
+    "approved": true
   },
   "Alaska|Denali State Park": {
     "path": "assets/state-photos/bec3343eed22bacfc55e.jpg",
@@ -57,7 +57,7 @@
     "license": "Public domain",
     "license_url": "",
     "sha256": "bec3343eed22bacfc55efa2188c76b161b3cf6cb450e116cc8c70aabfeb186d4",
-    "approved": false
+    "approved": true
   },
   "Arizona|Superstition Mountains": {
     "path": "assets/state-photos/11232f01808c6e0430c3.jpg",
@@ -67,7 +67,7 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "sha256": "11232f01808c6e0430c39ee93bcfbe2fe155082ac03d564565dd576e4e555c54",
-    "approved": false
+    "approved": true
   },
   "Arkansas|Lake Ouachita State Park": {
     "path": "assets/state-photos/66d2c46a4a684123fa0b.jpg",
@@ -77,7 +77,7 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "sha256": "66d2c46a4a684123fa0bd19c9018bc8b3005dd345c42b0b7294db936e40eb794",
-    "approved": false
+    "approved": true
   },
   "Arkansas|Petit Jean State Park": {
     "path": "assets/state-photos/0318ef6040ae02b36892.jpg",
@@ -87,7 +87,7 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "sha256": "0318ef6040ae02b368928f0289a501e78b6c03a2a862adb75a655334e06dfa44",
-    "approved": false
+    "approved": true
   },
   "California|Lake Tahoe": {
     "path": "assets/state-photos/aed23c8de472d7c8441a.jpg",
