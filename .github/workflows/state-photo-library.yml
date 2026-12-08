@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - '.github/workflows/state-photo-library.yml'
+      - 'scripts/build_state_photo_library.py'
+      - 'data/state-photo-targets.json'
 permissions:
   contents: read
 jobs:
