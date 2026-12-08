@@ -749,7 +749,7 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
 }
 @media(prefers-reduced-motion:reduce){.discovery-pathways .quick-start-card,.connect-card{transition:none}}
 </style>
-<style>.finder-bar{flex-wrap:wrap;max-width:none}.inventory-search-button{background:#36583d;color:#fff;border:1px solid #36583d;border-radius:4px;padding:12px 20px;min-height:48px;font:700 15px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap}.inventory-search-button:focus-visible{outline:3px solid #b98536;outline-offset:3px}.inventory-search-button:disabled{opacity:.65;cursor:wait}@media(max-width:700px){.finder-bar{flex-direction:column}.finder-bar input,.finder-bar select,.inventory-search-button{width:100%;font-size:16px}}</style></head>
+<style>.finder-bar{flex-wrap:wrap;max-width:none}.inventory-search-button{background:#36583d;color:#fff;border:1px solid #36583d;border-radius:4px;padding:12px 20px;min-height:48px;font:700 15px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap}.inventory-search-button:focus-visible{outline:3px solid #b98536;outline-offset:3px}.inventory-search-button:disabled{opacity:.65;cursor:wait}@media(max-width:700px){.finder-bar{flex-direction:column}.finder-bar input,.finder-bar select,.inventory-search-button{width:100%;font-size:16px}}</style><style>#inventory-mix,.discovery-shortcuts{display:none!important}.finder-bar [hidden]{display:none!important}</style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="topline">The outdoors is calling · Answer with curiosity</div>
@@ -789,7 +789,7 @@ footer a:hover{color:#f0cf91;text-decoration:underline;text-underline-offset:3px
   <div class="section-head"><div><div class="eyebrow">The FRONTERA product index</div><h2>Find it. Compare it. Get outside.</h2></div><p>Search participating outdoor brands and retailers by product, category, or useful features. Explore live partner listings with retailer-supplied prices, images, and availability—then confirm final details with the seller.</p></div>
   <form class="finder-bar" id="inventory-search-form" role="search" aria-label="Search inventory"><input id="product-search" type="search" placeholder="Try “camp stove”, “water filter”, or a brand…" aria-label="Search products"><select id="product-category" aria-label="Filter by category"><option value="">All categories</option><option value="shelter">Shelter & tents</option><option value="sleep">Sleep systems</option><option value="apparel">Apparel</option><option value="footwear">Footwear</option><option value="cook">Camp kitchen</option><option value="water">Water & filtration</option><option value="trail">Packs & trail</option><option value="light">Lighting</option><option value="power">Power & electronics</option><option value="navigation">Navigation</option><option value="safety">Safety & first aid</option><option value="offroad">Off-road driving & recovery</option><option value="vehicles">Vehicle systems & fitment</option><option value="storage">Storage</option><option value="marine">Boats & watercraft</option><option value="fishing">Fishing</option><option value="food">Camp food</option><option value="other">Other outdoor gear</option></select><select id="product-subcategory" aria-label="Filter by off-road gear type" hidden><option value="">All gear types</option><optgroup label="Off-road driving & recovery"><option>All-terrain tires</option><option>Mud-terrain tires</option><option>Off-road wheels</option><option>Suspension and lift kits</option><option>Bull bars and front bumpers</option><option>Skid plates and underbody armor</option><option>Winches and winch accessories</option><option>Recovery straps and kinetic ropes</option><option>Recovery shackles and connectors</option><option>Traction and recovery boards</option><option>Tire deflators and pressure gauges</option><option>Portable air compressors</option><option>On-board air systems</option><option>Tire repair kits</option><option>Jump starters and battery boosters</option><option>Off-road lighting</option><option>Vehicle jacks and lifting equipment</option></optgroup></select><button class="inventory-search-button" type="submit">Search Products</button></form>
   <div class="environment-recommendation" id="environment-recommendation" hidden aria-live="polite"><div><span class="eyebrow">FRONTERA trip match</span><strong id="environment-recommendation-title"></strong><p id="environment-recommendation-copy"></p></div><button type="button" id="clear-environment-recommendation">Show all gear</button></div>
-   <div class="finder-tools" hidden><label for="product-sort">Sort products</label><select id="product-sort"><option value="variety">Explore every gear category</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option><option value="newest">Recently updated</option></select><button class="finder-clear" id="clear-product-filters" type="button">Clear filters ↺</button></div>
+   <div class="finder-tools" hidden><label for="product-sort">Sort products</label><select id="product-sort"><option value="variety">Recommended order</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option><option value="newest">Recently updated</option></select><button class="finder-clear" id="clear-product-filters" type="button">Clear filters ↺</button></div>
   <details style="padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:10px" aria-label="Budget filter"><summary>Filter by price</summary><div style="display:flex;gap:12px;flex-wrap:wrap;margin:10px 0"><label style="flex:1;min-width:120px">Minimum ($)<input id="budget-min" type="number" min="0" placeholder="0" style="width:100%;font-size:16px"></label><label style="flex:1;min-width:120px">Maximum ($)<input id="budget-max" type="number" min="0" placeholder="Any" style="width:100%;font-size:16px"></label></div><div hidden><label style="flex:1">Minimum<input id="budget-low-slider" aria-label="Minimum budget" type="range" min="0" max="1000" value="0" style="width:100%;accent-color:#42664a"></label><label style="flex:1">Maximum<input id="budget-high-slider" aria-label="Maximum budget" type="range" min="0" max="1000" value="1000" style="width:100%;accent-color:#42664a"></label></div><div class="budget-presets" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="filter" type="button" data-budget="0,50">Under $50</button><button class="filter" type="button" data-budget="50,250">$50–250</button><button class="filter" type="button" data-budget="250,1000">$250–1k</button><button class="filter" type="button" data-budget="1000,">$1k+</button><button class="filter" type="button" id="budget-reset">Any price ↺</button></div><label><input type="checkbox" id="budget-unknown" checked> Include contact-for-price listings</label></details>
   <div class="product-meta"><span id="product-count" aria-live="polite">Loading live partner inventory…</span><span id="catalog-updated">Live retailer prices and availability may change. Confirm details with the seller.</span></div><div class="inventory-mix" id="inventory-mix" aria-live="polite" hidden></div>
   <div class="compare-tray" id="compare-tray" aria-live="polite"><div class="compare-tray-copy"><strong>Compare products <span id="compare-count">0 selected</span></strong><span id="compare-hint">Choose up to 3 products to compare side by side.</span></div><div class="compare-tray-actions"><button type="button" id="compare-clear">Clear</button><button type="button" class="primary" id="compare-open" disabled>Compare now</button></div></div><p class="compare-status" id="compare-status" role="status" aria-live="polite"></p>
@@ -1237,6 +1237,8 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
   for(const product of incoming){const id=productIdentity(product);if(id&&!known.has(id)){known.add(id);products.push(product);added++;}}
   if(added)renderInventoryMix();
  }
+ const incomingGear=new URLSearchParams(location.search).get('gearCategory');
+ if(incomingGear&&Array.from(category.options).some(o=>o.value===incomingGear))category.value=incomingGear;
  let searchLoadTimer;
  const inventoryForm=document.getElementById('inventory-search-form');
  inventoryForm.addEventListener('submit',async event=>{
@@ -1254,7 +1256,7 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
  });
  category.addEventListener('change',async()=>{recommendationCategories=null;recommendationLabel='';recommendationPanel.hidden=true;shortcuts.forEach(button=>button.classList.toggle('active',button.dataset.category===category.value));const sub=document.getElementById('product-subcategory');if(sub){sub.hidden=category.value!=='offroad';sub.value='';}await ensureLazyPartnerProducts(category.value,'');render();});document.getElementById('product-subcategory')?.addEventListener('change',render);sort.addEventListener('change',render);clear.addEventListener('click',resetFilters);
  shortcuts.forEach(button=>button.addEventListener('click',()=>{recommendationCategories=null;recommendationLabel='';recommendationPanel.hidden=true;category.value=button.dataset.category;const sub=document.getElementById('product-subcategory');if(sub){sub.hidden=category.value!=='offroad';sub.value='';}shortcuts.forEach(item=>item.classList.toggle('active',item===button));render();}));
- try{products=await loadFronteraCatalog();renderInventoryMix();const latest=products.map(item=>item.updated_at).filter(Boolean).sort().pop();updated.textContent=latest?'Catalog last updated: '+new Date(latest).toLocaleDateString():'Awaiting approved partner product feeds';render();syncCompareUI();}
+ try{products=await loadFronteraCatalog();if(incomingGear){try{await ensureLazyPartnerProducts(category.value,'');}catch(e){console.warn(e);}}renderInventoryMix();const latest=products.map(item=>item.updated_at).filter(Boolean).sort().pop();updated.textContent=latest?'Catalog last updated: '+new Date(latest).toLocaleDateString():'Awaiting approved partner product feeds';render();syncCompareUI();}
  catch(error){count.textContent='Catalog temporarily unavailable';updated.textContent='Please try again later';grid.innerHTML='<div class="product-empty"><strong>We hit a temporary snag.</strong><p>The product directory could not load right now. Please try again shortly or explore the field guide while we restore it.</p><div class="product-empty-actions"><a href="#product-finder">Explore the gear guide ↗</a></div></div>';}
 }
 
@@ -1263,6 +1265,7 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
 (function(){
  const tab=document.getElementById('expedition-tab'),back=document.getElementById('expedition-back'),close=document.getElementById('expedition-close');
  function setMode(active){document.body.classList.toggle('expedition-mode',active);if(active){document.getElementById('expedition').scrollIntoView({behavior:'instant',block:'start'});}else{window.scrollTo({top:0,behavior:'instant'});}}
+ if(location.hash==='#expedition')setMode(true);
  tab?.addEventListener('click',e=>{e.preventDefault();setMode(true);});
  back?.addEventListener('click',e=>{e.preventDefault();setMode(false);});
  close?.addEventListener('click',()=>setMode(false));
@@ -1277,6 +1280,15 @@ function openComparison(){const chosen=[...compareSelection];if(chosen.length<2)
 (function(){
  const form=document.getElementById('expedition-form');
  if(!form)return;
+ const incomingTrip=new URLSearchParams(location.search);
+ const incomingDestination=incomingTrip.get('tripDestination');
+ const incomingActivity=incomingTrip.get('tripActivity')||'';
+ if(incomingDestination)document.getElementById('exp-destination').value=incomingDestination.slice(0,100);
+ if(incomingActivity){
+ const rules=[[/fishing/i,'Fishing','River / lake'],[/rafting|kayak|paddle/i,'Packrafting','River / lake'],[/boat|watercraft/i,'Water sports','River / lake'],[/ATV|UTV|off-road/i,'Overlanding','Mixed terrain'],[/campground|lodging|RV/i,'Camping','Mixed terrain'],[/paragliding|flight/i,'Paragliding / air sports','Mixed terrain'],[/hiking|backpacking/i,'Hiking','Mixed terrain']];
+ const match=rules.find(rule=>rule[0].test(incomingActivity));
+ if(match){document.getElementById('exp-terrain').value=match[2];form.querySelectorAll('input[name="activity"]').forEach(input=>input.checked=input.value===match[1]);}
+ }
  const startInput=document.getElementById('exp-start');
  const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
  const minDate=today.toISOString().slice(0,10);startInput.min=minDate;
@@ -1719,7 +1731,7 @@ document.addEventListener('DOMContentLoaded',function(){
    root.innerHTML=unique.map(card).join('');
   }catch(error){console.warn('FRONTERA featured shelf could not load:',error);root.innerHTML='<div class="featured-loading">Featured products are temporarily unavailable. The full catalog is still below.</div>';}
  }
- const campSpot=document.querySelector('[data-feature-category]');if(campSpot)campSpot.addEventListener('click',()=>{setTimeout(()=>{const button=document.querySelector('#discovery-shortcuts [data-category="shelter"]');if(button)button.click();},250);});
+ const campSpot=document.querySelector('[data-feature-category]');if(campSpot)campSpot.addEventListener('click',()=>{setTimeout(()=>{const select=document.getElementById('product-category');if(select){select.value='shelter';select.dispatchEvent(new Event('change'));}},250);});
  load();
 })();
 </script>
