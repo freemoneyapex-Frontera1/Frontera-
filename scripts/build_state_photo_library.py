@@ -1,4 +1,6 @@
 """Run manually from repository root. Candidates require visual review before publishing."""
+import io
+from PIL import Image, ImageOps
 import json, pathlib, urllib.request, urllib.parse, time, re, html, hashlib
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/'assets'/'state-photos'
@@ -28,12 +30,15 @@ for state, groups in targets.items():
             info=next(iter(pages.values()))['imageinfo'][0]
             meta=info['extmetadata']
             val=lambda k:plain(meta.get(k,{}).get('value',''))
-            license=val('LicenseShortName')
-            if not re.fullmatch(r'CC BY(?:-SA)? [234]\\.0|CC0|CC0 1.0|Public domain',license,re.I): raise ValueError('license not accepted')
+            license=val('LicenseShortName').strip()
+            if not re.fullmatch(r'CC BY(?:-SA)? [1234]\\.0(?: [A-Za-z]+)?|CC0(?: 1.0)?|Public domain|PDM',license,re.I): raise ValueError('license not accepted: '+license)
             if not val('Artist') and license.lower()!='public domain': raise ValueError('missing author')
-            if info.get('mime')!='image/jpeg': raise ValueError('not JPEG')
-            raw=get(info['thumburl'])
-            if not raw.startswith(b'\\xff\\xd8'): raise ValueError('invalid JPEG')
+            if info.get('mime') not in ('image/jpeg','image/png','image/webp','image/tiff'): raise ValueError('unsupported image format')
+            raw=get(info.get('thumburl') or info['url'])
+            with Image.open(io.BytesIO(raw)) as im:
+                im=ImageOps.exif_transpose(im).convert('RGB')
+                im.thumbnail((800,800))
+                buf=io.BytesIO(); im.save(buf,format='JPEG',quality=82,optimize=True); raw=buf.getvalue()
             digest=hashlib.sha256(raw).hexdigest()
             if any(x.get('sha256')==digest for x in records.values()): raise ValueError('duplicate image')
             path=OUT/(digest[:20]+'.jpg')
@@ -43,4 +48,5 @@ for state, groups in targets.items():
             print('Candidate:',key,flush=True)
         except Exception as exc:
             print('Needs manual sourcing:',key,str(exc),flush=True)
+MANIFEST.write_text(json.dumps(records,indent=2,ensure_ascii=False))
 print('Candidates:',len(records),'— review location, image and attribution before publishing.')
