@@ -1,0 +1,27 @@
+name: State photo library
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/state-photo-library.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Source licensed candidates
+        run: python scripts/build_state_photo_library.py
+      - name: Retain photographs and attribution for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-photo-candidates
+          path: assets/state-photos/
+          if-no-files-found: error
+          retention-days: 14
