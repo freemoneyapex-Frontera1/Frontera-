@@ -1,0 +1,552 @@
+{
+  "Alabama": {
+    "fishing": [
+      "Lake Guntersville"
+    ],
+    "camping": [
+      "Gulf State Park"
+    ],
+    "hiking": [
+      "Little River Canyon"
+    ]
+  },
+  "Alaska": {
+    "fishing": [
+      "Kenai River"
+    ],
+    "camping": [
+      "Chugach State Park"
+    ],
+    "hiking": [
+      "Denali State Park"
+    ]
+  },
+  "Arizona": {
+    "fishing": [
+      "Lake Pleasant"
+    ],
+    "camping": [
+      "Lynx Lake"
+    ],
+    "hiking": [
+      "Superstition Mountains"
+    ]
+  },
+  "Arkansas": {
+    "fishing": [
+      "White River"
+    ],
+    "camping": [
+      "Lake Ouachita State Park"
+    ],
+    "hiking": [
+      "Petit Jean State Park"
+    ]
+  },
+  "California": {
+    "fishing": [
+      "Lake Tahoe"
+    ],
+    "camping": [
+      "Big Basin Redwoods State Park"
+    ],
+    "hiking": [
+      "Joshua Tree National Park"
+    ]
+  },
+  "Colorado": {
+    "fishing": [
+      "Blue Mesa Reservoir"
+    ],
+    "camping": [
+      "Eleven Mile State Park"
+    ],
+    "hiking": [
+      "Garden of the Gods"
+    ]
+  },
+  "Connecticut": {
+    "fishing": [
+      "Candlewood Lake"
+    ],
+    "camping": [
+      "Hammonasset Beach State Park"
+    ],
+    "hiking": [
+      "Sleeping Giant State Park"
+    ]
+  },
+  "Delaware": {
+    "fishing": [
+      "Indian River Inlet"
+    ],
+    "camping": [
+      "Cape Henlopen State Park"
+    ],
+    "hiking": [
+      "White Clay Creek State Park"
+    ]
+  },
+  "Florida": {
+    "fishing": [
+      "Lake Okeechobee"
+    ],
+    "camping": [
+      "Bahia Honda State Park"
+    ],
+    "hiking": [
+      "Paynes Prairie Preserve State Park"
+    ]
+  },
+  "Georgia": {
+    "fishing": [
+      "Lake Lanier"
+    ],
+    "camping": [
+      "Cloudland Canyon State Park"
+    ],
+    "hiking": [
+      "Tallulah Gorge State Park"
+    ]
+  },
+  "Hawaii": {
+    "fishing": [
+      "Kona Coast"
+    ],
+    "camping": [
+      "Kōkeʻe State Park"
+    ],
+    "hiking": [
+      "Hawaiʻi Volcanoes National Park"
+    ]
+  },
+  "Idaho": {
+    "fishing": [
+      "Henrys Lake"
+    ],
+    "camping": [
+      "Redfish Lake"
+    ],
+    "hiking": [
+      "City of Rocks National Reserve"
+    ]
+  },
+  "Illinois": {
+    "fishing": [
+      "Lake Shelbyville"
+    ],
+    "camping": [
+      "Pere Marquette State Park"
+    ],
+    "hiking": [
+      "Starved Rock State Park"
+    ]
+  },
+  "Indiana": {
+    "fishing": [
+      "Patoka Lake"
+    ],
+    "camping": [
+      "Brown County State Park"
+    ],
+    "hiking": [
+      "Turkey Run State Park"
+    ]
+  },
+  "Iowa": {
+    "fishing": [
+      "Spirit Lake"
+    ],
+    "camping": [
+      "Ledges State Park"
+    ],
+    "hiking": [
+      "Maquoketa Caves State Park"
+    ]
+  },
+  "Kansas": {
+    "fishing": [
+      "Milford Lake"
+    ],
+    "camping": [
+      "Wilson State Park"
+    ],
+    "hiking": [
+      "Tallgrass Prairie National Preserve"
+    ]
+  },
+  "Kentucky": {
+    "fishing": [
+      "Lake Cumberland"
+    ],
+    "camping": [
+      "Natural Bridge State Resort Park"
+    ],
+    "hiking": [
+      "Red River Gorge"
+    ]
+  },
+  "Louisiana": {
+    "fishing": [
+      "Toledo Bend Reservoir"
+    ],
+    "camping": [
+      "Fontainebleau State Park"
+    ],
+    "hiking": [
+      "Barataria Preserve"
+    ]
+  },
+  "Maine": {
+    "fishing": [
+      "Moosehead Lake"
+    ],
+    "camping": [
+      "Lily Bay State Park"
+    ],
+    "hiking": [
+      "Camden Hills State Park"
+    ]
+  },
+  "Maryland": {
+    "fishing": [
+      "Deep Creek Lake"
+    ],
+    "camping": [
+      "Assateague State Park"
+    ],
+    "hiking": [
+      "Catoctin Mountain Park"
+    ]
+  },
+  "Massachusetts": {
+    "fishing": [
+      "Cape Cod Bay"
+    ],
+    "camping": [
+      "Nickerson State Park"
+    ],
+    "hiking": [
+      "Mount Greylock"
+    ]
+  },
+  "Michigan": {
+    "fishing": [
+      "Lake St. Clair"
+    ],
+    "camping": [
+      "Ludington State Park"
+    ],
+    "hiking": [
+      "Porcupine Mountains Wilderness State Park"
+    ]
+  },
+  "Minnesota": {
+    "fishing": [
+      "Lake Mille Lacs"
+    ],
+    "camping": [
+      "Itasca State Park"
+    ],
+    "hiking": [
+      "Gooseberry Falls State Park"
+    ]
+  },
+  "Mississippi": {
+    "fishing": [
+      "Ross Barnett Reservoir"
+    ],
+    "camping": [
+      "Tishomingo State Park"
+    ],
+    "hiking": [
+      "Clark Creek Natural Area"
+    ]
+  },
+  "Missouri": {
+    "fishing": [
+      "Lake of the Ozarks"
+    ],
+    "camping": [
+      "Bennett Spring State Park"
+    ],
+    "hiking": [
+      "Elephant Rocks State Park"
+    ]
+  },
+  "Montana": {
+    "fishing": [
+      "Flathead Lake"
+    ],
+    "camping": [
+      "Seeley Lake"
+    ],
+    "hiking": [
+      "Bitterroot National Forest"
+    ]
+  },
+  "Nebraska": {
+    "fishing": [
+      "Lake McConaughy"
+    ],
+    "camping": [
+      "Fort Robinson State Park"
+    ],
+    "hiking": [
+      "Scotts Bluff National Monument"
+    ]
+  },
+  "Nevada": {
+    "fishing": [
+      "Pyramid Lake"
+    ],
+    "camping": [
+      "Valley of Fire State Park"
+    ],
+    "hiking": [
+      "Red Rock Canyon"
+    ]
+  },
+  "New Hampshire": {
+    "fishing": [
+      "Lake Winnipesaukee"
+    ],
+    "camping": [
+      "Pawtuckaway State Park"
+    ],
+    "hiking": [
+      "Franconia Notch State Park"
+    ]
+  },
+  "New Jersey": {
+    "fishing": [
+      "Barnegat Bay"
+    ],
+    "camping": [
+      "Bass River State Forest"
+    ],
+    "hiking": [
+      "Delaware Water Gap"
+    ]
+  },
+  "New Mexico": {
+    "fishing": [
+      "Elephant Butte Lake"
+    ],
+    "camping": [
+      "Heron Lake State Park"
+    ],
+    "hiking": [
+      "Organ Mountains"
+    ]
+  },
+  "New York": {
+    "fishing": [
+      "Lake Ontario"
+    ],
+    "camping": [
+      "Letchworth State Park"
+    ],
+    "hiking": [
+      "Adirondack High Peaks"
+    ]
+  },
+  "North Carolina": {
+    "fishing": [
+      "Lake Norman"
+    ],
+    "camping": [
+      "Jordan Lake State Recreation Area"
+    ],
+    "hiking": [
+      "Linville Gorge"
+    ]
+  },
+  "North Dakota": {
+    "fishing": [
+      "Lake Sakakawea"
+    ],
+    "camping": [
+      "Fort Stevenson State Park"
+    ],
+    "hiking": [
+      "Theodore Roosevelt National Park"
+    ]
+  },
+  "Ohio": {
+    "fishing": [
+      "Lake Erie"
+    ],
+    "camping": [
+      "Mohican State Park"
+    ],
+    "hiking": [
+      "Hocking Hills State Park"
+    ]
+  },
+  "Oklahoma": {
+    "fishing": [
+      "Lake Texoma"
+    ],
+    "camping": [
+      "Beavers Bend State Park"
+    ],
+    "hiking": [
+      "Wichita Mountains Wildlife Refuge"
+    ]
+  },
+  "Oregon": {
+    "fishing": [
+      "Deschutes River"
+    ],
+    "camping": [
+      "Silver Falls State Park"
+    ],
+    "hiking": [
+      "Smith Rock State Park"
+    ]
+  },
+  "Pennsylvania": {
+    "fishing": [
+      "Raystown Lake"
+    ],
+    "camping": [
+      "Ricketts Glen State Park"
+    ],
+    "hiking": [
+      "Pine Creek Gorge"
+    ]
+  },
+  "Rhode Island": {
+    "fishing": [
+      "Narragansett Bay"
+    ],
+    "camping": [
+      "Burlingame State Park"
+    ],
+    "hiking": [
+      "Lincoln Woods State Park"
+    ]
+  },
+  "South Carolina": {
+    "fishing": [
+      "Lake Murray"
+    ],
+    "camping": [
+      "Hunting Island State Park"
+    ],
+    "hiking": [
+      "Table Rock State Park"
+    ]
+  },
+  "South Dakota": {
+    "fishing": [
+      "Lake Oahe"
+    ],
+    "camping": [
+      "Custer State Park"
+    ],
+    "hiking": [
+      "Spearfish Canyon"
+    ]
+  },
+  "Tennessee": {
+    "fishing": [
+      "Dale Hollow Lake"
+    ],
+    "camping": [
+      "Fall Creek Falls State Park"
+    ],
+    "hiking": [
+      "Big South Fork"
+    ]
+  },
+  "Texas": {
+    "fishing": [
+      "Lake Fork"
+    ],
+    "camping": [
+      "Garner State Park"
+    ],
+    "hiking": [
+      "Palo Duro Canyon State Park"
+    ]
+  },
+  "Utah": {
+    "fishing": [
+      "Flaming Gorge Reservoir"
+    ],
+    "camping": [
+      "Dead Horse Point State Park"
+    ],
+    "hiking": [
+      "Capitol Reef National Park"
+    ]
+  },
+  "Vermont": {
+    "fishing": [
+      "Lake Champlain"
+    ],
+    "camping": [
+      "Grand Isle State Park"
+    ],
+    "hiking": [
+      "Camel's Hump"
+    ]
+  },
+  "Virginia": {
+    "fishing": [
+      "Smith Mountain Lake"
+    ],
+    "camping": [
+      "Douthat State Park"
+    ],
+    "hiking": [
+      "Grayson Highlands State Park"
+    ]
+  },
+  "Washington": {
+    "fishing": [
+      "Lake Chelan"
+    ],
+    "camping": [
+      "Deception Pass State Park"
+    ],
+    "hiking": [
+      "Mount Si"
+    ]
+  },
+  "West Virginia": {
+    "fishing": [
+      "Summersville Lake"
+    ],
+    "camping": [
+      "Blackwater Falls State Park"
+    ],
+    "hiking": [
+      "New River Gorge"
+    ]
+  },
+  "Wisconsin": {
+    "fishing": [
+      "Lake Winnebago"
+    ],
+    "camping": [
+      "Devil's Lake State Park"
+    ],
+    "hiking": [
+      "Kettle Moraine State Forest"
+    ]
+  },
+  "Wyoming": {
+    "fishing": [
+      "Flaming Gorge Reservoir"
+    ],
+    "camping": [
+      "Curt Gowdy State Park"
+    ],
+    "hiking": [
+      "Grand Teton National Park"
+    ]
+  }
+}
