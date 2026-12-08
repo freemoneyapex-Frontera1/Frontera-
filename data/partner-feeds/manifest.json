@@ -63,6 +63,142 @@
         "cruiser",
         "watercraft"
       ]
+    },
+    {
+      "brand": "Carputech",
+      "feed": "./data/partner-feeds/awin-119199-f1060.json",
+      "product_count": 1850,
+      "lazy": false,
+      "categories": [
+        "navigation",
+        "vehicles"
+      ],
+      "search_terms": [
+        "carputech"
+      ]
+    },
+    {
+      "brand": "HappyRun",
+      "feed": "./data/partner-feeds/awin-59867-f1389.json",
+      "product_count": 416,
+      "lazy": false,
+      "categories": [
+        "offroad"
+      ],
+      "search_terms": [
+        "happyrun"
+      ]
+    },
+    {
+      "brand": "Lancer Camera Backpack",
+      "feed": "./data/partner-feeds/awin-119879-f1413.json",
+      "product_count": 33,
+      "lazy": false,
+      "categories": [
+        "light",
+        "power",
+        "trail"
+      ],
+      "search_terms": [
+        "lancer camera backpack"
+      ]
+    },
+    {
+      "brand": "ALLPOWERS (US & CA)",
+      "feed": "./data/partner-feeds/awin-40342-f2074.json",
+      "product_count": 162,
+      "lazy": false,
+      "categories": [
+        "power"
+      ],
+      "search_terms": [
+        "allpowers (us & ca)"
+      ]
+    },
+    {
+      "brand": "ShadowGPS",
+      "feed": "./data/partner-feeds/awin-122922-f2268.json",
+      "product_count": 10,
+      "lazy": false,
+      "categories": [
+        "navigation"
+      ],
+      "search_terms": [
+        "shadowgps"
+      ]
+    },
+    {
+      "brand": "Traverseon",
+      "feed": "./data/partner-feeds/awin-124816-f2976.json",
+      "product_count": 972,
+      "lazy": false,
+      "categories": [
+        "apparel",
+        "cook",
+        "fishing",
+        "light",
+        "marine",
+        "offroad",
+        "power",
+        "shelter",
+        "sleep",
+        "storage",
+        "trail",
+        "water"
+      ],
+      "search_terms": [
+        "traverseon"
+      ]
+    },
+    {
+      "brand": "Atlas Knife Co (US)",
+      "feed": "./data/partner-feeds/awin-128843-f4349.json",
+      "product_count": 1942,
+      "lazy": false,
+      "categories": [
+        "cook",
+        "fishing",
+        "light",
+        "marine",
+        "navigation",
+        "offroad",
+        "power",
+        "safety",
+        "shelter",
+        "sleep",
+        "storage",
+        "trail",
+        "vehicles",
+        "water"
+      ],
+      "search_terms": [
+        "atlas knife co (us)"
+      ]
+    },
+    {
+      "brand": "Forge Creek Hunting",
+      "feed": "./data/partner-feeds/awin-131408-f4912.json",
+      "product_count": 2,
+      "lazy": false,
+      "categories": [
+        "storage"
+      ],
+      "search_terms": [
+        "forge creek hunting"
+      ]
+    },
+    {
+      "brand": "Timber Ridge",
+      "feed": "./data/partner-feeds/awin-131409-f4913.json",
+      "product_count": 12,
+      "lazy": false,
+      "categories": [
+        "shelter",
+        "storage"
+      ],
+      "search_terms": [
+        "timber ridge"
+      ]
     }
   ]
 }
