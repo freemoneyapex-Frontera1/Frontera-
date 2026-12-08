@@ -60,7 +60,7 @@
 /* Guided state + activity discovery */
 .discovery-guide{max-width:1120px;margin:0 auto 34px;background:#fff;border:1px solid var(--line);padding:clamp(20px,4vw,34px);box-shadow:0 10px 28px rgba(30,40,30,.06)}.discovery-guide h2{font-size:clamp(30px,4vw,42px);margin:8px 0}.discovery-guide>p{color:#696e64;font-size:13px;margin:0 0 20px}.discovery-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.discovery-controls label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#65705f}.discovery-controls select{width:100%;min-width:0;padding:13px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:13px 'DM Sans',sans-serif}.discovery-output{margin-top:18px;padding:18px;background:var(--sand);display:none}.discovery-output.is-visible{display:block}.discovery-output h3{font-size:25px;margin:0 0 6px}.discovery-output p{font-size:12px;color:#596257;margin:0 0 12px}.discovery-place-list{display:flex;flex-wrap:wrap;gap:8px}.discovery-place-list a{background:#fff;padding:9px 12px;font-size:11px;font-weight:700;border:1px solid var(--line)}.discovery-place-list a:hover{background:var(--forest);color:#fff}.discovery-empty{font-size:12px;color:#743b29}@media(max-width:650px){.discovery-controls{grid-template-columns:1fr}}
 </style>
-<style>.discovery-search{display:block;width:100%;min-height:48px;margin:16px 0 0;background:#36583d;color:#fff;border:0;border-radius:4px;font:700 16px "DM Sans",sans-serif;cursor:pointer}.discovery-search:focus-visible{outline:3px solid #b98536;outline-offset:3px}.discovery-controls select{font-size:16px}</style></head>
+<style>.discovery-search{display:block;width:100%;min-height:48px;margin:16px 0 0;background:#36583d;color:#fff;border:0;border-radius:4px;font:700 16px "DM Sans",sans-serif;cursor:pointer}.discovery-search:focus-visible{outline:3px solid #b98536;outline-offset:3px}.discovery-controls select{font-size:16px}</style><style>.discovery-place-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.destination-result{background:#fff;border:1px solid var(--line);border-top:5px solid #36583d;padding:16px;display:grid;gap:8px}.destination-result h4{font:700 23px Oswald,sans-serif;margin:0}.destination-result a{display:block;min-height:44px;font-size:13px}.destination-result a:last-child{background:#36583d;color:white}.destination-result p{margin:0}.discovery-output{scroll-margin-top:90px}</style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="top">One destination · Every environment · Every adventure</div>
@@ -114,18 +114,30 @@
  const norm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();
  const slug=value=>norm(value).replace(/ /g,'-');let states=[];
  const option=(value,label)=>'<option value="'+String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+label+'</option>';
+ const curated={Idaho:{fishing:['Henrys Lake','Snake River','Lake Pend Oreille','Silver Creek'],camping:['Redfish Lake','Ponderosa State Park','Priest Lake State Park','Bruneau Dunes State Park'],rafting:['Salmon River','Payette River','Hells Canyon'],hiking:['Sawtooth National Recreation Area','City of Rocks National Reserve','Craters of the Moon'],biking:['Galena Lodge trails','Boise Foothills','McCall trail network'],offroad:['St. Anthony Sand Dunes','Danskin Mountains OHV Area']},Arizona:{fishing:['Lake Pleasant','Roosevelt Lake','Lees Ferry','Big Lake'],camping:['Dead Horse Ranch State Park','Lynx Lake','Lost Dutchman State Park'],hiking:['Superstition Mountains','Sedona','Grand Canyon National Park'],offroad:['Box Canyon near Florence','Cinder Hills OHV Area','Four Peaks OHV Area']},Colorado:{fishing:['Gunnison River','Blue Mesa Reservoir','South Platte River'],camping:['Eleven Mile State Park','San Juan National Forest','State Forest State Park'],rafting:['Arkansas River','Clear Creek','Colorado River'],hiking:['Maroon Bells','Rocky Mountain National Park','Garden of the Gods']}};
+ function activityKey(a){return /fish/i.test(a)?'fishing':/camp/i.test(a)?'camping':/raft/i.test(a)?'rafting':/hik|trek/i.test(a)?'hiking':/bik/i.test(a)?'biking':/off.road|atv|utv/i.test(a)?'offroad':'';}
  function update(){
-  const state=states.find(item=>item.name===stateSelect.value);if(!state){output.classList.remove('is-visible');activitySelect.disabled=true;placeSelect.disabled=true;return;}
-  const activity=activitySelect.value;const places=state.places||[];const selectedPlace=placeSelect.value;
-  const filtered=selectedPlace?[selectedPlace]:places;
-  title.textContent=selectedPlace||state.name+' outdoor guide';
-  copy.textContent=state.tagline+'. '+(activity?'Explore '+activity.toLowerCase()+' ideas and destinations in '+state.name+'.':'Choose an activity to narrow the ideas, or select a destination below.');
-  links.innerHTML=filtered.map(place=>'<a href="../destinations/'+slug(state.name)+'.html#destinations">'+place+' ↗</a>').join('')+'<a href="../destinations/'+slug(state.name)+'.html">Open '+state.name+' guide ↗</a>';
-  if(selectedPlace){title.textContent=selectedPlace+', '+state.name;copy.textContent='Destination starting point for '+(activity?activity.toLowerCase():'outdoor discovery')+'. Check the official land manager for current access, alerts, permits and conditions.';}
-  const location=[selectedPlace,state.name].filter(Boolean).join(', ');
-  const experienceLink=document.createElement('a');experienceLink.textContent='Find '+(activity||'outdoor experiences')+' ↗';experienceLink.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((activity||'outdoor experiences')+' near '+location);links.prepend(experienceLink);
-  const planner=document.createElement('a');planner.textContent='Plan this trip ↗';planner.href='../index.html?tripDestination='+encodeURIComponent(location)+'&tripActivity='+encodeURIComponent(activity)+'#expedition';links.append(planner);
-  output.classList.add('is-visible');
+ const state=states.find(item=>item.name===stateSelect.value);
+ if(!state){output.classList.remove('is-visible');stateSelect.focus();return;}
+ const activity=activitySelect.value,selectedPlace=placeSelect.value,key=activityKey(activity);
+ const matches=curated[state.name]?.[key]||[];
+ const places=selectedPlace?[selectedPlace]:matches.length?matches:state.places||[];
+ title.textContent=(activity||'Outdoor adventures')+' in '+state.name;
+ copy.textContent=matches.length&&!selectedPlace?'Suggested destinations for your activity. Confirm access and conditions before visiting.':selectedPlace?'Explore your selected destination.':'State guide suggestions — activity suitability is not yet verified for each location.';
+ links.replaceChildren();
+ function action(parent,label,url){const a=document.createElement('a');a.textContent=label;a.href=url;parent.append(a);}
+ places.forEach(place=>{
+ const location=place+', '+state.name,card=document.createElement('article');card.className='destination-result';
+ const h=document.createElement('h4');h.textContent=place;card.append(h);
+ const p=document.createElement('p');p.textContent=state.name+' · '+(activity||'Outdoor discovery');card.append(p);
+ action(card,'Explore location ↗','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(location));
+ action(card,'Find experiences ↗','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((activity||'outdoor activities')+' near '+location));
+ action(card,'Plan this trip ↗','../index.html?tripDestination='+encodeURIComponent(location)+'&tripActivity='+encodeURIComponent(activity)+'#expedition');
+ links.append(card);
+ });
+ action(links,'More '+(activity||'outdoor')+' options ↗','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((activity||'outdoor activities')+' near '+[selectedPlace,state.name].filter(Boolean).join(', ')));
+ action(links,'Open '+state.name+' guide ↗','../destinations/'+slug(state.name)+'.html');
+ output.classList.add('is-visible');
  }
  fetch('../data/state-guides.json',{cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error('State guide unavailable');return response.json();}).then(data=>{
   states=Array.isArray(data.states)?data.states:[];
@@ -140,8 +152,8 @@
    const state=states.find(item=>item.name===stateSelect.value);activitySelect.innerHTML='<option value="">All outdoor activities</option>';
    placeSelect.innerHTML='<option value="">Show destinations in this state</option>';
    if(state){const activities=[...new Set((state.activities||[]).map(value=>String(value).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));activitySelect.innerHTML+='<option>'+activities.map(value=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;')) .join('</option><option>')+'</option>';placeSelect.innerHTML+='<option>'+ (state.places||[]).map(value=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('</option><option>')+'</option>';activitySelect.disabled=false;placeSelect.disabled=false;}else{activitySelect.disabled=true;placeSelect.disabled=true;}
-   update();
-  });activitySelect.addEventListener('change',update);placeSelect.addEventListener('change',update);
+   output.classList.remove('is-visible');
+  });activitySelect.addEventListener('change',()=>{placeSelect.value='';output.classList.remove('is-visible');});placeSelect.addEventListener('change',()=>output.classList.remove('is-visible'));
   document.getElementById('discovery-search').addEventListener('click',()=>{if(!stateSelect.value){stateSelect.focus();return;}update();output.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
  }).catch(()=>{output.classList.add('is-visible');title.textContent='Destination guide temporarily unavailable';copy.textContent='Please choose a state from the regional directory below.';});
 })();
