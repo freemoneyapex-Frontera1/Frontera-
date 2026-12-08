@@ -259,3 +259,38 @@ function applySearchToPlanner(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applySearchToPlanner);else applySearchToPlanner();
 })();
+
+/* State discovery: compact, distinct destination cards; exact-title photo lookup. */
+(function(){
+ const run=async()=>{
+ if(!/\/destinations\/[a-z-]+\.html$/.test(location.pathname))return;
+ const main=document.querySelector('main'),hero=main?.querySelector('.hero'),grid=document.getElementById('destinations');if(!hero||!grid)return;
+ const state=document.title.split('|')[0].replace(/^Explore\s+/i,'').trim();
+ const old=document.getElementById('landscape-gallery');
+ const original=old?.querySelector('figure');const originalName=original?.querySelector('figcaption')?.childNodes[0]?.textContent.trim();const originalImage=original?.querySelector('img')?.src;
+ const style=document.createElement('style');style.textContent='.state-visual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.state-visual-card{background:#fff;color:#18251d;border:1px solid #ded8ca;border-radius:8px;overflow:hidden;min-width:0}.state-visual-card img{display:block;width:100%;height:170px;object-fit:cover}.state-visual-card .visual-body{padding:14px;display:grid;gap:8px}.state-visual-card h3{margin:0;font-size:23px}.state-visual-card a,.state-action{display:block;padding:11px;border:1px solid #36583d;border-radius:4px;color:#18251d;font-size:14px;text-decoration:none;min-height:44px}.state-visual-card a.primary,.state-action.primary{background:#36583d;color:white}.state-photo-credit{font-size:11px;overflow-wrap:anywhere}.state-photo-placeholder{height:170px;background:#e5e9df;display:grid;place-items:center;color:#36583d;font-size:32px}.state-compact .section{padding:28px 18px}.state-compact .hero{padding:55px 20px}.state-compact .hero h1{font-size:clamp(38px,7vw,76px)}.state-compact .hero .btn{font-size:13px;min-height:44px}.state-compact .chips{margin-bottom:18px}.state-compact .chips a{background:#fff;color:#18251d;padding:12px;border-radius:4px;text-decoration:none}.state-compact .site-header nav a{font-size:12px}@media(max-width:600px){.state-visual-grid{grid-template-columns:1fr}.state-visual-card img,.state-photo-placeholder{height:155px}}';document.head.append(style);document.body.classList.add('state-compact');
+ const names=[...new Set([...grid.querySelectorAll('h3')].map(h=>h.textContent.trim()))];
+ const extras={Kentucky:['Lake Cumberland','Red River Gorge','Mammoth Cave National Park'],'North Carolina':['Cape Hatteras National Seashore','Linville Gorge','Lake Norman']};
+ const all=[...new Set([...(extras[state]||[]),...names])];
+ if(all.length<3)return;
+ old?.remove();
+ const section=grid.closest('section');section.querySelector('.intro').innerHTML='<h2>Explore '+state.replace(/[^a-zA-Z ]/g,'')+'</h2><p>Choose a destination to get outside.</p>';
+ grid.className='state-visual-grid';grid.replaceChildren();
+ function link(parent,label,url,primary=false){const a=document.createElement('a');a.textContent=label;a.href=url;if(primary)a.className='primary';parent.append(a);return a;}
+ async function photo(name,holder,credit){
+ if(name===originalName&&originalImage){const img=new Image();img.src=originalImage;img.alt=name;img.loading='lazy';img.onerror=()=>img.remove();holder.replaceChildren(img);credit.textContent='Photo: National Park Service';return;}
+ try{
+ const api='https://en.wikipedia.org/w/api.php?origin=*&action=query&format=json&redirects=1&prop=pageimages%7Cinfo&inprop=url&pithumbsize=640&titles='+encodeURIComponent(name);
+ const response=await fetch(api);if(!response.ok)return;const json=await response.json();const page=Object.values(json.query?.pages||{})[0];if(!page?.thumbnail?.source||!page.pageimage)return;
+ const commons='https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata&titles='+encodeURIComponent('File:'+page.pageimage);
+ const meta=await (await fetch(commons)).json();const info=Object.values(meta.query?.pages||{})[0]?.imageinfo?.[0];const m=info?.extmetadata;if(!m||!m.LicenseShortName?.value||!/^(CC BY|CC0|Public domain)/i.test(m.LicenseShortName.value))return;
+ const img=new Image();img.alt=name;img.loading='lazy';img.src=page.thumbnail.source;img.onload=()=>{holder.replaceChildren(img);holder.style.height='auto';const plain=v=>new DOMParser().parseFromString(v||'','text/html').body.textContent;credit.textContent='Photo: '+plain(m.Artist?.value)+' · '+plain(m.LicenseShortName.value)+' ';link(credit,'Source / license',info.descriptionurl);};
+ }catch(e){}
+ }
+ all.forEach((name,i)=>{const card=document.createElement('article');card.className='state-visual-card';const holder=document.createElement('div');holder.className='state-photo-placeholder';holder.textContent='⌖';holder.setAttribute('aria-hidden','true');card.append(holder);const body=document.createElement('div');body.className='visual-body';card.append(body);const h=document.createElement('h3');h.textContent=name;body.append(h);const place=name+', '+state;link(body,'Explore location','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place));link(body,'Find experiences','../experiences/?state='+encodeURIComponent(state)+'&area='+encodeURIComponent(name)+'#find-adventure');link(body,'Plan this trip','../index.html?tripDestination='+encodeURIComponent(place)+'#expedition',true);const credit=document.createElement('div');credit.className='state-photo-credit';body.append(credit);grid.append(card);photo(name,holder,credit);});
+ const activity=document.getElementById('state-adventure');if(activity){activity.querySelectorAll('.chips span').forEach(span=>{const a=document.createElement('a');a.textContent=span.textContent;a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(span.textContent+' near '+state);span.replaceWith(a);});activity.querySelectorAll('.card p,.wrap > p').forEach(p=>p.hidden=true);activity.querySelectorAll('.card .links a').forEach(a=>a.classList.add('state-action'));activity.querySelectorAll('.resources').forEach(el=>{const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Official resources & safety';details.append(summary);el.before(details);details.append(el);});}
+ main.querySelectorAll(':scope > section').forEach(el=>{if(el===hero||el===section||el===activity||el.id==='passes-entry')return;const resources=el.querySelector('.resources');if(resources){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Official planning information';details.append(summary);resources.before(details);details.append(resources);}const next=el.querySelector('.next');if(next){next.querySelectorAll('p,.eyebrow').forEach(p=>p.hidden=true);}});
+ const passes=document.getElementById('passes-entry');if(passes)passes.querySelectorAll('p').forEach(p=>p.hidden=true);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
