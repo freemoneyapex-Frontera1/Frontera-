@@ -35,6 +35,36 @@
       ]
     },
     {
+      "brand": "Boats Group",
+      "feed": "./data/partner-feeds/boats-group.json.gz",
+      "featured_feed": "./data/partner-feeds/boats-group-featured.json",
+      "product_count": 99526,
+      "lazy": true,
+      "categories": [
+        "marine"
+      ],
+      "search_terms": [
+        "boat",
+        "boats",
+        "motor boat",
+        "motorboats",
+        "yacht",
+        "yachts",
+        "sailboat",
+        "sailboats",
+        "personal watercraft",
+        "pwc",
+        "jet ski",
+        "waverunner",
+        "fishing boat",
+        "pontoon",
+        "center console",
+        "bass boat",
+        "cruiser",
+        "watercraft"
+      ]
+    },
+    {
       "brand": "Carputech",
       "feed": "./data/partner-feeds/awin-119199-f1060.json",
       "product_count": 1850,
@@ -50,7 +80,7 @@
     {
       "brand": "HappyRun",
       "feed": "./data/partner-feeds/awin-59867-f1389.json",
-      "product_count": 416,
+      "product_count": 412,
       "lazy": false,
       "categories": [
         "offroad"
@@ -74,9 +104,21 @@
       ]
     },
     {
+      "brand": "OUTFITR (US)",
+      "feed": "./data/partner-feeds/awin-117613-f1800.json",
+      "product_count": 18,
+      "lazy": false,
+      "categories": [
+        "offroad"
+      ],
+      "search_terms": [
+        "outfitr (us)"
+      ]
+    },
+    {
       "brand": "ALLPOWERS (US & CA)",
       "feed": "./data/partner-feeds/awin-40342-f2074.json",
-      "product_count": 162,
+      "product_count": 163,
       "lazy": false,
       "categories": [
         "power"
@@ -95,6 +137,23 @@
       ],
       "search_terms": [
         "shadowgps"
+      ]
+    },
+    {
+      "brand": "Sunjoy Group (US)",
+      "feed": "./data/partner-feeds/awin-47153-f2302.json",
+      "product_count": 152,
+      "lazy": false,
+      "categories": [
+        "cook",
+        "light",
+        "power",
+        "shelter",
+        "storage",
+        "vehicles"
+      ],
+      "search_terms": [
+        "sunjoy group (us)"
       ]
     },
     {
@@ -168,36 +227,6 @@
       ],
       "search_terms": [
         "timber ridge"
-      ]
-    },
-    {
-      "brand": "Boats Group",
-      "feed": "./data/partner-feeds/boats-group.json.gz",
-      "featured_feed": "./data/partner-feeds/boats-group-featured.json",
-      "product_count": 99526,
-      "lazy": true,
-      "categories": [
-        "marine"
-      ],
-      "search_terms": [
-        "boat",
-        "boats",
-        "motor boat",
-        "motorboats",
-        "yacht",
-        "yachts",
-        "sailboat",
-        "sailboats",
-        "personal watercraft",
-        "pwc",
-        "jet ski",
-        "waverunner",
-        "fishing boat",
-        "pontoon",
-        "center console",
-        "bass boat",
-        "cruiser",
-        "watercraft"
       ]
     }
   ]
