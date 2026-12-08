@@ -31,7 +31,7 @@ for state, groups in targets.items():
             meta=info['extmetadata']
             val=lambda k:plain(meta.get(k,{}).get('value',''))
             license=val('LicenseShortName').strip()
-            if not re.fullmatch(r'CC BY(?:-SA)? [1234]\\.0(?: [A-Za-z]+)?|CC0(?: 1.0)?|Public domain|PDM',license,re.I): raise ValueError('license not accepted: '+license)
+            if not re.fullmatch(r'CC BY(?:-SA)? [1234][.][05](?: [A-Za-z]+)?|CC0(?: 1.0)?|Public domain|PDM',license,re.I): raise ValueError('license not accepted: '+license)
             if not val('Artist') and license.lower()!='public domain': raise ValueError('missing author')
             if info.get('mime') not in ('image/jpeg','image/png','image/webp','image/tiff'): raise ValueError('unsupported image format')
             raw=get(info.get('thumburl') or info['url'])
