@@ -7,7 +7,8 @@ on:
       - 'scripts/build_state_photo_library.py'
       - 'data/state-photo-targets.json'
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
   source:
     runs-on: ubuntu-latest
@@ -19,8 +20,42 @@ jobs:
           python-version: '3.12'
       - name: Install image converter
         run: python -m pip install Pillow
-      - name: Source licensed candidates
-        run: python scripts/build_state_photo_library.py
+      - name: Restore downloaded candidates
+        uses: actions/download-artifact@v4
+        with:
+          name: state-photo-candidates
+          run-id: 48104907115
+          github-token: ${{ github.token }}
+          path: assets/state-photos/
+      - name: Verify archive integrity
+        run: |
+          python - <<'PY'
+          import json, pathlib, hashlib
+          from PIL import Image
+          root=pathlib.Path('assets/state-photos')
+          records=json.loads((root/'candidates.json').read_text())
+          assert len(records)>=130
+          for key, entry in records.items():
+              p=pathlib.Path(entry['path'])
+              assert p.parent==root and p.is_file()
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==entry['sha256']
+              with Image.open(p) as im:
+                  assert im.format=='JPEG'
+                  im.verify()
+              assert entry['source'] and entry['license']
+              entry['approved']=False
+          (root/'candidates.json').write_text(json.dumps(records,indent=2,ensure_ascii=False))
+          print('Integrity verified:',len(records))
+          PY
+      - name: Transfer candidates into permanent repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/state-photos/
+          if ! git diff --cached --quiet; then
+            git commit -m "Store verified photo files pending location review"
+            git push origin HEAD:main
+          fi
       - name: Retain photographs and attribution for review
         if: always()
         uses: actions/upload-artifact@v4
