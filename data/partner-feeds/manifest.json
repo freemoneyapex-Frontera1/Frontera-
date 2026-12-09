@@ -35,36 +35,6 @@
       ]
     },
     {
-      "brand": "Boats Group",
-      "feed": "./data/partner-feeds/boats-group.json.gz",
-      "featured_feed": "./data/partner-feeds/boats-group-featured.json",
-      "product_count": 99526,
-      "lazy": true,
-      "categories": [
-        "marine"
-      ],
-      "search_terms": [
-        "boat",
-        "boats",
-        "motor boat",
-        "motorboats",
-        "yacht",
-        "yachts",
-        "sailboat",
-        "sailboats",
-        "personal watercraft",
-        "pwc",
-        "jet ski",
-        "waverunner",
-        "fishing boat",
-        "pontoon",
-        "center console",
-        "bass boat",
-        "cruiser",
-        "watercraft"
-      ]
-    },
-    {
       "brand": "Carputech",
       "feed": "./data/partner-feeds/awin-119199-f1060.json",
       "product_count": 1850,
@@ -227,6 +197,36 @@
       ],
       "search_terms": [
         "timber ridge"
+      ]
+    },
+    {
+      "brand": "Boats Group",
+      "feed": "./data/partner-feeds/boats-group.json.gz",
+      "featured_feed": "./data/partner-feeds/boats-group-featured.json",
+      "product_count": 99526,
+      "lazy": true,
+      "categories": [
+        "marine"
+      ],
+      "search_terms": [
+        "boat",
+        "boats",
+        "motor boat",
+        "motorboats",
+        "yacht",
+        "yachts",
+        "sailboat",
+        "sailboats",
+        "personal watercraft",
+        "pwc",
+        "jet ski",
+        "waverunner",
+        "fishing boat",
+        "pontoon",
+        "center console",
+        "bass boat",
+        "cruiser",
+        "watercraft"
       ]
     }
   ]
