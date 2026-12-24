@@ -35,9 +35,39 @@
       ]
     },
     {
+      "brand": "Boats Group",
+      "feed": "./data/partner-feeds/boats-group.json.gz",
+      "featured_feed": "./data/partner-feeds/boats-group-featured.json",
+      "product_count": 102415,
+      "lazy": true,
+      "categories": [
+        "marine"
+      ],
+      "search_terms": [
+        "boat",
+        "boats",
+        "motor boat",
+        "motorboats",
+        "yacht",
+        "yachts",
+        "sailboat",
+        "sailboats",
+        "personal watercraft",
+        "pwc",
+        "jet ski",
+        "waverunner",
+        "fishing boat",
+        "pontoon",
+        "center console",
+        "bass boat",
+        "cruiser",
+        "watercraft"
+      ]
+    },
+    {
       "brand": "Carputech",
       "feed": "./data/partner-feeds/awin-119199-f1060.json",
-      "product_count": 1872,
+      "product_count": 1876,
       "lazy": false,
       "categories": [
         "navigation",
@@ -50,7 +80,7 @@
     {
       "brand": "U-max Inc",
       "feed": "./data/partner-feeds/awin-107478-f1325.json",
-      "product_count": 123,
+      "product_count": 130,
       "lazy": false,
       "categories": [
         "cook",
@@ -290,36 +320,6 @@
       ],
       "search_terms": [
         "gill us"
-      ]
-    },
-    {
-      "brand": "Boats Group",
-      "feed": "./data/partner-feeds/boats-group.json.gz",
-      "featured_feed": "./data/partner-feeds/boats-group-featured.json",
-      "product_count": 102415,
-      "lazy": true,
-      "categories": [
-        "marine"
-      ],
-      "search_terms": [
-        "boat",
-        "boats",
-        "motor boat",
-        "motorboats",
-        "yacht",
-        "yachts",
-        "sailboat",
-        "sailboats",
-        "personal watercraft",
-        "pwc",
-        "jet ski",
-        "waverunner",
-        "fishing boat",
-        "pontoon",
-        "center console",
-        "bass boat",
-        "cruiser",
-        "watercraft"
       ]
     }
   ]
