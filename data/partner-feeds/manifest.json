@@ -308,7 +308,7 @@
       "brand": "Boats Group",
       "feed": "./data/partner-feeds/boats-group.json.gz",
       "featured_feed": "./data/partner-feeds/boats-group-featured.json",
-      "product_count": 102233,
+      "product_count": 102031,
       "lazy": true,
       "categories": [
         "marine"
