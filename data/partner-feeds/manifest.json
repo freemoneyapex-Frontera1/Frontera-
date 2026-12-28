@@ -35,9 +35,51 @@
       ]
     },
     {
+      "brand": "Focuser Carving",
+      "feed": "./data/partner-feeds/awin-97523-f4592.json",
+      "product_count": 1,
+      "lazy": false,
+      "categories": [
+        "power"
+      ],
+      "search_terms": [
+        "focuser carving"
+      ]
+    },
+    {
+      "brand": "Boats Group",
+      "feed": "./data/partner-feeds/boats-group.json.gz",
+      "featured_feed": "./data/partner-feeds/boats-group-featured.json",
+      "product_count": 101879,
+      "lazy": true,
+      "categories": [
+        "marine"
+      ],
+      "search_terms": [
+        "boat",
+        "boats",
+        "motor boat",
+        "motorboats",
+        "yacht",
+        "yachts",
+        "sailboat",
+        "sailboats",
+        "personal watercraft",
+        "pwc",
+        "jet ski",
+        "waverunner",
+        "fishing boat",
+        "pontoon",
+        "center console",
+        "bass boat",
+        "cruiser",
+        "watercraft"
+      ]
+    },
+    {
       "brand": "Carputech",
       "feed": "./data/partner-feeds/awin-119199-f1060.json",
-      "product_count": 1880,
+      "product_count": 1890,
       "lazy": false,
       "categories": [
         "navigation",
@@ -64,7 +106,7 @@
     {
       "brand": "Piscifun",
       "feed": "./data/partner-feeds/awin-89509-f1374.json",
-      "product_count": 375,
+      "product_count": 385,
       "lazy": false,
       "categories": [
         "fishing",
@@ -78,7 +120,7 @@
     {
       "brand": "HappyRun",
       "feed": "./data/partner-feeds/awin-59867-f1389.json",
-      "product_count": 384,
+      "product_count": 388,
       "lazy": false,
       "categories": [
         "offroad"
@@ -168,7 +210,7 @@
     {
       "brand": "Traverseon",
       "feed": "./data/partner-feeds/awin-124816-f2976.json",
-      "product_count": 1008,
+      "product_count": 1012,
       "lazy": false,
       "categories": [
         "apparel",
@@ -240,18 +282,6 @@
       ]
     },
     {
-      "brand": "Focuser Carving",
-      "feed": "./data/partner-feeds/awin-97523-f4592.json",
-      "product_count": 1,
-      "lazy": false,
-      "categories": [
-        "power"
-      ],
-      "search_terms": [
-        "focuser carving"
-      ]
-    },
-    {
       "brand": "Forge Creek Hunting",
       "feed": "./data/partner-feeds/awin-131408-f4912.json",
       "product_count": 2,
@@ -302,36 +332,6 @@
       ],
       "search_terms": [
         "gill us"
-      ]
-    },
-    {
-      "brand": "Boats Group",
-      "feed": "./data/partner-feeds/boats-group.json.gz",
-      "featured_feed": "./data/partner-feeds/boats-group-featured.json",
-      "product_count": 101879,
-      "lazy": true,
-      "categories": [
-        "marine"
-      ],
-      "search_terms": [
-        "boat",
-        "boats",
-        "motor boat",
-        "motorboats",
-        "yacht",
-        "yachts",
-        "sailboat",
-        "sailboats",
-        "personal watercraft",
-        "pwc",
-        "jet ski",
-        "waverunner",
-        "fishing boat",
-        "pontoon",
-        "center console",
-        "bass boat",
-        "cruiser",
-        "watercraft"
       ]
     }
   ]
