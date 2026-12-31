@@ -35,9 +35,39 @@
       ]
     },
     {
+      "brand": "Boats Group",
+      "feed": "./data/partner-feeds/boats-group.json.gz",
+      "featured_feed": "./data/partner-feeds/boats-group-featured.json",
+      "product_count": 101610,
+      "lazy": true,
+      "categories": [
+        "marine"
+      ],
+      "search_terms": [
+        "boat",
+        "boats",
+        "motor boat",
+        "motorboats",
+        "yacht",
+        "yachts",
+        "sailboat",
+        "sailboats",
+        "personal watercraft",
+        "pwc",
+        "jet ski",
+        "waverunner",
+        "fishing boat",
+        "pontoon",
+        "center console",
+        "bass boat",
+        "cruiser",
+        "watercraft"
+      ]
+    },
+    {
       "brand": "Carputech",
       "feed": "./data/partner-feeds/awin-119199-f1060.json",
-      "product_count": 1890,
+      "product_count": 1892,
       "lazy": false,
       "categories": [
         "navigation",
@@ -213,6 +243,19 @@
       ]
     },
     {
+      "brand": "Ancheer Ebikes US",
+      "feed": "./data/partner-feeds/awin-124304-f3704.json",
+      "product_count": 84,
+      "lazy": false,
+      "categories": [
+        "offroad",
+        "power"
+      ],
+      "search_terms": [
+        "ancheer ebikes us"
+      ]
+    },
+    {
       "brand": "Monument Grills (US)",
       "feed": "./data/partner-feeds/awin-127253-f3775.json",
       "product_count": 176,
@@ -326,36 +369,6 @@
       ],
       "search_terms": [
         "gill us"
-      ]
-    },
-    {
-      "brand": "Boats Group",
-      "feed": "./data/partner-feeds/boats-group.json.gz",
-      "featured_feed": "./data/partner-feeds/boats-group-featured.json",
-      "product_count": 101610,
-      "lazy": true,
-      "categories": [
-        "marine"
-      ],
-      "search_terms": [
-        "boat",
-        "boats",
-        "motor boat",
-        "motorboats",
-        "yacht",
-        "yachts",
-        "sailboat",
-        "sailboats",
-        "personal watercraft",
-        "pwc",
-        "jet ski",
-        "waverunner",
-        "fishing boat",
-        "pontoon",
-        "center console",
-        "bass boat",
-        "cruiser",
-        "watercraft"
       ]
     }
   ]
